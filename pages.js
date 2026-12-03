@@ -8,7 +8,7 @@ const img = (file, alt = '', attrs = '') => `<img src="/assets/${file}" alt="${a
 const icon = (file, width, height) => img(file, '', `width="${width}" height="${height}"`);
 const link = (text, href, extra = '') => `<a class="text-link" href="${href}" ${extra}>${text}</a>`;
 const paragraphs = list => list.map(p => `<p>${p}</p>`).join('');
-const address = '(+84) 90 666 84 09<br>info@o9studio.com<br>19 Hoang Sa, Dakao Ward,<br>District 1, HCMC, Vietnam';
+const address = '<a href="tel:+84906668409">(+84) 90 666 84 09</a><br><a href="mailto:info@o9studio.com">info@o9studio.com</a><br><a href="https://maps.app.goo.gl/Cp1nCj2Te1iijdA86" target="_blank" rel="noopener noreferrer">19 Hoang Sa, Dakao Ward,<br>District 1, HCMC, Vietnam</a>';
 const langs = `<div class="languages" aria-label="Language">
   <button class="text-link" type="button" data-language="vi" aria-pressed="false">VI</button>
   <button class="text-link" type="button" data-language="en" aria-pressed="true">EN</button>
@@ -89,7 +89,7 @@ function projectCard(project, { tile = '' } = {}) {
     </div>
     <div class="project-caption">
       ${link(name, href)}
-      ${location ? `<small>Location</small><span>${location}</span>` : ''}
+      ${location ? `<span>${location}</span>` : ''}
     </div>
   </article>`;
 }
@@ -131,7 +131,7 @@ function home() {
   ${connect()}`;
 }
 function studio() {
-  return `<section class="hero studio-hero" aria-label="Studio at work">${img('1fa56.jpg', 'Drawing an interior plan by hand', 'fetchpriority="high"')}<div class="hero-scrim"></div></section>
+  return `<section class="hero studio-hero" aria-label="Studio at work">${img('1fa56.jpg', 'Drawing an interior plan by hand', 'fetchpriority="high"')}<div class="hero-scrim"></div><div class="hero-caption container"><p>We make meanings for spaces</p></div></section>
     <section class="studio-about container two-columns"><h1 class="display">About us</h1><div>${paragraphs(studioIntro)}</div></section>
     ${accordion('Our Approach', 'Taking inspiration from contemporary life, o9 Design studio creates designs that respond to the context and narrative of each project.', approach, 'studio-approach')}
     <section class="founder container two-columns">
