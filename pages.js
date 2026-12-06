@@ -33,8 +33,8 @@ function header({ inverse = false, sticky = false } = {}) {
 }
 function footer(current) {
   return `<footer class="site-footer container">
+    <a class="footer-logo" href="/" aria-label="oNine home">${icon('footer-symbol.svg', 93, 71.1158)}</a>
     <div class="footer-grid">
-      <a class="footer-logo" href="/" aria-label="oNine home">${icon('64036.svg', 132, 39.526)}</a>
       <address>${address}</address>
       <div class="footer-social"><span>Find us on</span><div><span class="text-link">Instagram</span><span class="text-link">Facebook</span><span class="text-link">Youtube</span><span class="text-link">LinkedIn</span></div></div>
       ${navigation(current, 'footer-nav')}
@@ -54,7 +54,17 @@ function connect() {
     <div class="connect-copy"><p>${connectCopy}</p>${link('Contact Us', '/contact')}</div>
   </section>`;
 }
-function awardList() {
+function awardList({ home = false } = {}) {
+  if (home) {
+    const results = [
+      ['Casa Candy', 'Honorable Mention', 'in Interior Design'],
+      ['The Nắng Suites', 'Finalist in Apartment', 'Living Architectural'],
+      ['Bare Indochine', 'Finalist in Condo', '& Apartment Interior Design'],
+      ['Chi-Bu Riverside Resort', 'Winner of Leisure', 'Space Design'],
+      ['Long Tran', 'Winner of Rising', 'Talent Designer'],
+    ];
+    return `<ul class="award-list recognition-awards">${awards.map(([year, title], i) => `<li><span>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}</span><span>${year}</span><span>${results[i].join('<br>')}</span></li>`).join('')}</ul>`;
+  }
   return `<ul class="award-list">${awards.map(([year, title, description]) => `<li><span>${year}</span><span>${title}</span><span>${description}</span></li>`).join('')}</ul>`;
 }
 function accordion(title, intro, rows, id) {
@@ -68,7 +78,7 @@ function accordion(title, intro, rows, id) {
 }
 function carousel(images, label, variant = 'dots') {
   return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : ''}>
-    ${images.map((file, i) => img(file, `${label}, image ${i + 1}`, `class="carousel-photo${i === 0 ? ' is-active' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'} ${variant === 'hero' && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}`)).join('')}
+    ${images.map((file, i) => file.endsWith('.mp4') ? `<video class="carousel-photo${i === 0 ? ' is-active' : ''}" src="/assets/${file}" controls playsinline preload="metadata" aria-label="${label}, video" ${i === 0 ? '' : 'aria-hidden="true" tabindex="-1"'}></video>` : img(file, `${label}, image ${i + 1}`, `class="carousel-photo${i === 0 ? ' is-active' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'} ${variant === 'hero' && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}`)).join('')}
     ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${icon('78102.svg', 32.6472, 31.1127)}</button>
       <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>` : ''}
       <button class="carousel-enlarge icon-button" type="button" aria-label="Enlarge image" data-enlarge>${icon('dcad5.svg', 30.9902, 30.9902)}</button>` : ''}
@@ -101,7 +111,7 @@ function projectCards() {
 
 function home() {
   return `<section class="hero home-hero">
-    ${carousel(['c53ff.jpg', '6888c.jpg', 'd5609.jpg', '4974e.jpg', '93c23.jpg'], 'o9 Studio interiors', 'hero')}
+    ${carousel(['c53ff.jpg', 'bare-han-video.mp4', 'd5609.jpg', '4974e.jpg', '93c23.jpg'], 'o9 Studio interiors', 'hero')}
     <div class="hero-scrim"></div><div class="hero-caption container"><h1>Interior Architecture Studio</h1></div>
   </section>
   <div class="home-intro container"><p>${homeIntro}</p>${link('Read more about us', '/studio')}</div>
@@ -110,15 +120,17 @@ function home() {
     <div class="see-projects">${link('See All Projects', '/work')}</div>
   </section>
   <section class="recognition container">
-    <div><h2 class="display">Featured</h2><div class="publications">
+    <div class="recognition-awards-row two-columns"><h2 class="display">Awards</h2>${awardList({ home: true })}</div>
+    <div class="recognition-featured two-columns"><h2 class="display">Featured</h2><div class="publications">
       ${publications.map(group => `<ul>${group.map(name => `<li>${name}</li>`).join('')}</ul>`).join('')}
     </div></div>
-    <div><h2 class="display">Awards</h2>${awardList()}</div>
   </section>
   <section class="home-services container">
+    <div class="home-services-heading two-columns">
     <h2 class="display">What we do</h2>
-    <div class="home-services-intro"><p>We design places to stay and spaces to call home. Working across architecture and interiors, we bring together thoughtful layouts, natural light and material detail to shape spaces around people.</p>
+    <div class="home-services-intro"><p>We design places to stay and spaces to call home. Working across architecture and interiors, we bring together thoughtful layouts.</p>
       <div class="home-services-actions">${link('Our Services', '/services')}<button type="button" class="text-link" data-profile>Our Company Profile</button></div>
+    </div>
     </div>
     <div class="two-columns">
       ${services.map(s => `<article class="service-preview">
@@ -136,9 +148,13 @@ function studio() {
     ${accordion('Our Approach', 'Taking inspiration from contemporary life, o9 Design studio creates designs that respond to the context and narrative of each project.', approach, 'studio-approach')}
     <section class="founder container two-columns">
       ${img('e6067.jpg', 'Long Tran, founder of o9 Studio', 'loading="lazy"')}
-      <figure><blockquote>“${homeIntro}”</blockquote><figcaption>Long Tran &nbsp;|&nbsp; Founder o9studio</figcaption></figure>
+      <figure>
+        <figcaption>Long Tran<br>Principal • Founder o9studio</figcaption>
+        <blockquote><p>${homeIntro}</p><div class="founder-more" id="founder-more" aria-hidden="true" inert><div><p>${studioIntro[1]}</p></div></div></blockquote>
+        <button class="text-link founder-expand" type="button" aria-expanded="false" aria-controls="founder-more">Expand</button>
+      </figure>
     </section>
-    <section class="studio-awards container"><h2 class="display">Awards</h2>${awardList()}</section>`;
+    <section class="studio-awards recognition-awards-row container two-columns"><h2 class="display">Awards</h2>${awardList({ home: true })}</section>`;
 }
 function work() {
   return `<section class="work-page">
@@ -161,6 +177,7 @@ function servicePage() {
   ];
   return `<div class="services-page">
     <h1 class="sr-only">Services</h1>
+    <div class="services-intro container"><p class="work-intro">We provide architecture and interior design services for hospitality and residential projects. From concept to completion, we develop spaces through thoughtful planning, material selection and attention to detail.</p></div>
     <div class="service-rows container">
       ${services.map((s, i) => `<section class="service-row" id="${s.title.toLowerCase()}"><h2 class="display">${s.title}</h2>
         <div class="service-copy"><div>${paragraphs(s.paragraphs)}</div>${link(`View ${s.type} projects`, `/work?category=${s.title.toLowerCase()}`)}</div>
@@ -223,25 +240,25 @@ function workDetail(id) {
   const credits = details?.credits ?? bareHan.credits;
   const photos = details?.photos ?? projects.filter(p => p.id === id).map(p => p.image);
   const facts = details?.facts ?? [['Category', project.type]];
-  const related = [projects[3], projects[5], projects[4]].filter(p => p.id !== id);
+  const related = [projects[3], projects[5], projects[4], ...projects].filter((p, index, list) => list.findIndex(item => item.id === p.id) === index).slice(0, 5);
   return `<article class="project-detail container" data-detail>
     <div class="detail-overview">
       <div class="detail-information">
-        <div><span>Project</span><h1>${project.name}</h1></div>
+        <div><h1 class="display">${project.name}</h1></div>
         <dl class="detail-facts">
           ${facts.map(([label, value]) => `<div${label === 'Location' ? ' class="detail-location"' : ''}><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
         </dl>
         <div class="detail-count"><span data-photo-count>${String(1).padStart(2, '0')} of ${String(photos.length).padStart(2, '0')}</span>
-          <div class="detail-track">${icon('19d4e.svg', 453, 1)}${icon('a70cc.svg', 13, 1)}</div>
+          <div class="detail-track" style="--initial-progress:${100 / photos.length}%"><span></span></div>
         </div>
       </div>
       ${carousel(photos, project.name, 'detail')}
     </div>
-    ${details ? `<section class="detail-story"><h2>${details.tagline}</h2><div>${paragraphs(details.description)}
+    ${details ? `<section class="detail-story"><h2 class="display">${details.tagline}</h2><div>${paragraphs(details.description)}
       <dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
     </section>` : ''}
     <section class="more-projects"><div class="more-heading"><h2 class="display">More projects</h2>${link('View all projects', '/work')}</div>
-      <div class="related-projects">${related.map(project => projectCard(project)).join('')}</div>
+      <div class="related-projects" tabindex="0" role="region" aria-label="More projects carousel"><div class="related-track">${related.map(project => projectCard(project)).join('')}</div></div>
     </section>
   </article>${connect()}`;
 }
@@ -271,10 +288,12 @@ export function renderPage(path) {
       <dialog id="image-dialog" class="image-dialog" aria-label="Project photograph">
         <div class="lightbox-stage">
           <img class="lightbox-image" alt="">
+          <video class="lightbox-video" controls playsinline preload="metadata" hidden></video>
           <button type="button" class="carousel-prev icon-button" aria-label="Previous image" data-lightbox-step="-1">${icon('78102.svg', 32.6472, 31.1127)}</button>
           <button type="button" class="carousel-next icon-button" aria-label="Next image" data-lightbox-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>
           <button type="button" class="carousel-enlarge icon-button lightbox-close" aria-label="Close image" data-close>${icon('dcad5.svg', 30.9902, 30.9902)}</button>
         </div>
+        <div class="lightbox-progress"><span data-lightbox-count></span><div class="lightbox-steps" aria-label="Gallery progress"></div></div>
       </dialog>
       <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title"><button type="button" class="icon-button" aria-label="Close company profile" data-close>${icon('799d1.svg', 24.3488, 24.3558)}</button><h2 id="profile-title" class="display">Company profile</h2>${paragraphs(studioIntro)}${link('Read more about us', '/studio')}</dialog>`,
   };

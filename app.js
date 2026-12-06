@@ -33,6 +33,9 @@ const menuOpeners = [...document.querySelectorAll('.menu-toggle')];
 const profile = document.querySelector('#profile-dialog');
 const lightbox = document.querySelector('#image-dialog');
 const lightboxImage = lightbox.querySelector('.lightbox-image');
+const lightboxVideo = lightbox.querySelector('.lightbox-video');
+lightboxVideo.muted = true;
+const lightboxSteps = lightbox.querySelector('.lightbox-steps');
 let activeGallery;
 lightbox.querySelectorAll('[data-lightbox-step]').forEach(button => {
   button.addEventListener('click', () => activeGallery?.step(Number(button.dataset.lightboxStep)));
@@ -42,7 +45,7 @@ lightbox.addEventListener('keydown', event => {
   event.preventDefault();
   activeGallery?.step(event.key === 'ArrowLeft' ? -1 : 1);
 });
-lightbox.addEventListener('close', () => { activeGallery = undefined; });
+lightbox.addEventListener('close', () => { lightboxVideo.pause(); activeGallery?.resume(); activeGallery = undefined; });
 
 menuOpeners.forEach(button => {
   button.addEventListener('click', () => {
@@ -109,6 +112,102 @@ function toggleGroup(elements) {
 
 document.querySelectorAll('.accordion').forEach(group => toggleGroup(group.querySelectorAll('details')));
 
+const founderExpand = document.querySelector('.founder-expand');
+if (founderExpand) {
+  const more = document.getElementById('founder-more');
+  const syncLabel = () => { founderExpand.textContent = t(founderExpand.getAttribute('aria-expanded') === 'true' ? 'Collapse' : 'Expand'); };
+  founderExpand.addEventListener('click', () => {
+    const expanded = founderExpand.getAttribute('aria-expanded') !== 'true';
+    founderExpand.setAttribute('aria-expanded', String(expanded));
+    more.setAttribute('aria-hidden', String(!expanded));
+    more.inert = !expanded;
+    more.classList.toggle('is-expanded', expanded);
+    syncLabel();
+  });
+  document.addEventListener('languagechange', syncLabel);
+}
+
+for (const viewport of document.querySelectorAll('.related-projects')) {
+  const track = viewport.querySelector('.related-track');
+  const cards = [...track.children];
+  for (const position of ['before', 'after']) {
+    const clones = cards.map(card => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
+      return clone;
+    });
+    if (position === 'before') track.prepend(...clones);
+    else track.append(...clones);
+  }
+  let cycle = 0;
+  const measure = () => {
+    cycle = (cards[0].getBoundingClientRect().width + 24) * cards.length;
+    viewport.scrollLeft = cycle;
+  };
+  new ResizeObserver(measure).observe(viewport);
+  viewport.addEventListener('scroll', () => {
+    if (!cycle) return;
+    if (viewport.scrollLeft < cycle * .5) viewport.scrollLeft += cycle;
+    else if (viewport.scrollLeft > cycle * 1.5) viewport.scrollLeft -= cycle;
+  });
+  let pointer = null, lastX = 0, dragged = false, startX = 0;
+  viewport.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    viewport.scrollTo({ left: viewport.scrollLeft, behavior: 'instant' });
+    pointer = event.pointerId;
+    startX = lastX = event.clientX;
+    dragged = false;
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (pointer !== event.pointerId) return;
+    if (!dragged && Math.abs(event.clientX - startX) > 6) {
+      dragged = true;
+      viewport.setPointerCapture(pointer);
+      viewport.classList.add('is-dragging');
+    }
+    if (dragged) { event.preventDefault(); viewport.scrollLeft -= event.clientX - lastX; }
+    lastX = event.clientX;
+  });
+  const snap = () => {
+    if (!cycle) return;
+    const step = cycle / cards.length;
+    viewport.scrollTo({
+      left: Math.round(viewport.scrollLeft / step) * step,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  };
+  const finish = () => {
+    const shouldSnap = pointer !== null && dragged;
+    pointer = null;
+    viewport.classList.remove('is-dragging');
+    if (shouldSnap) snap();
+  };
+  viewport.addEventListener('pointerup', finish);
+  viewport.addEventListener('pointercancel', finish);
+  viewport.addEventListener('lostpointercapture', finish);
+  viewport.addEventListener('click', event => {
+    if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+  }, true);
+  viewport.addEventListener('dragstart', event => event.preventDefault());
+  viewport.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const step = cycle / cards.length;
+    viewport.scrollLeft = (Math.round(viewport.scrollLeft / step) + (event.key === 'ArrowRight' ? 1 : -1)) * step;
+  });
+  viewport.addEventListener('focusin', event => {
+    if (pointer !== null || !event.target.matches(':focus-visible')) return;
+    const card = event.target.closest('.project-card');
+    if (!card) return;
+    const cardBounds = card.getBoundingClientRect();
+    const bounds = viewport.getBoundingClientRect();
+    if (cardBounds.left < bounds.left - 1 || cardBounds.right > bounds.right + 1) {
+      viewport.scrollLeft += cardBounds.left - bounds.left;
+    }
+  });
+}
+
 const filters = [...document.querySelectorAll('[data-filter]')];
 const workGrid = document.querySelector('.work-project-grid');
 function applyFilter(category, updateUrl = false) {
@@ -155,25 +254,68 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   let progress;
   let transition;
   if (photos.length < 2 && !carousel.querySelector('[data-enlarge]')) continue;
+  photos.filter(photo => photo.tagName === 'VIDEO').forEach(video => {
+    video.muted = true;
+    if (pause) {
+      video.controls = false;
+      video.addEventListener('loadedmetadata', () => { if (photos[current] === video) syncPlayback(); });
+      video.addEventListener('ended', () => { if (photos[current] === video && !paused) selectSlide(current + 1); });
+      video.addEventListener('timeupdate', () => {
+        if (photos[current] === video && progress) progress.currentTime = video.currentTime * 1000;
+      });
+    }
+  });
 
   function positionImageControls() {
     const photo = photos[current];
-    if (!photo.naturalWidth || !photo.naturalHeight) return;
+    const naturalWidth = photo.videoWidth || photo.naturalWidth;
+    const naturalHeight = photo.videoHeight || photo.naturalHeight;
+    if (!naturalWidth || !naturalHeight) return;
     const width = carousel.clientWidth;
     const height = carousel.clientHeight;
-    const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight);
-    carousel.style.setProperty('--photo-inset-x', `${Math.max(0, (width - photo.naturalWidth * scale) / 2)}px`);
+    const ratio = photo.tagName === 'VIDEO' ? 3 / 2 : naturalWidth < naturalHeight ? 4 / 5 : naturalWidth / naturalHeight;
+    const mediaWidth = Math.min(width, height * ratio);
+    const mediaHeight = mediaWidth / ratio;
+    photo.style.width = `${mediaWidth}px`;
+    photo.style.height = `${mediaHeight}px`;
+    carousel.style.setProperty('--media-width', `${mediaWidth}px`);
+    carousel.style.setProperty('--media-height', `${mediaHeight}px`);
+    carousel.style.setProperty('--photo-inset-x', `${(width - mediaWidth) / 2}px`);
   }
 
   if (isDetail) {
-    photos.forEach(photo => photo.addEventListener('load', positionImageControls));
+    photos.filter(photo => photo.tagName === 'VIDEO').forEach(video => { video.muted = true; });
+    photos.forEach(photo => photo.addEventListener(photo.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', positionImageControls));
     new ResizeObserver(positionImageControls).observe(carousel);
     positionImageControls();
+    if (photos[current].tagName === 'VIDEO') photos[current].play().catch(() => {});
   }
 
   function syncLightbox() {
-    lightboxImage.src = photos[current].currentSrc || photos[current].src;
-    lightboxImage.alt = photos[current].alt;
+    const media = photos[current];
+    const video = media.tagName === 'VIDEO';
+    lightboxVideo.pause();
+    lightboxImage.hidden = video;
+    lightboxVideo.hidden = !video;
+    if (video) {
+      media.pause();
+      if (lightboxVideo.src !== media.src) lightboxVideo.src = media.src;
+      lightboxVideo.setAttribute('aria-label', media.getAttribute('aria-label'));
+      lightboxVideo.play().catch(() => {});
+    } else {
+      lightboxImage.src = media.currentSrc || media.src;
+      lightboxImage.alt = media.alt;
+    }
+    lightbox.querySelector('[data-lightbox-count]').textContent = `${String(current + 1).padStart(2, '0')} of ${String(photos.length).padStart(2, '0')}`;
+    lightboxSteps.replaceChildren(...photos.map((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `${item.tagName === 'VIDEO' ? 'Video' : 'Image'} ${index + 1}`);
+      button.setAttribute('aria-current', String(index === current));
+      button.classList.toggle('is-complete', index <= current);
+      button.addEventListener('click', () => selectSlide(index));
+      return button;
+    }));
   }
 
   function showPhoto(index) {
@@ -181,6 +323,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (next === current) return;
     clearTimeout(transition);
     const outgoing = photos[current];
+    if (outgoing.tagName === 'VIDEO') { outgoing.pause(); outgoing.tabIndex = -1; }
     photos.forEach(photo => photo.classList.remove('is-previous'));
     if (!isDetail) outgoing.classList.add('is-previous');
     outgoing.classList.remove('is-active');
@@ -188,6 +331,11 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     current = next;
     photos[current].classList.add('is-active');
     photos[current].removeAttribute('aria-hidden');
+    if (photos[current].tagName === 'VIDEO') {
+      photos[current].removeAttribute('tabindex');
+      if (pause) photos[current].currentTime = 0;
+      else if (activeGallery?.carousel !== carousel) photos[current].play().catch(() => {});
+    }
     if (isDetail) positionImageControls();
     if (activeGallery?.carousel === carousel) syncLightbox();
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
@@ -195,7 +343,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
       const format = n => String(n).padStart(2, '0');
       count.textContent = `${format(current + 1)} of ${format(photos.length)}`;
       const detail = count.closest('.detail-count');
-      detail?.style.setProperty('--progress', `${photos.length > 1 ? current / (photos.length - 1) * 100 : 0}%`);
+      detail?.style.setProperty('--progress', `${(current + 1) / photos.length * 100}%`);
     }
     if (!isDetail) transition = setTimeout(() => outgoing.classList.remove('is-previous'), 950);
   }
@@ -206,12 +354,18 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     pause.setAttribute('aria-pressed', String(paused));
     pause.setAttribute('aria-label', t(paused ? 'Play slideshow' : 'Pause slideshow'));
     pause.textContent = paused ? '▶' : 'Ⅱ';
+    const video = photos[current].tagName === 'VIDEO' ? photos[current] : null;
+    if (video) {
+      if (allowed) video.play().catch(() => {});
+      else video.pause();
+      if (!Number.isFinite(video.duration)) return;
+    }
     if (allowed && !progress) {
       progress = dots[current].firstElementChild.animate(
         [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-        { duration: 5000, fill: 'forwards' },
+        { duration: video ? video.duration * 1000 : 5000, fill: 'forwards' },
       );
-      progress.onfinish = () => selectSlide(current + 1);
+      if (!video) progress.onfinish = () => selectSlide(current + 1);
     }
     if (allowed) progress?.play();
     else progress?.pause();
@@ -234,7 +388,9 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     selectSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   carousel.querySelector('[data-enlarge]')?.addEventListener('click', () => {
-    activeGallery = { carousel, step: delta => selectSlide(current + delta) };
+    activeGallery = { carousel, step: delta => selectSlide(current + delta), resume: () => {
+      if (photos[current].tagName === 'VIDEO') photos[current].play().catch(() => {});
+    } };
     syncLightbox();
     lightbox.querySelectorAll('[data-lightbox-step]').forEach(button => { button.hidden = photos.length < 2; });
     lightbox.showModal();

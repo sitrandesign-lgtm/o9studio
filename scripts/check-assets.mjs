@@ -10,7 +10,7 @@ for (const text of sources) {
   if (/\.png\b/i.test(text)) throw new Error('Unexpected PNG reference');
   if (/https:\/\/www\.figma\.com\/api\/mcp\/asset/.test(text)) throw new Error('Temporary Figma asset URL');
   for (const match of text.matchAll(/assets\/[\w/.-]+\.(?:jpg|svg|otf|ttf)/g)) refs.add(match[0]);
-  for (const match of text.matchAll(/['"]([\w-]+\.(?:jpg|svg))['"]/g)) refs.add(`assets/${match[1]}`);
+  for (const match of text.matchAll(/['"]([\w-]+\.(?:jpg|svg|mp4))['"]/g)) refs.add(`assets/${match[1]}`);
 }
 for (const ref of refs) if (!(await stat(path.join(root, ref))).size) throw new Error(`Empty asset: ${ref}`);
 async function checkDirectory(directory) {

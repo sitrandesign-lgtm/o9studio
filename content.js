@@ -95,7 +95,7 @@ export const bareHan = {
     'bare-han-01.jpg', 'bare-han-02.jpg', 'bare-han-03.jpg',
     'bare-han-04.jpg', 'bare-han-05.jpg', 'bare-han-06.jpg',
     'bare-han-07.jpg', 'bare-han-08.jpg', 'bare-han-09.jpg',
-    'bare-han-10.jpg',
+    'bare-han-10.jpg', 'bare-han-video.mp4',
   ],
   tagline: 'Accommodation for the free spirited.',
   description: [
@@ -120,6 +120,7 @@ export const pResidence = {
     ['Location', 'Ho Chi Minh City, Vietnam'],
   ],
   photos: [
+    'p-residence-video.mp4',
     'p-residence-01.jpg', 'p-residence-02.jpg', 'p-residence-03.jpg',
     'p-residence-04.jpg', 'p-residence-05.jpg', 'p-residence-06.jpg',
     'p-residence-07.jpg', 'p-residence-08.jpg', 'p-residence-09.jpg',

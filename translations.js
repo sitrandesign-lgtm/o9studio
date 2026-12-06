@@ -1,6 +1,8 @@
 import { homeIntro, studioIntro, connectCopy, services, approach, processes, bareHan, pResidence, projectDetails } from './content.js';
 
 const vi = new Map([
+  ['We provide architecture and interior design services for hospitality and residential projects. From concept to completion, we develop spaces through thoughtful planning, material selection and attention to detail.', 'Chúng tôi cung cấp dịch vụ thiết kế kiến trúc và nội thất cho các dự án lưu trú và nhà ở. Từ ý tưởng đến hoàn thiện, chúng tôi phát triển không gian thông qua tổ chức mặt bằng, lựa chọn vật liệu và chăm chút từng chi tiết.'],
+  ['Expand', 'Xem thêm'], ['Collapse', 'Thu gọn'], ['Principal • Founder o9studio', 'Chủ trì thiết kế • Nhà sáng lập o9studio'],
   ['Home', 'Trang chủ'], ['Studio', 'Về studio'], ['Work', 'Dự án'], ['Services', 'Dịch vụ'], ['Contact', 'Liên hệ'],
   ['Interior Architecture Studio', 'Studio Kiến trúc Nội thất'], ['Get in touch', 'Liên hệ'], ['About us', 'Về chúng tôi'],
   ['Read more about us', 'Tìm hiểu về studio'], ['Selected Works', 'Dự án tiêu biểu'], ['See All Projects', 'Xem tất cả dự án'],
