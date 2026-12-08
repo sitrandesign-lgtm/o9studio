@@ -54,7 +54,7 @@ function connect() {
     <div class="connect-copy"><p>${connectCopy}</p>${link('Contact Us', '/contact')}</div>
   </section>`;
 }
-function awardList({ home = false } = {}) {
+function awardList({ home = false, stacked = false } = {}) {
   if (home) {
     const results = [
       ['Casa Candy', 'Honorable Mention', 'in Interior Design'],
@@ -63,6 +63,13 @@ function awardList({ home = false } = {}) {
       ['Chi-Bu Riverside Resort', 'Winner of Leisure', 'Space Design'],
       ['Long Tran', 'Winner of Rising', 'Talent Designer'],
     ];
+    if (stacked) {
+      return `<ul class="award-list recognition-awards recognition-awards-stacked">${awards.map(([year, title], i) => {
+        const [project, ...result] = results[i];
+        const lines = i === 2 ? ['Finalist in Condo &', 'Apartment Interior Design'] : result;
+        return `<li><div>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}<br>${year}</div><div>${project}<span class="award-result">${lines.join('<br>')}</span></div></li>`;
+      }).join('')}</ul>`;
+    }
     return `<ul class="award-list recognition-awards">${awards.map(([year, title], i) => `<li><span>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}</span><span>${year}</span><span>${results[i].join('<br>')}</span></li>`).join('')}</ul>`;
   }
   return `<ul class="award-list">${awards.map(([year, title, description]) => `<li><span>${year}</span><span>${title}</span><span>${description}</span></li>`).join('')}</ul>`;
@@ -120,7 +127,7 @@ function home() {
     <div class="see-projects">${link('See All Projects', '/work')}</div>
   </section>
   <section class="recognition container">
-    <div class="recognition-awards-row two-columns"><h2 class="display">Awards</h2>${awardList({ home: true })}</div>
+    <div class="recognition-awards-row two-columns"><h2 class="display">Awards</h2>${awardList({ home: true, stacked: true })}</div>
     <div class="recognition-featured two-columns"><h2 class="display">Featured</h2><div class="publications">
       ${publications.map(group => `<ul>${group.map(name => `<li>${name}</li>`).join('')}</ul>`).join('')}
     </div></div>
@@ -154,7 +161,7 @@ function studio() {
         <button class="text-link founder-expand" type="button" aria-expanded="false" aria-controls="founder-more">Expand</button>
       </figure>
     </section>
-    <section class="studio-awards recognition-awards-row container two-columns"><h2 class="display">Awards</h2>${awardList({ home: true })}</section>`;
+    <section class="studio-awards recognition-awards-row container two-columns"><h2 class="display">Awards</h2>${awardList({ home: true, stacked: true })}</section>`;
 }
 function work() {
   return `<section class="work-page">
@@ -239,14 +246,17 @@ function workDetail(id) {
   const details = projectDetails[id];
   const credits = details?.credits ?? bareHan.credits;
   const photos = details?.photos ?? projects.filter(p => p.id === id).map(p => p.image);
-  const facts = details?.facts ?? [['Category', project.type]];
+  const facts = [...(details?.facts ?? [['Category', project.type]])];
+  if (project.location && !facts.some(([label]) => label === 'Location')) {
+    facts.push(['Location', project.location]);
+  }
   const related = [projects[3], projects[5], projects[4], ...projects].filter((p, index, list) => list.findIndex(item => item.id === p.id) === index).slice(0, 5);
   return `<article class="project-detail container" data-detail>
     <div class="detail-overview">
       <div class="detail-information">
         <div><h1 class="display">${project.name}</h1></div>
         <dl class="detail-facts">
-          ${facts.map(([label, value]) => `<div${label === 'Location' ? ' class="detail-location"' : ''}><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+          ${facts.map(([label, value]) => `<div class="detail-${label.toLowerCase()}"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
         </dl>
         <div class="detail-count"><span data-photo-count>${String(1).padStart(2, '0')} of ${String(photos.length).padStart(2, '0')}</span>
           <div class="detail-track" style="--initial-progress:${100 / photos.length}%"><span></span></div>
