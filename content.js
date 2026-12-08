@@ -134,11 +134,18 @@ export const pResidence = {
   ],
 };
 
-// Draft project descriptions for the local portfolio preview.
+// Draft project descriptions and sample facts for the local portfolio preview.
 export const projectDetails = {
   'bare-han': bareHan,
   'p-residence': pResidence,
   'the-nang-suites': {
+    facts: [
+      ['Year', '2021'],
+      ['Category', 'Stay — Hospitality'],
+      ['Size', '650 m²'],
+      ['Scope', 'Architecture & interior design'],
+      ['Location', 'Da Nang, Vietnam'],
+    ],
     tagline: 'A place to settle in and connect.',
     description: [
       'The Nắng Suites explores how a place to stay can offer both independence and connection. The design brings private moments and shared experiences into a welcoming setting, with attention to the transition between individual rooms and communal space.',
@@ -146,6 +153,13 @@ export const projectDetails = {
     ],
   },
   'bare-indochine': {
+    facts: [
+      ['Year', '2019'],
+      ['Category', 'Live — Residential'],
+      ['Size', '90 m²'],
+      ['Scope', 'Interior design'],
+      ['Location', 'Ho Chi Minh City, Vietnam'],
+    ],
     tagline: 'Familiar details, a new perspective.',
     description: [
       'Bare Indochine considers how familiar materials and references can find a place in contemporary interiors. The design brings together colour, texture and furniture to create a setting with a sense of continuity and an individual character.',
@@ -153,6 +167,13 @@ export const projectDetails = {
     ],
   },
   'chi-bu-resort': {
+    facts: [
+      ['Year', '2019'],
+      ['Category', 'Stay — Hospitality'],
+      ['Size', '2,500 m²'],
+      ['Scope', 'Architecture & interior design'],
+      ['Location', 'Dong Nai, Vietnam'],
+    ],
     tagline: 'Room to slow down.',
     description: [
       'Chi-Bu Resort explores a slower pace of hospitality, with spaces that encourage guests to pause and spend time in their surroundings. The design considers the relationship between places for gathering and areas for rest, allowing both to form part of a continuous experience.',

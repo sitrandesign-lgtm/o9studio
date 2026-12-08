@@ -32,7 +32,7 @@ summary::-webkit-details-marker{display:none}
 .skip-link:focus{position:fixed;z-index:40;top:10px;left:10px;background:white;padding:8px 12px}
 .container{width:100%;max-width:var(--canvas);margin-inline:auto;padding-inline:var(--side)}
 .two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.display{font-size:70px;line-height:84px;letter-spacing:-.05em;font-weight:300}
+.display{font-size:40px;line-height:46px;letter-spacing:-.015em;font-weight:400}
 .text-link{width:max-content;max-width:100%;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-position:0 96%;background-repeat:no-repeat;background-size:100% var(--underline-stroke,1px)}
 .text-link:is(:hover,:focus-visible){animation:underline-sweep 520ms var(--ease)}
 @keyframes underline-sweep{
@@ -209,9 +209,10 @@ dialog:not([open]){display:none}
 .service-preview h3{font-size:40px;line-height:46px;margin-top:20px}
 
 .studio-about{padding-top:var(--section-gap);margin-bottom:var(--section-gap)}
-.studio-about>div{font-size:40px;line-height:46px;padding-top:13px;max-width:1025px}
+.studio-about>div{font-size:40px;line-height:46px;padding-top:0;max-width:1025px}
 .studio-about p+p{margin-top:46px}
 .editorial-section{min-height:527px}
+.editorial-section>div:first-child{padding-top:23px}
 .section-intro{margin-top:24px;max-width:454px}
 .accordion details{border-bottom:1px solid var(--line)}
 .accordion summary{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:36px;line-height:42px}
@@ -261,7 +262,7 @@ dialog:not([open]){display:none}
 .service-row+.service-row{margin-top:var(--section-gap)}
 .service-row .carousel{width:100%;height:auto;aspect-ratio:572/396;margin:8px 0 0}
 .service-row .carousel-pagination{right:16px;bottom:18px}
-.service-copy{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:15px 0 0;max-width:349px}
+.service-copy{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:0;max-width:349px}
 .service-copy p+p{margin-top:25px}
 .services-page>.editorial-section{margin-top:var(--section-gap)}
 .services-page>.editorial-section+.editorial-section{margin-top:var(--section-gap)}
