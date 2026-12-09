@@ -268,9 +268,9 @@ dialog:not([open]){display:none}
 .services-page>.editorial-section+.editorial-section{margin-top:var(--section-gap)}
 
 .contact-page{display:grid;grid-template-columns:32.36% minmax(0,1fr);gap:20px;padding-top:187px;padding-bottom:96px}
-.contact-address address{margin-top:4px}
+.contact-address address{margin-top:54px}
 .contact-tabs{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line);margin-bottom:32px}
-.contact-tabs button{height:47px;display:flex;align-items:flex-start;text-align:left;color:var(--secondary);border-bottom:1px solid transparent}
+.contact-tabs button{min-height:47px;padding-bottom:10px;display:flex;align-items:flex-start;text-align:left;font-size:40px;line-height:46px;font-weight:400;letter-spacing:-.015em;color:var(--muted);border-bottom:1px solid transparent}
 .contact-tabs [aria-selected=true]{border-color:var(--ink);color:var(--ink)}
 .enquiry-form{display:grid;gap:28.8px}
 .contact-page .form-intro{margin-top:10px;margin-bottom:60px}
