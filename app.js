@@ -35,7 +35,6 @@ const lightbox = document.querySelector('#image-dialog');
 const lightboxImage = lightbox.querySelector('.lightbox-image');
 const lightboxVideo = lightbox.querySelector('.lightbox-video');
 lightboxVideo.muted = true;
-const lightboxSteps = lightbox.querySelector('.lightbox-steps');
 let activeGallery;
 lightbox.querySelectorAll('[data-lightbox-step]').forEach(button => {
   button.addEventListener('click', () => activeGallery?.step(Number(button.dataset.lightboxStep)));
@@ -307,15 +306,6 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
       lightboxImage.alt = media.alt;
     }
     lightbox.querySelector('[data-lightbox-count]').textContent = `${String(current + 1).padStart(2, '0')} of ${String(photos.length).padStart(2, '0')}`;
-    lightboxSteps.replaceChildren(...photos.map((item, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', `${item.tagName === 'VIDEO' ? 'Video' : 'Image'} ${index + 1}`);
-      button.setAttribute('aria-current', String(index === current));
-      button.classList.toggle('is-complete', index <= current);
-      button.addEventListener('click', () => selectSlide(index));
-      return button;
-    }));
   }
 
   function showPhoto(index) {
@@ -361,8 +351,8 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
       if (!Number.isFinite(video.duration)) return;
     }
     if (allowed && !progress) {
-      progress = dots[current].firstElementChild.animate(
-        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      progress = (dots[current]?.firstElementChild || carousel).animate(
+        dots[current] ? [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }] : [],
         { duration: video ? video.duration * 1000 : 5000, fill: 'forwards' },
       );
       if (!video) progress.onfinish = () => selectSlide(current + 1);

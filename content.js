@@ -90,6 +90,11 @@ export const enquiryChoices = [
 ];
 
 export const bareHan = {
+  media: [
+    ['Archello', 'https://archello.com/project/bare-han-boutique-stays'],
+    ['Home Decor Plus', 'https://homedecorplus.vn/bare-han-ca-tinh-va-tien-nghi-697939.html'],
+    ['Nội Thất Magazine', 'https://o9studio.com/wp-content/uploads/2022/07/Noi-That-319_Bare-Han.pdf'],
+  ],
   facts: [['Year', '2021'], ['Category', 'Stay'], ['Size', '270 m²'], ['Scope', 'Architecture & interior design']],
   photos: [
     'bare-han-01.jpg', 'bare-han-02.jpg', 'bare-han-03.jpg',

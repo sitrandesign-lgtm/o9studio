@@ -89,8 +89,10 @@ function carousel(images, label, variant = 'dots') {
     ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${icon('78102.svg', 32.6472, 31.1127)}</button>
       <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>` : ''}
       <button class="carousel-enlarge icon-button" type="button" aria-label="Enlarge image" data-enlarge>${icon('dcad5.svg', 30.9902, 30.9902)}</button>` : ''}
-    ${variant !== 'detail' && images.length > 1 ? `<div class="carousel-pagination" aria-label="Choose image">
-      ${variant === 'hero' ? '<button type="button" class="carousel-pause" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
+    ${['service', 'hero'].includes(variant) && images.length > 1 ? `<button class="service-slide-step service-slide-prev" type="button" aria-label="Previous image" data-step="-1"><span aria-hidden="true">←</span></button>
+      <button class="service-slide-step service-slide-next" type="button" aria-label="Next image" data-step="1"><span aria-hidden="true">→</span></button>` : ''}
+    ${variant === 'hero' ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
+    ${variant === 'dots' && images.length > 1 ? `<div class="carousel-pagination" aria-label="Choose image">
       ${images.map((_, i) => `<button type="button" class="carousel-dot" aria-label="Show image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"><span></span></button>`).join('')}
     </div>` : ''}
   </div>`;
@@ -156,7 +158,7 @@ function studio() {
     <section class="founder container two-columns">
       ${img('e6067.jpg', 'Long Tran, founder of o9 Studio', 'loading="lazy"')}
       <figure>
-        <figcaption>Long Tran<br>Principal • Founder o9studio</figcaption>
+        <figcaption>Long Tran<br>Principal &amp; Founder</figcaption>
         <blockquote><p>${homeIntro}</p><div class="founder-more" id="founder-more" aria-hidden="true" inert><div><p>${studioIntro[1]}</p></div></div></blockquote>
         <button class="text-link founder-expand" type="button" aria-expanded="false" aria-controls="founder-more">Expand</button>
       </figure>
@@ -188,7 +190,7 @@ function servicePage() {
     <div class="service-rows container">
       ${services.map((s, i) => `<section class="service-row" id="${s.title.toLowerCase()}"><h2 class="display">${s.title}</h2>
         <div class="service-copy"><div>${paragraphs(s.paragraphs)}</div>${link(`View ${s.type} projects`, `/work?category=${s.title.toLowerCase()}`)}</div>
-        ${carousel(servicePhotos[i], `${s.title} interiors`)}
+        ${carousel(servicePhotos[i], `${s.title} interiors`, 'service')}
       </section>`).join('')}
     </div>
     ${processes.map((p, i) => accordion(p.title, p.copy, p.steps, `process-${i}`)).join('')}
@@ -265,7 +267,7 @@ function workDetail(id) {
       ${carousel(photos, project.name, 'detail')}
     </div>
     ${details ? `<section class="detail-story"><h2 class="display">${details.tagline}</h2><div>${paragraphs(details.description)}
-      <dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
+      <dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${name === 'Media' && details?.media ? details.media.map(([title, url]) => link(title, url, 'target="_blank" rel="noopener noreferrer"')).join(', ') : value}</dd></div>`).join('')}</dl></div>
     </section>` : ''}
     <section class="more-projects"><div class="more-heading"><h2 class="display">More projects</h2>${link('View all projects', '/work')}</div>
       <div class="related-projects" tabindex="0" role="region" aria-label="More projects carousel"><div class="related-track">${related.map(project => projectCard(project)).join('')}</div></div>
@@ -303,7 +305,7 @@ export function renderPage(path) {
           <button type="button" class="carousel-next icon-button" aria-label="Next image" data-lightbox-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>
           <button type="button" class="carousel-enlarge icon-button lightbox-close" aria-label="Close image" data-close>${icon('dcad5.svg', 30.9902, 30.9902)}</button>
         </div>
-        <div class="lightbox-progress"><span data-lightbox-count></span><div class="lightbox-steps" aria-label="Gallery progress"></div></div>
+        <div class="lightbox-progress"><span data-lightbox-count></span></div>
       </dialog>
       <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title"><button type="button" class="icon-button" aria-label="Close company profile" data-close>${icon('799d1.svg', 24.3488, 24.3558)}</button><h2 id="profile-title" class="display">Company profile</h2>${paragraphs(studioIntro)}${link('Read more about us', '/studio')}</dialog>`,
   };
