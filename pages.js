@@ -100,7 +100,9 @@ function carousel(images, label, variant = 'dots') {
 function projectCard(project, { tile = '' } = {}) {
   const { id, name, type, image, location } = project;
   const href = `/work/${id}`;
-  const photo = img(image, name, 'loading="lazy"');
+  const photo = project.previewVideo
+    ? `<video src="/assets/${project.previewVideo}" poster="/assets/${image}" autoplay muted loop playsinline preload="metadata" data-project-preview aria-label="${name}"></video>`
+    : img(image, name, 'loading="lazy"') + (project.hoverVideo ? `<video class="project-hover-video" src="/assets/${project.hoverVideo}" muted loop playsinline preload="metadata" data-project-preview data-preview-mode="hover" aria-hidden="true"></video>` : '');
   return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}">
     <div class="project-photo">
       ${photo}
@@ -158,9 +160,8 @@ function studio() {
     <section class="founder container two-columns">
       ${img('e6067.jpg', 'Long Tran, founder of o9 Studio', 'loading="lazy"')}
       <figure>
-        <figcaption>Long Tran<br>Principal &amp; Founder</figcaption>
         <blockquote><p>${homeIntro}</p><div class="founder-more" id="founder-more" aria-hidden="true" inert><div><p>${studioIntro[1]}</p></div></div></blockquote>
-        <button class="text-link founder-expand" type="button" aria-expanded="false" aria-controls="founder-more">Expand</button>
+        <figcaption><span>Long Tran<br>Principal &amp; Founder</span><button class="icon-button founder-expand" type="button" aria-label="Expand" aria-expanded="false" aria-controls="founder-more"><span class="founder-expand-icon" aria-hidden="true"></span></button></figcaption>
       </figure>
     </section>
     <section class="studio-awards recognition-awards-row container two-columns"><h2 class="display">Awards</h2>${awardList({ home: true, stacked: true })}</section>`;

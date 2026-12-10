@@ -114,7 +114,7 @@ document.querySelectorAll('.accordion').forEach(group => toggleGroup(group.query
 const founderExpand = document.querySelector('.founder-expand');
 if (founderExpand) {
   const more = document.getElementById('founder-more');
-  const syncLabel = () => { founderExpand.textContent = t(founderExpand.getAttribute('aria-expanded') === 'true' ? 'Collapse' : 'Expand'); };
+  const syncLabel = () => { founderExpand.setAttribute('aria-label', t(founderExpand.getAttribute('aria-expanded') === 'true' ? 'Collapse' : 'Expand')); };
   founderExpand.addEventListener('click', () => {
     const expanded = founderExpand.getAttribute('aria-expanded') !== 'true';
     founderExpand.setAttribute('aria-expanded', String(expanded));
@@ -207,15 +207,44 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
   });
 }
 
+const projectPreviews = [...document.querySelectorAll('[data-project-preview]')];
+const syncPreview = video => {
+  const engaged = video.dataset.previewMode !== 'hover' || video.parentElement.matches(':hover,:focus-within');
+  if (video.dataset.inView === 'true' && !document.hidden && engaged) video.play().catch(() => {});
+  else video.pause();
+};
+const previewObserver = new IntersectionObserver(entries => {
+  entries.forEach(({ target, isIntersecting }) => {
+    target.dataset.inView = String(isIntersecting);
+    syncPreview(target);
+  });
+}, { threshold: 0.01 });
+projectPreviews.forEach(video => {
+  video.muted = true;
+  previewObserver.observe(video);
+  if (video.dataset.previewMode === 'hover') {
+    ['pointerenter', 'pointerleave', 'focusin'].forEach(event => video.parentElement.addEventListener(event, () => syncPreview(video)));
+    video.parentElement.addEventListener('focusout', () => requestAnimationFrame(() => syncPreview(video)));
+  }
+});
+document.addEventListener('visibilitychange', () => projectPreviews.forEach(syncPreview));
+
 const filters = [...document.querySelectorAll('[data-filter]')];
 const workGrid = document.querySelector('.work-project-grid');
 function applyFilter(category, updateUrl = false) {
   const selected = filters.some(button => button.dataset.filter === category) ? category : 'all';
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === selected)));
-  workGrid.classList.toggle('is-filtered', selected !== 'all');
+  let slot = 0;
+  let bottom = 0;
   workGrid.querySelectorAll('[data-category]').forEach(card => {
     card.hidden = selected !== 'all' && card.dataset.category !== selected;
+    card.classList.remove(...[...card.classList].filter(name => /^tile-\d+$/.test(name)));
+    if (card.hidden) return;
+    card.classList.add(`tile-${++slot}`);
+    const style = getComputedStyle(card);
+    bottom = Math.max(bottom, Number(style.getPropertyValue('--y')) + Number(style.getPropertyValue('--h')));
   });
+  workGrid.style.aspectRatio = `1400 / ${bottom + 37}`;
   if (updateUrl) {
     const url = new URL(location.href);
     if (selected === 'all') url.searchParams.delete('category');

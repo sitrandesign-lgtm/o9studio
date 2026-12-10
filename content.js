@@ -8,10 +8,10 @@ export const connectCopy = 'Every project begins with a conversation. Whether yo
 
 export const projects = [
   { id: 'p-residence', name: 'P Residence', type: 'Live', image: 'bed8c.jpg', location: 'Ho Chi Minh City, Vietnam' },
-  { id: 'bare-han', name: 'Bare Han', type: 'Stay', image: 'b5cf1.jpg', location: 'Da Nang, Vietnam' },
+  { id: 'bare-han', name: 'Bare Han', type: 'Stay', image: 'b5cf1.jpg', previewVideo: 'bare-han-thumbnail.mp4', location: 'Da Nang, Vietnam' },
   { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: '6888c.jpg', location: 'Da Nang, Vietnam' },
   { id: 'bare-indochine', name: 'Bare Indochine', type: 'Live', image: '6e9c4.jpg', location: 'Ho Chi Minh City, Vietnam' },
-  { id: 'chi-bu-resort', name: 'Chi-Bu Resort', type: 'Stay', image: '451c0.jpg', location: 'Dong Nai, Vietnam' },
+  { id: 'chi-bu-resort', name: 'Chi-Bu Resort', type: 'Stay', image: '451c0.jpg', hoverVideo: 'bare-han-thumbnail.mp4', location: 'Dong Nai, Vietnam' },
   { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: 'e3dae.jpg', location: 'Da Nang, Vietnam' },
 ];
 
