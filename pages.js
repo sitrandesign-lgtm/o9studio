@@ -51,7 +51,7 @@ function drawer(current) {
 }
 function connect() {
   return `<section class="connect container two-columns"><h2 class="display">Connect with us</h2>
-    <div class="connect-copy"><p>${connectCopy}</p>${link('Contact Us', '/contact')}</div>
+    <div class="connect-copy"><p>${connectCopy}</p>${link('<span>Contact Us</span>', '/contact')}</div>
   </section>`;
 }
 function awardList({ home = false, stacked = false } = {}) {
@@ -67,7 +67,7 @@ function awardList({ home = false, stacked = false } = {}) {
       return `<ul class="award-list recognition-awards recognition-awards-stacked">${awards.map(([year, title], i) => {
         const [project, ...result] = results[i];
         const lines = i === 2 ? ['Finalist in Condo &', 'Apartment Interior Design'] : result;
-        return `<li><div>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}<br>${year}</div><div>${project}<span class="award-result">${lines.join('<br>')}</span></div></li>`;
+        return `<li><div>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}<br><span class="award-year">${year}</span></div><div>${project}<span class="award-result">${lines.join('<br>')}</span></div></li>`;
       }).join('')}</ul>`;
     }
     return `<ul class="award-list recognition-awards">${awards.map(([year, title], i) => `<li><span>${title === 'LIV Hospitality Design Awards' ? 'LIV Hospitality<br>Design Awards' : 'Kohler Bold<br>Design Awards'}</span><span>${year}</span><span>${results[i].join('<br>')}</span></li>`).join('')}</ul>`;
@@ -97,13 +97,13 @@ function carousel(images, label, variant = 'dots') {
     </div>` : ''}
   </div>`;
 }
-function projectCard(project, { tile = '' } = {}) {
+function projectCard(project, { tile = '', mobileOrder } = {}) {
   const { id, name, type, image, location } = project;
   const href = `/work/${id}`;
   const photo = project.previewVideo
     ? `<video src="/assets/${project.previewVideo}" poster="/assets/${image}" autoplay muted loop playsinline preload="metadata" data-project-preview aria-label="${name}"></video>`
     : img(image, name, 'loading="lazy"') + (project.hoverVideo ? `<video class="project-hover-video" src="/assets/${project.hoverVideo}" muted loop playsinline preload="metadata" data-project-preview data-preview-mode="hover" aria-hidden="true"></video>` : '');
-  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}">
+  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}"${mobileOrder ? ` data-mobile-order="${mobileOrder}"` : ''}>
     <div class="project-photo">
       ${photo}
       <a class="tile-target" href="${href}" aria-label="View ${name}">${icon('dcad5.svg', 30.9902, 30.9902)}</a>
@@ -117,6 +117,7 @@ function projectCard(project, { tile = '' } = {}) {
 function projectCards() {
   return projects.map((project, index) => projectCard(project, {
     tile: `tile-${index + 1}`,
+    mobileOrder: [1, 2, 3, 4, 6, 5][index] ?? index + 1,
   })).join('');
 }
 
@@ -147,7 +148,9 @@ function home() {
       ${services.map(s => `<article class="service-preview">
         <div class="service-preview-photo">${img(s.image, s.title, 'loading="lazy"')}
           <div class="service-overlay"><p>${s.caption}</p>${link('Read More', `/services#${s.title.toLowerCase()}`)}</div>
+          <a class="service-mobile-link" href="/services#${s.title.toLowerCase()}" aria-label="${s.title}"></a>
         </div><h3>${s.title}</h3>
+        <div class="service-mobile-copy"><p>${s.caption}</p>${link('Read More', `/services#${s.title.toLowerCase()}`)}</div>
       </article>`).join('')}
     </div>
   </section>
@@ -187,7 +190,7 @@ function servicePage() {
   ];
   return `<div class="services-page">
     <h1 class="sr-only">Services</h1>
-    <div class="services-intro container"><p class="work-intro">We provide architecture and interior design services for hospitality and residential projects. From concept to completion, we develop spaces through thoughtful planning, material selection and attention to detail.</p></div>
+    <div class="services-intro container"><p class="work-intro services-desktop-intro">We provide architecture and interior design services for hospitality and residential projects. From concept to completion, we develop spaces through thoughtful planning, material selection and attention to detail.</p><p class="work-intro services-mobile-intro">Our work spans hospitality and residential interiors. Stay brings together hotels, resorts and serviced apartments, while Live focuses on private homes.</p></div>
     <div class="service-rows container">
       ${services.map((s, i) => `<section class="service-row" id="${s.title.toLowerCase()}"><h2 class="display">${s.title}</h2>
         <div class="service-copy"><div>${paragraphs(s.paragraphs)}</div>${link(`View ${s.type} projects`, `/work?category=${s.title.toLowerCase()}`)}</div>

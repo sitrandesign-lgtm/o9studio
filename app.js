@@ -141,7 +141,8 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
   }
   let cycle = 0;
   const measure = () => {
-    cycle = (cards[0].getBoundingClientRect().width + 24) * cards.length;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    cycle = (cards[0].getBoundingClientRect().width + gap) * cards.length;
     viewport.scrollLeft = cycle;
   };
   new ResizeObserver(measure).observe(viewport);
@@ -184,7 +185,9 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
   };
   viewport.addEventListener('pointerup', finish);
   viewport.addEventListener('pointercancel', finish);
-  viewport.addEventListener('lostpointercapture', finish);
+  viewport.addEventListener('lostpointercapture', event => {
+    if (event.target === viewport) finish();
+  });
   viewport.addEventListener('click', event => {
     if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
   }, true);
@@ -244,7 +247,13 @@ function applyFilter(category, updateUrl = false) {
     const style = getComputedStyle(card);
     bottom = Math.max(bottom, Number(style.getPropertyValue('--y')) + Number(style.getPropertyValue('--h')));
   });
-  workGrid.style.aspectRatio = `1400 / ${bottom + 37}`;
+  workGrid.style.setProperty('--work-grid-ratio', `1400 / ${bottom + 37}`);
+  const mobileCards = [...workGrid.querySelectorAll('[data-category]:not([hidden])')]
+    .sort((a, b) => Number(a.dataset.mobileOrder) - Number(b.dataset.mobileOrder));
+  mobileCards.forEach((card, index) => {
+    card.dataset.mobileSlot = String(index + 1);
+    card.style.setProperty('--mobile-slot', index + 1);
+  });
   if (updateUrl) {
     const url = new URL(location.href);
     if (selected === 'all') url.searchParams.delete('category');
@@ -301,7 +310,8 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (!naturalWidth || !naturalHeight) return;
     const width = carousel.clientWidth;
     const height = carousel.clientHeight;
-    const ratio = photo.tagName === 'VIDEO' ? 3 / 2 : naturalWidth < naturalHeight ? 4 / 5 : naturalWidth / naturalHeight;
+    const ratio = matchMedia('(max-width: 1023px)').matches ? width / height
+      : photo.tagName === 'VIDEO' ? 3 / 2 : naturalWidth < naturalHeight ? 4 / 5 : naturalWidth / naturalHeight;
     const mediaWidth = Math.min(width, height * ratio);
     const mediaHeight = mediaWidth / ratio;
     photo.style.width = `${mediaWidth}px`;
@@ -406,6 +416,39 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     event.preventDefault();
     selectSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
   });
+  if (isDetail || carousel.classList.contains('carousel-service')) {
+    let gesture;
+    let suppressClick = false;
+    carousel.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || (photos[current].tagName === 'VIDEO' && event.clientY > carousel.getBoundingClientRect().bottom - 48)) return;
+      suppressClick = false;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
+    });
+    carousel.addEventListener('pointermove', event => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (!gesture.horizontal && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { gesture = undefined; return; }
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+        gesture.horizontal = true;
+        carousel.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      }
+    });
+    carousel.addEventListener('pointerup', event => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      if (gesture.horizontal) {
+        suppressClick = true;
+        if (Math.abs(dx) > 40) selectSlide(current + (dx < 0 ? 1 : -1));
+      }
+      gesture = undefined;
+    });
+    carousel.addEventListener('pointercancel', () => { gesture = undefined; });
+    carousel.addEventListener('click', event => {
+      if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
+    }, true);
+  }
   carousel.querySelector('[data-enlarge]')?.addEventListener('click', () => {
     activeGallery = { carousel, step: delta => selectSlide(current + delta), resume: () => {
       if (photos[current].tagName === 'VIDEO') photos[current].play().catch(() => {});
