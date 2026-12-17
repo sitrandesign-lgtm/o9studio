@@ -178,10 +178,10 @@ Dùng template chung `workDetail()` cho mọi dự án. P Residence là mốc b�
 Theo frame [461:1171](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Studio?node-id=461-1171), áp dụng cho mọi route `/work/:id` dưới 1024px. Dùng chung header, drawer và footer mobile. Giữ dữ liệu, thứ tự ảnh/video và các link báo của từng dự án.
 
 - Header cao 105px, logo đen rộng 150px ở left 16px/top 28px. Nội dung bắt đầu y=186px, padding ngang 16px. Tên dự án 32/38px, cách gallery 16px.
-- Gallery full cột, tỷ lệ 358/420; ảnh/video crop cover. Counter nằm dưới ảnh cách 6px, chữ 16/24px; cách progress liên tục 10px. Vuốt ngang đổi slide; chạm giữa mở lightbox, vùng trái/phải chuyển ảnh. Controls video vẫn thao tác được.
-- Facts cách progress 32px, hai cột bằng nhau, gap 16px. Year/Size bên trái, Category/Scope/Location bên phải. Nhãn 13/18px, giá trị 16/22px, gap 4px; cho phép xuống dòng.
+- Box gallery full cột, tỷ lệ cố định 4/5, cùng tỷ lệ ảnh dọc để không dư khoảng trắng hai bên. Ảnh dọc dùng khổ 4:5; ảnh ngang giữ tỷ lệ gốc, video 3:2. Media căn giữa box, giữ khoảng trắng phía trên/dưới và chiều cao box khi đổi slide. Counter nằm dưới ảnh cách 18px, chữ 16/24px; cách progress liên tục 10px. Vuốt ngang đổi slide; chạm giữa mở lightbox, vùng trái/phải chuyển ảnh. Controls video vẫn thao tác được.
+- Facts cách progress 32px, hai cột bằng nhau, gap 16px. Year/Size bên trái, Category/Scope/Location bên phải. Nhãn và giá trị cùng body 16/20px, gap 4px; cho phép xuống dòng.
 - Story cách facts 80px, heading 32/38px, gap 24px. Nội dung 16/20px, cách đoạn 20px. Credits cách mô tả 48px; hàng gap 8px, hai cột tỷ lệ 112:230 với gap 16px, chữ 16/20px.
-- More projects cách credits 80px; heading 32/38px và View all projects 16/22px cùng hàng, tự xuống hàng ở viewport hẹp. Carousel cách heading 32px, mỗi lần một card full cột, gap 16px, ảnh 3:2 và caption 16/20px. Kéo ngang, tự căn lại theo card; phím trái/phải và link dự án vẫn hoạt động.
+- More projects cách credits 80px; heading 32/38px và View all projects 16/22px cùng hàng, tự xuống hàng ở viewport hẹp. Carousel cách heading 32px, mỗi lần một card full cột, gap 16px, ảnh 3:2 và caption 16/20px. Mobile dùng cuộn cảm ứng tự nhiên có quán tính và CSS scroll snap, không kéo bằng JavaScript hoặc nhảy vòng khi đang vuốt; chỉ hiện 5 card gốc. Kéo bằng chuột, phím trái/phải và link dự án vẫn hoạt động. Desktop giữ carousel vòng lặp.
 - Connect padding-block 100px, heading 28/32px, copy 16/20px, gap 24px; CTA 24/32px giữa hai border, có mũi tên. Footer mobile dùng body 16/20px.
 - Lightbox mobile padding 24px 16px 80px, ảnh contain, counter 16/24px ở left 16px/bottom 24px; không có progress line.
 

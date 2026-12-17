@@ -129,6 +129,7 @@ if (founderExpand) {
 for (const viewport of document.querySelectorAll('.related-projects')) {
   const track = viewport.querySelector('.related-track');
   const cards = [...track.children];
+  const mobileRelated = matchMedia('(max-width: 1023px)');
   for (const position of ['before', 'after']) {
     const clones = cards.map(card => {
       const clone = card.cloneNode(true);
@@ -143,16 +144,19 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
   const measure = () => {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     cycle = (cards[0].getBoundingClientRect().width + gap) * cards.length;
-    viewport.scrollLeft = cycle;
+    viewport.scrollTo({ left: mobileRelated.matches ? 0 : cycle, behavior: 'instant' });
   };
   new ResizeObserver(measure).observe(viewport);
   viewport.addEventListener('scroll', () => {
-    if (!cycle) return;
+    if (!cycle || mobileRelated.matches) return;
     if (viewport.scrollLeft < cycle * .5) viewport.scrollLeft += cycle;
     else if (viewport.scrollLeft > cycle * 1.5) viewport.scrollLeft -= cycle;
   });
   let pointer = null, lastX = 0, dragged = false, startX = 0;
   viewport.addEventListener('pointerdown', event => {
+    dragged = false;
+    // Let the browser handle touch momentum and CSS snapping on mobile.
+    if (mobileRelated.matches && event.pointerType === 'touch') return;
     if (event.button !== 0) return;
     viewport.scrollTo({ left: viewport.scrollLeft, behavior: 'instant' });
     pointer = event.pointerId;
@@ -310,8 +314,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (!naturalWidth || !naturalHeight) return;
     const width = carousel.clientWidth;
     const height = carousel.clientHeight;
-    const ratio = matchMedia('(max-width: 1023px)').matches ? width / height
-      : photo.tagName === 'VIDEO' ? 3 / 2 : naturalWidth < naturalHeight ? 4 / 5 : naturalWidth / naturalHeight;
+    const ratio = photo.tagName === 'VIDEO' ? 3 / 2 : naturalWidth < naturalHeight ? 4 / 5 : naturalWidth / naturalHeight;
     const mediaWidth = Math.min(width, height * ratio);
     const mediaHeight = mediaWidth / ratio;
     photo.style.width = `${mediaWidth}px`;
