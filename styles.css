@@ -239,7 +239,7 @@ dialog:not([open]){display:none}
 .editorial-section>div:first-child{padding-top:23px}
 .section-intro{margin-top:24px;max-width:454px}
 .accordion details{border-bottom:1px solid var(--line)}
-.accordion summary{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:36px;line-height:42px}
+.accordion summary{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:32px;line-height:38px}
 .accordion-icon{display:grid;place-items:center;flex:0 0 44px}
 .accordion-icon img:nth-child(2),.accordion details[open] .accordion-icon img:first-child{display:none}
 .accordion details[open] .accordion-icon img:nth-child(2){display:block}
