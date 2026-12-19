@@ -3,7 +3,7 @@
 .detail-wordmark{position:absolute;left:calc(25 * var(--u));top:calc(27 * var(--u))}
 .detail-wordmark img{transform:scale(var(--design-scale));transform-origin:top left}
 .detail-header .header-actions{gap:calc(64 * var(--u))}
-.detail-header .header-actions .text-link:hover{color:#666a50}
+.detail-header .header-actions .text-link:hover{color:var(--secondary)}
 .project-overview{display:grid;grid-template-columns:calc(301 * var(--u)) calc(926.241 * var(--u));gap:calc(54.88 * var(--u));padding-left:calc(20 * var(--u))}
 .overview-meta{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:0}
 dl,dd{margin:0}
@@ -22,7 +22,7 @@ dl,dd{margin:0}
 .gallery-arrows button:focus-visible{outline:2px solid white;outline-offset:-6px}
 .project-article{display:grid;grid-template-columns:calc(690 * var(--u)) calc(242 * var(--u));column-gap:calc(20 * var(--u));margin:calc(95 * var(--u)) 0 0 calc(375 * var(--u));padding-bottom:calc(125 * var(--u));align-items:start}
 .article-body h1{font-size:calc(56 * var(--u));line-height:1.0714286;letter-spacing:-.015em;margin-bottom:calc(42 * var(--u));max-width:100%}
-.article-copy{width:calc(541 * var(--u));font-size:calc(16 * var(--u));line-height:1.5625;color:#000}
+.article-copy{width:calc(541 * var(--u));font-size:calc(16 * var(--u));line-height:1.5625;color:var(--ink)}
 .article-copy p+p{margin-top:calc(25 * var(--u))}
 .article-intro{min-height:calc(612 * var(--u))}
 .facade-gallery{width:calc(454 * var(--u));aspect-ratio:454/681;margin-top:calc(22 * var(--u))}
@@ -48,7 +48,6 @@ dl,dd{margin:0}
 .related-card:hover .project-overlay,.related-card:focus-visible .project-overlay{opacity:1}
 .related-card h3{font-size:calc(24 * var(--u));line-height:1.25;margin-top:calc(16 * var(--u))}
 .related-card p{font-size:calc(14 * var(--u));line-height:1.4285714;color:var(--secondary);margin-top:calc(8 * var(--u))}
-.detail-page .connect-copy>.text-link{display:inline-block}
 .detail-page .contact-details>a{display:block;text-decoration:none}
 .detail-page .contact-details>a:hover{text-decoration:underline}
 .detail-page .footer-nav a{text-decoration:underline;text-underline-offset:3px}

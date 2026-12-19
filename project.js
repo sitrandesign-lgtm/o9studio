@@ -86,8 +86,8 @@ const vietnamese = {
   outro3: 'Với thiết kế thanh lịch và nội thất được lựa chọn kỹ lưỡng, Bare Han mang lại trải nghiệm nghỉ ngơi thư thái tại Đà Nẵng. Những chi tiết sinh động và bảng màu kết hợp ký ức thiết kế với xu hướng đương đại, tạo nên một không gian ấm cúng dành cho những tâm hồn tự do.',
   category: 'Loại hình', stay: 'Lưu trú', size: 'Diện tích', scope: 'Phạm vi', scopeValue: 'Thiết kế kiến trúc & nội thất', team: 'Thiết kế', collaborators: 'Cộng tác', photography: 'Nhiếp ảnh', awards: 'Giải thưởng', media: 'Báo chí',
   moreProjects: 'Dự án khác', viewAll: 'Xem tất cả dự án', indochineCaption: 'Lưu trú boutique · TP. Hồ Chí Minh', nangCaption: 'Căn hộ dịch vụ · Đà Nẵng', chibuCaption: 'Khu nghỉ dưỡng ven sông · Việt Nam',
-  connect: 'Kết nối với chúng tôi', opportunities: 'Dự án, hợp tác & cơ hội', connectCopy: 'Mỗi dự án bắt đầu từ một cuộc trò chuyện. Dù bạn đang muốn làm mới không gian, khám phá một ý tưởng hay gia nhập đội ngũ, chúng tôi luôn sẵn lòng lắng nghe. Hãy chia sẻ điều bạn đang ấp ủ để cùng tạo nên những không gian ý nghĩa.',
-  contactUs: 'Liên hệ', reach: 'Liên hệ với chúng tôi', findUs: 'Theo dõi chúng tôi', studio: 'Studio', work: 'Dự án', services: 'Dịch vụ', contact: 'Liên hệ', backTop: 'Về đầu trang'
+  connect: 'Kết nối với chúng tôi', connectCopy: 'Mỗi dự án bắt đầu bằng một cuộc trò chuyện. Nếu bạn đang lên kế hoạch cải tạo, muốn trao đổi về một ý tưởng hoặc quan tâm đến việc gia nhập studio, hãy chia sẻ với chúng tôi.',
+  contactUs: 'Liên hệ với chúng tôi', reach: 'Liên hệ với chúng tôi', findUs: 'Theo dõi chúng tôi', studio: 'Studio', work: 'Dự án', services: 'Dịch vụ', contact: 'Liên hệ', backTop: 'Về đầu trang'
 };
 function decorateUnderlines() {
   $$('.text-link, .back-top, .menu-links a').forEach(element => {

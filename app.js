@@ -147,6 +147,7 @@ if (founderExpand) {
   document.addEventListener('languagechange', syncLabel);
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const viewport of document.querySelectorAll('.related-projects')) {
   const track = viewport.querySelector('.related-track');
   const cards = [...track.children];
@@ -168,6 +169,14 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     viewport.scrollTo({ left: mobileRelated.matches ? 0 : cycle, behavior: 'instant' });
   };
   new ResizeObserver(measure).observe(viewport);
+  const autoSlide = new IntersectionObserver(([entry], observer) => {
+    if (entry.intersectionRatio < .4) return;
+    observer.disconnect();
+    if (reducedMotion.matches) return;
+    if (!cycle) measure();
+    viewport.scrollTo({ left: viewport.scrollLeft + cycle / cards.length, behavior: 'smooth' });
+  }, { threshold: .4 });
+  autoSlide.observe(viewport);
   viewport.addEventListener('scroll', () => {
     if (!cycle || mobileRelated.matches) return;
     if (viewport.scrollLeft < cycle * .5) viewport.scrollLeft += cycle;
@@ -175,6 +184,7 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
   });
   let pointer = null, lastX = 0, dragged = false, startX = 0;
   viewport.addEventListener('pointerdown', event => {
+    autoSlide.disconnect();
     dragged = false;
     // Let the browser handle touch momentum and CSS snapping on mobile.
     if (mobileRelated.matches && event.pointerType === 'touch') return;
@@ -184,6 +194,9 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     startX = lastX = event.clientX;
     dragged = false;
   });
+  viewport.addEventListener('wheel', event => {
+    if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) autoSlide.disconnect();
+  }, { passive: true });
   viewport.addEventListener('pointermove', event => {
     if (pointer !== event.pointerId) return;
     if (!dragged && Math.abs(event.clientX - startX) > 6) {
@@ -199,7 +212,7 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     const step = cycle / cards.length;
     viewport.scrollTo({
       left: Math.round(viewport.scrollLeft / step) * step,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
     });
   };
   const finish = () => {
@@ -224,6 +237,7 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     viewport.scrollLeft = (Math.round(viewport.scrollLeft / step) + (event.key === 'ArrowRight' ? 1 : -1)) * step;
   });
   viewport.addEventListener('focusin', event => {
+    autoSlide.disconnect();
     if (pointer !== null || !event.target.matches(':focus-visible')) return;
     const card = event.target.closest('.project-card');
     if (!card) return;
@@ -298,7 +312,6 @@ if (workGrid) {
   }));
 }
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
@@ -322,6 +335,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   let inView = true;
   let progress;
   let transition;
+  let photoMotion = [];
   if (photos.length < 2 && !carousel.querySelector('[data-enlarge]')) continue;
   photos.filter(photo => photo.tagName === 'VIDEO').forEach(video => {
     video.muted = true;
@@ -350,6 +364,19 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     carousel.style.setProperty('--media-width', `${mediaWidth}px`);
     carousel.style.setProperty('--media-height', `${mediaHeight}px`);
     carousel.style.setProperty('--photo-inset-x', `${(width - mediaWidth) / 2}px`);
+  }
+
+  function stopPhotoMotion() {
+    photoMotion.forEach(animation => animation.cancel());
+    photoMotion = [];
+  }
+
+  function easePhoto(photo, from, to) {
+    if (reducedMotion.matches) return;
+    photoMotion.push(photo.animate(
+      [{ translate: `${from}px 0px` }, { translate: `${to}px 0px` }],
+      { duration: 280, easing: getComputedStyle(carousel).getPropertyValue('--ease').trim() },
+    ));
   }
 
   if (isDetail) {
@@ -383,6 +410,17 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (next === current) return;
     clearTimeout(transition);
     const outgoing = photos[current];
+    const incoming = photos[next];
+    const direction = Math.sign(index - current);
+    const shift = isDetail ? Math.min(24, carousel.clientWidth * .06) * direction : 0;
+    const outgoingOffset = isDetail ? parseFloat(getComputedStyle(outgoing).translate) || 0 : 0;
+    const incomingStyle = isDetail ? getComputedStyle(incoming) : null;
+    const incomingOffset = incomingStyle && Number(incomingStyle.opacity) > 0
+      ? parseFloat(incomingStyle.translate) || 0 : shift;
+    if (isDetail) {
+      stopPhotoMotion();
+      outgoing.style.removeProperty('translate');
+    }
     if (outgoing.tagName === 'VIDEO') { outgoing.pause(); outgoing.tabIndex = -1; }
     photos.forEach(photo => photo.classList.remove('is-previous'));
     if (!isDetail) outgoing.classList.add('is-previous');
@@ -396,7 +434,13 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
       if (pause) photos[current].currentTime = 0;
       else if (activeGallery?.carousel !== carousel) photos[current].play().catch(() => {});
     }
-    if (isDetail) positionImageControls();
+    if (isDetail) {
+      positionImageControls();
+      if (activeGallery?.carousel !== carousel) {
+        easePhoto(outgoing, outgoingOffset, outgoingOffset - shift);
+        easePhoto(incoming, incomingOffset, 0);
+      }
+    }
     if (activeGallery?.carousel === carousel) syncLightbox();
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
     if (count) {
@@ -450,20 +494,41 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   if (isDetail || carousel.classList.contains('carousel-service')) {
     let gesture;
     let suppressClick = false;
+    const settleGesture = () => {
+      const photo = photos[current];
+      const offset = parseFloat(photo.style.translate) || 0;
+      photo.style.removeProperty('translate');
+      if (offset) easePhoto(photo, offset, 0);
+    };
     carousel.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'touch' || (photos[current].tagName === 'VIDEO' && event.clientY > carousel.getBoundingClientRect().bottom - 48)) return;
+      if (event.pointerType !== 'touch') return;
       suppressClick = false;
-      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
+      const photo = photos[current];
+      if (photo.tagName === 'VIDEO') {
+        const bounds = photo.getBoundingClientRect();
+        if (event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.bottom - 48 && event.clientY <= bounds.bottom) return;
+      }
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false, startOffset: 0 };
     });
     carousel.addEventListener('pointermove', event => {
       if (!gesture || gesture.id !== event.pointerId) return;
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
       if (!gesture.horizontal && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { gesture = undefined; return; }
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      if (!gesture.horizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
         gesture.horizontal = true;
         carousel.setPointerCapture(event.pointerId);
+        if (isDetail) {
+          gesture.startOffset = parseFloat(getComputedStyle(photos[current]).translate) || 0;
+          stopPhotoMotion();
+        }
+      }
+      if (gesture.horizontal) {
         event.preventDefault();
+        if (isDetail && !reducedMotion.matches) {
+          const offset = gesture.startOffset + Math.max(-36, Math.min(36, dx * .25));
+          photos[current].style.translate = `${offset}px 0px`;
+        }
       }
     });
     carousel.addEventListener('pointerup', event => {
@@ -471,11 +536,15 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
       const dx = event.clientX - gesture.x;
       if (gesture.horizontal) {
         suppressClick = true;
-        if (Math.abs(dx) > 40) selectSlide(current + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 40 && photos.length > 1) selectSlide(current + (dx < 0 ? 1 : -1));
+        else if (isDetail) settleGesture();
       }
       gesture = undefined;
     });
-    carousel.addEventListener('pointercancel', () => { gesture = undefined; });
+    carousel.addEventListener('pointercancel', () => {
+      if (isDetail && gesture?.horizontal) settleGesture();
+      gesture = undefined;
+    });
     carousel.addEventListener('click', event => {
       if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
     }, true);

@@ -29,10 +29,11 @@ Nguồn: `styles.css`, `:root`.
 | Token | Giá trị | Vai trò |
 | --- | --- | --- |
 | `--ink` | `#212121` | Chữ và trạng thái chính |
-| `--secondary` | `#646464` | Nhãn metadata, mô tả accordion |
-| `--muted` | `#929292` | Placeholder, tab Contact chưa chọn, chữ phụ |
+| `--secondary` | `#646464` | Nhãn metadata, mô tả accordion, hover link trong header project cũ |
+| `--muted` | `#929292` | Placeholder, filter Work/tab Contact chưa chọn, năm/kết quả Awards, chữ phụ |
 | `--line` | `#dcd8d0` | Viền và đường phân cách |
-| `--paper` | `#ffffff` | Nền |
+| `--paper` | `#ffffff` | Nền và chữ trắng trên hero, ảnh, nút |
+| `--error` | `#9c2525` | Thông báo lỗi form |
 | `--side` | `20px` | Padding ngang container |
 | `--gap` | `20px` | Khoảng cách cột mặc định |
 | `--section-gap` | `300px` desktop, `100px` mobile | Khoảng cách giữa các section chính |
@@ -90,11 +91,11 @@ Quyết định đã chốt: các heading trước đây 70px Light chuyển san
 
 | Biến thể | Chiều cao | Rộng logo | Top logo | Top menu |
 | --- | --- | --- | --- | --- |
-| Hero | 105px | 188.516px (Studio), tối đa 333.958px (Home) | 28px | 16px |
+| Hero | 105px | 188.516px (Studio), tối đa 267.166px (Home) | 28px | 16px |
 | Default | 105px | 150px | 28px | 16px |
 | Sticky | 86px | 118px | 25px | 21px |
 
-Logo Home cao 100px khi đủ chiều ngang, co theo tỷ lệ gốc với lề 16px mỗi bên ở màn hình nhỏ hơn. Tại viewport từ 425px trở xuống, logo nằm ở top 64px, dưới vùng bấm menu.
+Logo Home cao 80px khi đủ chiều ngang, co theo tỷ lệ gốc với lề 16px mỗi bên ở màn hình nhỏ hơn. Tại viewport từ 359px trở xuống, logo nằm ở top 64px, dưới vùng bấm menu.
 
 ## Gallery Home và Work
 
@@ -132,11 +133,11 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ranh giới layout desktop hiện có 1024px. Header dùng các biến thể chung; drawer, body token và footer mobile dùng chung với các trang còn lại. Khung tham chiếu rộng 390px, padding ngang 16px, nội dung 358px; chiều rộng ảnh co giãn theo container.
 
 - Hero cao `100svh`, tối thiểu 600px, caption 50/52px cách đáy 37px. Dùng Header / Hero.
-- Intro 32/38px, padding-top 64px, cách link 24px; link 16/20px căn phải. Selected Works cách Intro 100px và heading 32/38px, cách ảnh đầu 32px.
-- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Tại 390px: mọi card rộng full vùng nội dung 358px; tỷ lệ ảnh lần lượt là 280/187, 358/280, 358/224, 280/187, 260/350 và 358/267. Hai card cuối đổi thứ tự hiển thị trên mobile theo frame; dữ liệu và thứ tự desktop giữ nguyên. See All Projects căn phải, cách card cuối 48px.
+- Intro 32/38px, padding-top 64px, cách link 24px; link 16/20px căn trái. Selected Works cách Intro 100px và heading 32/38px, cách ảnh đầu 32px.
+- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Tại 390px: mọi card rộng full vùng nội dung 358px; tỷ lệ ảnh lần lượt là 280/187, 358/280, 358/224, 280/187, 260/350 và 358/267. Hai card cuối đổi thứ tự hiển thị trên mobile theo frame; dữ liệu và thứ tự desktop giữ nguyên. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
-- Awards, Featured và What we do cách section trước 100px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `#616161`.
-- Featured giữ hai cột, gap 16px, chữ 16/20px. Services xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn phải cách phần trước 24px. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
+- Awards, Featured và What we do cách section trước 100px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
+- Featured giữ hai cột, gap 16px, chữ 16/20px. Services xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái cách phần trước 24px. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
 - Connect cách section trước 100px, heading 28/32px, copy 16/20px; khoảng cách giữa heading, copy và Contact Us 24px. Contact Us 16/20px nằm giữa hai đường kẻ, cùng mũi tên bên phải. Chỉ label có underline.
 - Footer padding-top 100px/bottom 24px, biểu tượng 64 × 48.94px; contact, navigation, social xếp thành cột ở vùng phải, offset theo tỷ lệ 149/358. Các nhóm và phần copyright/Back to top cách nhau 48px.
 - Body, caption, button và link mobile dùng chung `--mobile-body-size:16px`; line-height thống nhất 20px; giữ khoảng cách giữa các phần đã chốt. Intro 32px, heading, hero và copyright 12px là các cấp chữ riêng. Mũi tên Contact giữ 24px.
@@ -150,7 +151,7 @@ Scope layout trong cùng breakpoint dưới 1024px, bằng `body.studio`. Tái s
 - About us xếp một cột, padding-top 64px, gap 24px. Heading và hai đoạn giới thiệu đều 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms. Desktop hiện đầy đủ nội dung.
 - Our Approach cách About us 100px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ trên/dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định mở Focus, mỗi lần mở một mục.
 - Founder cách accordion 100px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 16px; hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
-- Awards cách Founder 100px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả secondary `#616161` trên mobile, giữ quy chuẩn desktop hiện tại. Logo footer cách cuối Awards 100px.
+- Awards cách Founder 100px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả màu `--muted` trên mobile. Logo footer cách cuối Awards 100px.
 - Footer dùng bố cục mobile chung, chữ 16/20px, copyright 12/18px; nhãn Find us on và các link social dùng line-height 20px, gap 0 như navigation.
 
 
@@ -170,9 +171,9 @@ Theo frame 490:1354 (All), 490:1443 (Stay), 490:1520 (Live), trong breakpoint d�
 Theo frame [462:1183](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Studio?node-id=462-1183), dưới 1024px. Dùng chung header, drawer, footer và Connect mobile với project detail.
 
 - Dùng Header / Default. Intro bắt đầu y=153px, padding ngang 16px, chữ 32/38px. Mobile dùng đoạn intro về Stay/Live theo Figma; desktop giữ nội dung hiện có. Có bản dịch VI tương ứng.
-- Stay/Live xếp dọc: heading 32/38px, ảnh, mô tả 16/20px, CTA 16/22px căn về mép phải cột nội dung. Khoảng cách giữa heading, ảnh và mô tả 32px; giữa đoạn văn 20px, CTA cách phần mô tả 24px. Intro tới Stay 48px, Stay tới Live và Live tới Design process 100px.
+- Stay/Live xếp dọc: heading 32/38px, ảnh, mô tả 16/20px, CTA 16/22px căn trái. Khoảng cách giữa heading, ảnh và mô tả 32px; giữa đoạn văn 20px, CTA cách phần mô tả 24px. Intro tới Stay 48px, Stay tới Live và Live tới Design process 100px.
 - Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Không hiện pagination theo yêu cầu trước đó.
-- Design process và Execution Process cách nhau 48px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc. Mặc định mở mục đầu, mỗi nhóm chỉ mở một mục.
+- Design process và Execution Process cách nhau 100px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc. Mặc định mở mục đầu, mỗi nhóm chỉ mở một mục.
 - Các CTA dẫn tới `/work?category=stay`, `/work?category=live`; giữ menu, đổi ngôn ngữ, Contact và Back to top dùng chung.
 
 ## Project detail
@@ -190,7 +191,7 @@ Dùng template chung `workDetail()` cho mọi dự án. P Residence là mốc b�
 
 ### Media và lightbox
 
-- Trong gallery inline: ảnh dọc tự crop 4:5; video tự crop 3:2. Ảnh ngang dùng tỷ lệ gốc. Media nằm giữa khung, vùng con trỏ bám vào phần ảnh đang hiển thị.
+- Trong gallery inline: ảnh dọc tự crop 4:5; video tự crop 3:2. Ảnh ngang dùng tỷ lệ gốc. Media nằm giữa khung, vùng con trỏ bám vào phần ảnh đang hiển thị. Đổi media dùng fade và dịch ngang nhẹ 280ms, fade vào theo `--ease` và fade ra chậm ở đầu để giảm nháy trắng; khung gallery giữ kích thước và reduced motion được tôn trọng.
 - Vùng trái 40% là previous, giữa 20% là dấu cộng mở ảnh lớn, phải 40% là next. Trên chuột, cursor đi theo vị trí chuột, không hiện các icon cố định.
 - Video được autoplay tắt tiếng khi active; pause video khi chuyển khỏi slide. Giữ vùng controls video có thể thao tác.
 - Lightbox nền trắng, ảnh/video `contain` theo tỷ lệ gốc. Vùng trái/phải chuyển ảnh, vùng giữa dùng dấu đóng; counter ở góc trái dưới, không có progress line.
@@ -199,20 +200,20 @@ Dùng template chung `workDetail()` cho mọi dự án. P Residence là mốc b�
 ### Story, credits và More projects
 
 - Story cách overview 300px, chia cột `59.5% / phần còn lại`. Tagline tối đa 670px, 40/46px; nội dung cột phải tối đa 454px, 20/25px.
-- Các đoạn mô tả cách nhau 25px. Credits cách phần mô tả 110px, các hàng cách nhau 10px; nhãn chiếm 40%, gap 4px.
+- Các đoạn mô tả cách nhau 25px. Credits cách phần mô tả 110px, các hàng cách nhau 10px; nhãn chiếm 40%, gap 4px; tất cả nhãn, giá trị và link cùng màu `--ink`.
 - More projects cách đáy story/credits 300px. Heading và View all projects căn baseline; cách hàng ảnh 46px.
-- More projects hiện 3 card trong viewport, gap 24px, thumbnail 3:2; danh sách liên quan có 5 card, kéo ngang theo tương tác hiện có. Không áp tỷ lệ thumbnail 3:2 này lên mọi slot của gallery Home/Work.
+- More projects hiện 3 card trong viewport, gap 24px, thumbnail 3:2; danh sách liên quan có 5 card, kéo ngang theo tương tác hiện có. Khi 40% carousel đi vào vùng nhìn, tự trượt mượt một card đúng một lần trên desktop và mobile; bỏ qua nếu người dùng đã tương tác với carousel hoặc chọn reduced motion. Không áp tỷ lệ thumbnail 3:2 này lên mọi slot của gallery Home/Work.
 
 ## Project detail mobile
 
 Theo frame [461:1171](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Studio?node-id=461-1171), áp dụng cho mọi route `/work/:id` dưới 1024px. Dùng chung header, drawer và footer mobile. Giữ dữ liệu, thứ tự ảnh/video và các link báo của từng dự án.
 
 - Dùng Header / Default. Nội dung bắt đầu y=153px, padding ngang 16px. Tên dự án 32/38px, cách gallery 32px.
-- Box gallery full cột, tỷ lệ cố định 4/5, cùng tỷ lệ ảnh dọc để không dư khoảng trắng hai bên. Ảnh dọc dùng khổ 4:5; ảnh ngang giữ tỷ lệ gốc, video 3:2. Media căn giữa box, giữ khoảng trắng phía trên/dưới và chiều cao box khi đổi slide. Counter nằm dưới ảnh cách 16px, chữ 16/24px; cách progress liên tục 8px. Vuốt ngang đổi slide; chạm giữa mở lightbox, vùng trái/phải chuyển ảnh. Controls video vẫn thao tác được.
+- Box gallery full cột, tỷ lệ cố định 4/5, cùng tỷ lệ ảnh dọc để không dư khoảng trắng hai bên. Ảnh dọc dùng khổ 4:5; ảnh ngang giữ tỷ lệ gốc, video 3:2. Media căn giữa box, giữ khoảng trắng phía trên/dưới và chiều cao box khi đổi slide. Counter nằm dưới ảnh cách 16px, chữ 16/24px; cách progress liên tục 8px. Khi vuốt ngang, ảnh dịch nhẹ theo ngón tay, đổi ảnh bằng easing 280ms; nếu chưa đủ ngưỡng đổi ảnh, ảnh trở về vị trí giữa. Chạm giữa mở lightbox, vùng trái/phải chuyển ảnh. Controls video vẫn thao tác được.
 - Facts cách progress 32px, hai cột bằng nhau, gap 16px. Year/Size bên trái, Category/Scope/Location bên phải. Nhãn và giá trị cùng body 16/20px, gap 4px; cho phép xuống dòng.
 - Story cách facts 100px, heading 32/38px, gap 24px. Nội dung 16/20px, cách đoạn 20px. Credits cách mô tả 48px; hàng gap 8px, hai cột tỷ lệ 112:230 với gap 16px, chữ 16/20px.
 - More projects cách credits 100px; heading 32/38px và View all projects 16/22px cùng hàng, tự xuống hàng ở viewport hẹp. Carousel cách heading 32px, mỗi lần một card full cột, gap ngang 16px, ảnh 3:2 và caption 16/20px cách ảnh 8px. Mobile dùng cuộn cảm ứng tự nhiên có quán tính và CSS scroll snap, không kéo bằng JavaScript hoặc nhảy vòng khi đang vuốt; chỉ hiện 5 card gốc. Kéo bằng chuột, phím trái/phải và link dự án vẫn hoạt động. Desktop giữ carousel vòng lặp.
-- Connect cách section trước 100px, heading 28/32px, copy 16/20px, gap 24px; CTA 24/32px giữa hai border, có mũi tên. Logo footer cách CTA 100px, body footer 16/20px.
+- Connect dùng component chung với Home, cách section trước 100px, heading 28/32px, copy và CTA 16/20px, gap 24px; CTA nằm giữa hai border, có mũi tên. Logo footer cách CTA 100px, body footer 16/20px.
 - Lightbox mobile padding 24px 16px 80px, ảnh contain, counter 16/24px ở left 16px/bottom 24px; không có progress line.
 
 ## Studio và Awards
@@ -220,7 +221,7 @@ Theo frame [461:1171](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 - About us và cột nội dung cùng bắt đầu trên một hàng; cột text có padding-top 0.
 - Heading Our Approach căn theo Focus. Design process căn theo Discover the brief. Execution Process căn theo Develop technical drawings. Styling hiện dùng padding-top 23px cho cột trái của editorial section.
 - Founder: ảnh ở trái, quote ở phải; tên Long Tran / Principal & Founder nằm dưới quote. Nút mở rộng là dấu +/− ở bên phải hàng tên, nét biểu tượng 24px, vùng bấm 44px, cùng kích thước biểu tượng accordion phía trên.
-- Awards Home và Studio dùng cùng template xếp tên giải và năm thành một khối; kết quả ở cột bên cạnh. Trên Home, `.award-result` màu muted; trên Studio, tất cả text awards cùng màu primary theo yêu cầu riêng.
+- Awards Home và Studio dùng cùng template xếp tên giải và năm thành một khối; kết quả ở cột bên cạnh. Trên Home, `.award-year` và `.award-result` cùng màu muted trên desktop và mobile; trên desktop Studio, tất cả text awards cùng màu primary theo yêu cầu riêng.
 
 ## Contact
 
@@ -236,7 +237,7 @@ Theo frame [461:1171](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Studio?node-id=482-1195) và tab Join us 482:1349, áp dụng dưới 1024px.
 
 - Dùng Header / Default. Nội dung padding ngang 20px, Contact bắt đầu y=153px. Cụm Contact xếp hai cột bằng nhau, gap 16px, heading 32/38px bên trái và address 16/20px bên phải căn top, tự xuống dòng khi cần.
-- Tabs cách address 48px, chia hai cột đều nhau, chữ 24/30px; chiều cao 44.5px gồm border, giảm 50% khoảng trống từ line box chữ tới đường kẻ. Active primary/underline, inactive muted. Giữ keyboard navigation, trạng thái form khi đổi tab và URL `?tab=join`.
+- Cụm Contact có margin-bottom 100px trên mobile/tablet, kết hợp gap 48px của layout, tổng khoảng cách đến tabs 148px. Tabs chia hai cột đều nhau, chữ 24/30px; chiều cao 44.5px gồm border, giảm 50% khoảng trống từ line box chữ tới đường kẻ. Active primary/underline, inactive muted. Giữ keyboard navigation, trạng thái form khi đổi tab và URL `?tab=join`.
 - Form intro cách tabs 32px; heading 20/25px, mô tả 16/20px cách heading 24px. Cách nhóm input đầu 48px. Fields một cột, cao 56px, gap 16px; các nhóm cách 24px.
 - Nhóm dropdown cách nhóm input 24px. Dropdown padding-block 16px, chữ 16/20px, chevron 16px; cho phép nhãn nhiều dòng và giá trị đã chọn. Textarea tối thiểu 144px; nhập liệu 16px để tránh tự zoom trên điện thoại.
 - Attachment gap 16px, helper 16/20px; dropzone tối thiểu 72px, chữ 16/20px. Giữ giới hạn 5 file/25 MB và thao tác xóa file.
@@ -245,8 +246,9 @@ Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 ## Connect và chuyển động
 
-- Connect with us là section dùng chung, cách section trước 300px, cao 300px; heading trái, đoạn mời liên hệ và Contact Us ở cột phải.
+- Connect with us là section dùng chung cho Home, Services, mọi project detail và trang `project.html`. Contact Us dẫn tới `/contact`. Desktop cách section trước 300px, cao 300px; heading trái, đoạn mời liên hệ và Contact Us ở cột phải.
 - Copy tối đa 509px, margin-top 9px, cách Contact Us 72px. Heading dùng 40/46px, copy và CTA 20/25px.
+- Mobile/tablet dưới 1024px dùng chung layout một cột, cách section trước 100px, spacing nội dung 24px; heading 28/32px, copy và Contact Us 16/20px, CTA full cột cao tối thiểu 94px với hai đường kẻ và mũi tên 24px. Mỗi trang sử dụng cùng CSS component và nội dung EN/VI.
 - Ưu tiên các duration/easing hiện có; thumbnail zoom 450ms, underline sweep 520ms, fade carousel 900ms. Không thêm animation không phục vụ điều hướng hay feedback.
 - Giữ `prefers-reduced-motion`, focus-visible và các nhãn điều khiển; custom cursor không thay thế khả năng thao tác bằng bàn phím.
 
