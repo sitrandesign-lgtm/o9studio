@@ -398,7 +398,7 @@ dialog:not([open]){display:none}
   html:has(body:is(.home,.studio,.work,.project,.services,.contact)){scrollbar-gutter:auto}
   body:is(.home,.studio,.work,.project,.services,.contact),.detail-page .connect{
     min-width:0;--side:16px;--gap:16px;--mobile-body-size:16px;font-size:var(--mobile-body-size);line-height:20px;
-    --section-gap:100px;--subsection-gap:48px;--content-gap:32px;--component-gap:24px;
+    --section-gap:120px;--subsection-gap:48px;--content-gap:32px;--component-gap:24px;
     --body-gap:20px;--small-gap:16px;--caption-gap:8px;--hero-gap:64px;
   }
   body:is(.home,.studio,.work,.project,.services,.contact){
@@ -433,7 +433,8 @@ dialog:not([open]){display:none}
   .home .carousel-hero>.service-slide-step>span{opacity:0}
   .home .carousel-hero>.service-slide-step:focus-visible>span{opacity:1}
 
-  .home .home-intro{padding-top:var(--hero-gap);margin-bottom:0;display:flex;flex-direction:column;gap:var(--component-gap)}
+  .home .home-intro,.studio .studio-about{min-height:100svh;padding-block:var(--hero-gap);margin-bottom:0}
+  .home .home-intro{display:flex;flex-direction:column;justify-content:center;gap:var(--component-gap)}
   .home .home-intro p{max-width:none;font-size:32px;line-height:38px;letter-spacing:-.32px}
   .home .home-intro>.text-link{align-self:flex-start;margin:0;font-size:var(--mobile-body-size);line-height:20px;white-space:normal}
   .home .selected-work{padding-top:var(--section-gap)}
@@ -495,7 +496,7 @@ dialog:not([open]){display:none}
   .studio .studio-hero{height:100svh;min-height:600px}
   .studio .studio-hero .hero-caption{bottom:22px}
   .studio .studio-hero .hero-caption p{width:100%;max-width:358px;font-size:50px;line-height:52px;letter-spacing:-.5px;text-wrap:balance}
-  .studio .studio-about{grid-template-columns:minmax(0,1fr);gap:var(--component-gap);padding-top:var(--hero-gap);margin-bottom:0}
+  .studio .studio-about{grid-template-columns:minmax(0,1fr);gap:var(--component-gap);align-content:center}
   .studio .display,.studio .studio-about-copy{font-size:32px;line-height:38px;letter-spacing:-.32px}
   .studio .studio-about-expand{display:grid;width:44px;margin:var(--small-gap) 0 0 auto}
   .studio .studio-about-more{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 300ms var(--ease),opacity 300ms var(--ease),visibility 300ms}
@@ -583,8 +584,12 @@ dialog:not([open]){display:none}
   .project .related-track .project-caption>.text-link{max-width:100%}
   .project .related-track .project-caption>span{text-align:right}
   .project .footer-social>span{min-height:20px}
-  .project .image-dialog{padding:24px 16px 80px}
+  .project .image-dialog{padding:24px 16px 80px;overflow:hidden;touch-action:pan-y}
   .project :is(.lightbox-image,.lightbox-video){max-height:calc(100dvh - 104px)}
+  .project .lightbox-image{user-select:none;-webkit-user-drag:none}
+  .project .lightbox-stage>.icon-button{opacity:0;pointer-events:none;cursor:default}
+  .project .lightbox-stage>.icon-button:focus-visible{opacity:1;pointer-events:auto}
+  .project .lightbox-stage>.icon-button:focus-visible>img{opacity:1}
   .project .lightbox-progress{left:16px;font-size:16px;line-height:24px}
 
   /* Services mobile: Figma 462:1183. */

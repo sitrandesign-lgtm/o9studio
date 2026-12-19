@@ -32,10 +32,101 @@ const menu = document.querySelector('#site-menu');
 const menuOpeners = [...document.querySelectorAll('.menu-toggle')];
 const profile = document.querySelector('#profile-dialog');
 const lightbox = document.querySelector('#image-dialog');
+const lightboxStage = lightbox.querySelector('.lightbox-stage');
 const lightboxImage = lightbox.querySelector('.lightbox-image');
 const lightboxVideo = lightbox.querySelector('.lightbox-video');
+const mobileLightbox = matchMedia('(max-width: 1023px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 lightboxVideo.muted = true;
 let activeGallery;
+let lightboxGesture;
+let lightboxMotion;
+let suppressLightboxClick = false;
+
+function videoControlsAt(photo, event) {
+  if (photo.tagName !== 'VIDEO' || photo.hidden) return false;
+  const bounds = photo.getBoundingClientRect();
+  return event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.bottom - 48 && event.clientY <= bounds.bottom;
+}
+
+function visibleLightboxMedia() {
+  return lightboxVideo.hidden ? lightboxImage : lightboxVideo;
+}
+
+function easeLightboxMedia(media, offset, fade = false) {
+  lightboxMotion?.cancel();
+  if (reducedMotion.matches) return;
+  lightboxMotion = media.animate(
+    [{ translate: `${offset}px 0px`, opacity: fade ? .65 : 1 }, { translate: '0px 0px', opacity: 1 }],
+    { duration: 280, easing: getComputedStyle(lightbox).getPropertyValue('--ease').trim() },
+  );
+}
+
+lightbox.addEventListener('pointerdown', event => {
+  if (!mobileLightbox.matches || !event.isPrimary || event.button !== 0) return;
+  suppressLightboxClick = false;
+  const media = visibleLightboxMedia();
+  if (event.target.closest('button') || videoControlsAt(media, event)) return;
+  lightboxGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, media, horizontal: false, startOffset: 0 };
+});
+lightbox.addEventListener('pointermove', event => {
+  if (!lightboxGesture || lightboxGesture.id !== event.pointerId) return;
+  const gesture = lightboxGesture;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  if (!gesture.horizontal && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+    suppressLightboxClick = true;
+    lightboxGesture = undefined;
+    return;
+  }
+  if (!gesture.horizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+    gesture.horizontal = true;
+    gesture.startOffset = parseFloat(getComputedStyle(gesture.media).translate) || 0;
+    lightboxMotion?.cancel();
+    lightbox.setPointerCapture(event.pointerId);
+  }
+  if (gesture.horizontal) {
+    event.preventDefault();
+    if (!reducedMotion.matches) {
+      const offset = gesture.startOffset + Math.max(-36, Math.min(36, dx * .25));
+      gesture.media.style.translate = `${offset}px 0px`;
+    }
+  }
+});
+function finishLightboxSwipe(event, cancelled = false) {
+  const gesture = lightboxGesture;
+  if (!gesture || gesture.id !== event.pointerId) return;
+  lightboxGesture = undefined;
+  if (!gesture.horizontal) return;
+  suppressLightboxClick = true;
+  const offset = parseFloat(gesture.media.style.translate) || 0;
+  gesture.media.style.removeProperty('translate');
+  const dx = event.clientX - gesture.x;
+  if (!cancelled && Math.abs(dx) > 40 && activeGallery?.canStep) {
+    const direction = dx < 0 ? 1 : -1;
+    activeGallery.step(direction);
+    easeLightboxMedia(visibleLightboxMedia(), direction * 24, true);
+  } else if (offset) easeLightboxMedia(gesture.media, offset);
+}
+lightbox.addEventListener('pointerup', event => finishLightboxSwipe(event));
+lightbox.addEventListener('pointercancel', event => finishLightboxSwipe(event, true));
+lightbox.addEventListener('lostpointercapture', event => {
+  if (event.target === lightbox) finishLightboxSwipe(event, true);
+});
+lightbox.addEventListener('dragstart', event => { if (mobileLightbox.matches) event.preventDefault(); });
+lightbox.addEventListener('click', event => {
+  if (!mobileLightbox.matches) return;
+  if (suppressLightboxClick && event.detail !== 0) {
+    suppressLightboxClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
+  if (event.target === lightboxStage || !lightboxStage.contains(event.target)) {
+    lightbox.close();
+    event.stopImmediatePropagation();
+  }
+}, true);
 lightbox.querySelectorAll('[data-lightbox-step]').forEach(button => {
   button.addEventListener('click', () => activeGallery?.step(Number(button.dataset.lightboxStep)));
 });
@@ -44,7 +135,16 @@ lightbox.addEventListener('keydown', event => {
   event.preventDefault();
   activeGallery?.step(event.key === 'ArrowLeft' ? -1 : 1);
 });
-lightbox.addEventListener('close', () => { lightboxVideo.pause(); activeGallery?.resume(); activeGallery = undefined; });
+lightbox.addEventListener('close', () => {
+  lightboxMotion?.cancel();
+  lightboxImage.style.removeProperty('translate');
+  lightboxVideo.style.removeProperty('translate');
+  lightboxGesture = undefined;
+  suppressLightboxClick = false;
+  lightboxVideo.pause();
+  activeGallery?.resume();
+  activeGallery = undefined;
+});
 
 menuOpeners.forEach(button => {
   button.addEventListener('click', () => {
@@ -147,7 +247,6 @@ if (founderExpand) {
   document.addEventListener('languagechange', syncLabel);
 }
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const viewport of document.querySelectorAll('.related-projects')) {
   const track = viewport.querySelector('.related-track');
   const cards = [...track.children];
@@ -388,6 +487,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   }
 
   function syncLightbox() {
+    lightboxMotion?.cancel();
     const media = photos[current];
     const video = media.tagName === 'VIDEO';
     lightboxVideo.pause();
@@ -503,11 +603,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     carousel.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'touch') return;
       suppressClick = false;
-      const photo = photos[current];
-      if (photo.tagName === 'VIDEO') {
-        const bounds = photo.getBoundingClientRect();
-        if (event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.bottom - 48 && event.clientY <= bounds.bottom) return;
-      }
+      if (videoControlsAt(photos[current], event)) return;
       gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false, startOffset: 0 };
     });
     carousel.addEventListener('pointermove', event => {
@@ -550,12 +646,13 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     }, true);
   }
   carousel.querySelector('[data-enlarge]')?.addEventListener('click', () => {
-    activeGallery = { carousel, step: delta => selectSlide(current + delta), resume: () => {
+    activeGallery = { carousel, canStep: photos.length > 1, step: delta => selectSlide(current + delta), resume: () => {
       if (photos[current].tagName === 'VIDEO') photos[current].play().catch(() => {});
     } };
     syncLightbox();
     lightbox.querySelectorAll('[data-lightbox-step]').forEach(button => { button.hidden = photos.length < 2; });
     lightbox.showModal();
+    if (mobileLightbox.matches) lightbox.focus({ preventScroll: true });
   });
   if (pause) {
     pause.addEventListener('click', () => {
