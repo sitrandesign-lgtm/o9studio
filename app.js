@@ -7,19 +7,6 @@ document.title = page.title;
 document.body.classList.add(page.page);
 site.innerHTML = page.html;
 
-if (!CSS.supports('min-height', 'calc-size(max-content, (size + 100svh) / 2)')) {
-  for (const intro of document.querySelectorAll('.home-intro, .studio-about')) {
-    const measure = () => {
-      const first = intro.firstElementChild.getBoundingClientRect();
-      const last = intro.lastElementChild.getBoundingClientRect();
-      intro.style.setProperty('--intro-content-height', `${last.bottom - first.top}px`);
-    };
-    const observer = new ResizeObserver(measure);
-    for (const child of intro.children) observer.observe(child);
-    measure();
-  }
-}
-
 function preferredLanguage() {
   try { return localStorage.getItem('o9-language') === 'vi' ? 'vi' : 'en'; }
   catch { return 'en'; }

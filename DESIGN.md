@@ -54,7 +54,6 @@ Nguồn: `styles.css`, `:root`.
 | `--body-gap` | `20px` | Giữa các đoạn văn |
 | `--small-gap` | `16px` | Metadata, nút, các thành phần gần nhau |
 | `--caption-gap` | `8px` | Ảnh tới caption và các thành phần nhỏ |
-| `--hero-gap` | `64px` | Khoảng đệm gốc của Intro/About us, dùng một nửa cho spacing hiện tại |
 | `--page-content-start` | `153px` | Header / Default 105px cộng khoảng cách 48px tới nội dung |
 
 Footer đặt khoảng cách 120px ở padding-top chung; các section cuối trang kết thúc tại nội dung. Các nhóm footer cách nhau 48px, padding đáy 24px. Kích thước tương tác, tỷ lệ gallery, offset ảnh và mật độ bên trong các component có quy chuẩn riêng.
@@ -133,7 +132,7 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ranh giới layout desktop hiện có 1024px. Header dùng các biến thể chung; drawer, body token và footer mobile dùng chung với các trang còn lại. Khung tham chiếu rộng 390px, padding ngang 16px, nội dung 358px; chiều rộng ảnh co giãn theo container.
 
 - Hero cao `100svh`, tối thiểu 600px, caption 50/52px cách đáy 37px. Dùng Header / Hero.
-- Intro 32/38px, căn giữa nhóm văn bản và link theo chiều dọc. Giảm 50% khoảng trắng trên/dưới so với layout một màn hình, padding tối thiểu 32px; dùng `calc-size` theo chiều cao nội dung hoặc đo chiều cao bằng `ResizeObserver` khi trình duyệt chưa hỗ trợ. Link 16/20px căn trái, cách đoạn văn 24px. Selected Works cách Intro 120px và heading 32/38px, cách ảnh đầu 32px.
+- Intro 32/38px, padding trên/dưới 120px theo `--section-gap`, chiều cao section tự tăng theo nội dung. Link 16/20px căn trái, cách đoạn văn 24px. Selected Works cách Intro 120px và heading 32/38px, cách ảnh đầu 32px.
 - Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Tại 390px: mọi card rộng full vùng nội dung 358px; tỷ lệ ảnh lần lượt là 280/187, 358/280, 358/224, 280/187, 260/350 và 358/267. Hai card cuối đổi thứ tự hiển thị trên mobile theo frame; dữ liệu và thứ tự desktop giữ nguyên. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
 - Awards, Featured và What we do cách section trước 120px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
@@ -148,7 +147,7 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 Scope layout trong cùng breakpoint dưới 1024px, bằng `body.studio`. Tái sử dụng ảnh/logo, accordion và founder toggle đang có. Body/button là 16/20px theo yêu cầu mới nhất; các heading và đoạn lead giữ cấp chữ riêng của Figma.
 
 - Hero `100svh`, tối thiểu 600px, ảnh `1fa56.jpg` fill khung; scrim charcoal 48%. Caption 50/52px, rộng tối đa 358px, cách đáy 22px. Dùng Header / Hero.
-- About us xếp một cột, căn giữa nhóm heading và văn bản theo chiều dọc, khoảng trắng trên/dưới bằng 50% so với layout một màn hình, cùng quy tắc `calc-size`/fallback của Home Intro và padding tối thiểu 32px, gap 24px. Heading và hai đoạn giới thiệu đều 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms; section tự tăng chiều cao theo nội dung. Desktop hiện đầy đủ nội dung.
+- About us xếp một cột, padding trên/dưới 120px theo `--section-gap`, gap 24px. Heading và hai đoạn giới thiệu đều 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms; section tự tăng chiều cao theo nội dung. Desktop hiện đầy đủ nội dung.
 - Our Approach cách About us 120px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ trên/dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định mở Focus, mỗi lần mở một mục.
 - Founder cách accordion 120px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 16px; hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
 - Awards cách Founder 120px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả màu `--muted` trên mobile. Logo footer cách cuối Awards 120px.
