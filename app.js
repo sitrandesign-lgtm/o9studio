@@ -69,6 +69,11 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 const sticky = document.querySelector('.header-sticky');
 const hero = document.querySelector('.hero');
+const workFilterBar = document.querySelector('.work-filter-bar');
+const mobileWorkFilter = matchMedia('(max-width: 1023px)');
+function workFilterStart() {
+  return workFilterBar.previousElementSibling.getBoundingClientRect().bottom + parseFloat(getComputedStyle(workFilterBar).marginTop);
+}
 let lastScroll = Math.max(0, scrollY);
 let direction = 0;
 let distance = 0;
@@ -90,6 +95,10 @@ function updateHeader() {
   sticky.classList.toggle('is-visible', visible);
   sticky.inert = !visible;
   sticky.setAttribute('aria-hidden', String(!visible));
+  if (workFilterBar) {
+    const filterTop = visible ? sticky.offsetHeight : 0;
+    workFilterBar.classList.toggle('is-compact', mobileWorkFilter.matches && workFilterStart() <= filterTop);
+  }
   lastScroll = currentY;
 }
 function scheduleHeader() {
@@ -100,6 +109,7 @@ function scheduleHeader() {
 }
 window.addEventListener('scroll', scheduleHeader, { passive: true });
 window.addEventListener('resize', scheduleHeader);
+if (workFilterBar) new ResizeObserver(scheduleHeader).observe(workFilterBar.previousElementSibling);
 
 function toggleGroup(elements) {
   for (const element of elements) {
@@ -110,6 +120,17 @@ function toggleGroup(elements) {
 }
 
 document.querySelectorAll('.accordion').forEach(group => toggleGroup(group.querySelectorAll('details')));
+
+const studioAboutExpand = document.querySelector('.studio-about-expand');
+if (studioAboutExpand) {
+  const syncLabel = () => { studioAboutExpand.setAttribute('aria-label', t(studioAboutExpand.getAttribute('aria-expanded') === 'true' ? 'Collapse' : 'Expand')); };
+  studioAboutExpand.addEventListener('click', () => {
+    const expanded = studioAboutExpand.getAttribute('aria-expanded') !== 'true';
+    studioAboutExpand.setAttribute('aria-expanded', String(expanded));
+    syncLabel();
+  });
+  document.addEventListener('languagechange', syncLabel);
+}
 
 const founderExpand = document.querySelector('.founder-expand');
 if (founderExpand) {
@@ -267,7 +288,14 @@ function applyFilter(category, updateUrl = false) {
 }
 if (workGrid) {
   applyFilter(new URL(location.href).searchParams.get('category'));
-  filters.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter, true)));
+  filters.forEach(button => button.addEventListener('click', () => {
+    const returnToResults = workFilterBar.classList.contains('is-compact') && button.getAttribute('aria-pressed') !== 'true';
+    applyFilter(button.dataset.filter, true);
+    if (returnToResults) {
+      // Scrolling back reveals the shared sticky header, so reserve its height.
+      window.scrollTo({ top: scrollY + workFilterStart() - sticky.offsetHeight, behavior: 'instant' });
+    }
+  }));
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

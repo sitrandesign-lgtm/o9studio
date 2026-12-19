@@ -19,13 +19,15 @@ function navigation(current, className) {
     ${siteNav.map(([text, href]) => link(text, href, current === href ? 'aria-current="page"' : '')).join('')}
   </nav>`;
 }
-function header({ inverse = false, sticky = false } = {}) {
-  return `<header class="site-header${inverse ? ' header-inverse' : ''}${sticky ? ' header-sticky' : ''}" ${sticky ? 'inert aria-hidden="true"' : ''}>
+function header(variant) {
+  const hero = variant === 'hero';
+  const sticky = variant === 'sticky';
+  return `<header class="site-header header-${variant}" ${sticky ? 'inert aria-hidden="true"' : ''}>
     <div class="header-inner">
-      <a class="wordmark" href="/" aria-label="oNine home">${inverse ? icon('b45c8.svg', 400.749, 120) : icon('58332.svg', 118, 35.3339)}</a>
+      <a class="wordmark" href="/" aria-label="oNine home">${hero ? icon('b45c8.svg', 400.749, 120) : icon('58332.svg', 118, 35.3339)}</a>
       <div class="header-actions">${langs}${link('Get in touch', '/contact')}
         <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false">
-          ${inverse ? icon('8a969.svg', 32.4344, 15.51) : icon('bfe3e.svg', 32.4344, 15.51)}
+          ${hero ? icon('8a969.svg', 32.4344, 15.51) : icon('bfe3e.svg', 32.4344, 15.51)}
         </button>
       </div>
     </div>
@@ -158,13 +160,16 @@ function home() {
 }
 function studio() {
   return `<section class="hero studio-hero" aria-label="Studio at work">${img('1fa56.jpg', 'Drawing an interior plan by hand', 'fetchpriority="high"')}<div class="hero-scrim"></div><div class="hero-caption container"><p>We make meanings for spaces</p></div></section>
-    <section class="studio-about container two-columns"><h1 class="display">About us</h1><div>${paragraphs(studioIntro)}</div></section>
+    <section class="studio-about container two-columns">
+      <h1 class="display">About us</h1>
+      <div class="studio-about-copy"><p>${studioIntro[0]}</p><div class="studio-about-more" id="studio-about-more"><div>${paragraphs(studioIntro.slice(1))}</div></div><button class="icon-button studio-about-expand" type="button" aria-label="Expand" aria-expanded="false" aria-controls="studio-about-more"><span class="expand-icon" aria-hidden="true"></span></button></div>
+    </section>
     ${accordion('Our Approach', 'Taking inspiration from contemporary life, o9 Design studio creates designs that respond to the context and narrative of each project.', approach, 'studio-approach')}
     <section class="founder container two-columns">
       ${img('e6067.jpg', 'Long Tran, founder of o9 Studio', 'loading="lazy"')}
       <figure>
         <blockquote><p>${homeIntro}</p><div class="founder-more" id="founder-more" aria-hidden="true" inert><div><p>${studioIntro[1]}</p></div></div></blockquote>
-        <figcaption><span>Long Tran<br>Principal &amp; Founder</span><button class="icon-button founder-expand" type="button" aria-label="Expand" aria-expanded="false" aria-controls="founder-more"><span class="founder-expand-icon" aria-hidden="true"></span></button></figcaption>
+        <figcaption><span>Long Tran<br>Principal &amp; Founder</span><button class="icon-button founder-expand" type="button" aria-label="Expand" aria-expanded="false" aria-controls="founder-more"><span class="expand-icon" aria-hidden="true"></span></button></figcaption>
       </figure>
     </section>
     <section class="studio-awards recognition-awards-row container two-columns"><h2 class="display">Awards</h2>${awardList({ home: true, stacked: true })}</section>`;
@@ -295,11 +300,11 @@ export function renderPage(path) {
   const project = projects.find(p => p.id === id);
   const [name, render] = map[normalized] ?? (project ? [project.name, () => workDetail(id)] : ['Page not found', missing]);
   const current = project ? '/work' : normalized;
-  const overlayHeader = current === '/' || current === '/studio';
+  const headerVariant = current === '/' || current === '/studio' ? 'hero' : 'default';
   return {
     title: name === 'Home' ? 'o9 Studio — Interior Architecture Studio' : `${name} — o9 Studio`,
     page: name === 'Home' ? 'home' : project ? 'project' : name.toLowerCase().replaceAll(' ', '-'),
-    html: `${header({ inverse: overlayHeader })}${header({ sticky: true })}
+    html: `${header(headerVariant)}${header('sticky')}
       <main id="main">${render()}</main>${footer(current)}${drawer(current)}
       <dialog id="image-dialog" class="image-dialog" aria-label="Project photograph">
         <div class="lightbox-stage">
