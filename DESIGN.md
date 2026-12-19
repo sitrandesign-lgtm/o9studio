@@ -39,6 +39,7 @@ Nguồn: `styles.css`, `:root`.
 | `--section-gap` | `300px` desktop, `120px` mobile | Khoảng cách giữa các section chính |
 | `--canvas` | `2366px` | Chiều rộng tối đa container |
 | `--header-height` | `86px` | Header và offset của filter sticky |
+| `--desktop-row-height` | `92px` | Chiều cao tối thiểu của hàng Accordion và CTA trên desktop |
 | `--ease` | `cubic-bezier(.22,.61,.36,1)` | Nhịp chuyển động dùng chung |
 
 ### Spacing mobile
@@ -136,7 +137,7 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 - Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Tại 390px: mọi card rộng full vùng nội dung 358px; tỷ lệ ảnh lần lượt là 280/187, 358/280, 358/224, 280/187, 260/350 và 358/267. Hai card cuối đổi thứ tự hiển thị trên mobile theo frame; dữ liệu và thứ tự desktop giữ nguyên. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
 - Awards, Featured và What we do cách section trước 120px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
-- Featured giữ hai cột, gap 16px, chữ 16/20px. Services xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái cách phần trước 24px. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
+- Featured giữ hai cột, gap 16px, chữ 16/20px. Services xếp một cột, hai nút Our Services và Our Company Profile dùng cùng kiểu hàng có đường kẻ và mũi tên như Contact Us, cao tối thiểu 84px mỗi hàng, cách đoạn giới thiệu 24px. Khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái cách phần trước 24px. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
 - Connect cách section trước 120px, heading 28/32px, copy 16/20px; khoảng cách giữa heading, copy và Contact Us 24px. Contact Us 16/20px nằm giữa hai đường kẻ, cùng mũi tên bên phải. Chỉ label có underline.
 - Footer padding-top 120px/bottom 24px, biểu tượng 64 × 48.94px; contact, navigation, social xếp thành cột ở vùng phải, offset theo tỷ lệ 149/358. Các nhóm và phần copyright/Back to top cách nhau 48px.
 - Body, caption, button và link mobile dùng chung `--mobile-body-size:16px`; line-height thống nhất 20px; giữ khoảng cách giữa các phần đã chốt. Intro 32px, heading, hero và copyright 12px là các cấp chữ riêng. Mũi tên Contact giữ 24px.
@@ -245,9 +246,9 @@ Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 ## Connect và chuyển động
 
-- Connect with us là section dùng chung cho Home, Services, mọi project detail và trang `project.html`. Contact Us dẫn tới `/contact`. Desktop cách section trước 300px, cao 300px; heading trái, đoạn mời liên hệ và Contact Us ở cột phải.
-- Copy tối đa 509px, margin-top 9px, cách Contact Us 72px. Heading dùng 40/46px, copy và CTA 20/25px.
-- Mobile/tablet dưới 1024px dùng chung layout một cột, cách section trước 120px, spacing nội dung 24px; heading 28/32px, copy và Contact Us 16/20px, CTA full cột cao tối thiểu 94px với hai đường kẻ và mũi tên 24px. Mỗi trang sử dụng cùng CSS component và nội dung EN/VI.
+- Connect with us là section dùng chung cho Home, Services, mọi project detail và trang `project.html`. Contact Us dẫn tới `/contact`. Desktop cách section trước 300px, cao tối thiểu 300px và tự tăng theo nội dung; heading trái, đoạn mời liên hệ và Contact Us ở cột phải.
+- Copy tối đa 509px, margin-top 9px, cách Contact Us 46px. Heading dùng 40/46px, copy và CTA 20/25px. Contact Us và hai nút Our Services, Our Company Profile trên Home dùng cùng kiểu hàng cao tối thiểu 92px theo `--desktop-row-height`, label gạch chân, mũi tên 30px bên phải và đường kẻ 1px. Hàng CTA rộng bằng khối copy, tối đa 509px cho Connect và 572px cho nhóm giới thiệu Services trên Home. Hai nút Home xếp dọc, cách đoạn giới thiệu 46px.
+- Mobile/tablet dưới 1024px dùng chung layout một cột, cách section trước 120px, spacing nội dung 24px; heading 28/32px, copy và Contact Us 16/20px, CTA full cột cao tối thiểu 84px với hai đường kẻ và mũi tên 24px. Mỗi trang sử dụng cùng CSS component và nội dung EN/VI.
 - Ưu tiên các duration/easing hiện có; thumbnail zoom 450ms, underline sweep 520ms, fade carousel 900ms. Không thêm animation không phục vụ điều hướng hay feedback.
 - Giữ `prefers-reduced-motion`, focus-visible và các nhãn điều khiển; custom cursor không thay thế khả năng thao tác bằng bàn phím.
 

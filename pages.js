@@ -143,7 +143,7 @@ function home() {
     <div class="home-services-heading two-columns">
     <h2 class="display">What we do</h2>
     <div class="home-services-intro"><p>We design places to stay and spaces to call home. Working across architecture and interiors, we bring together thoughtful layouts.</p>
-      <div class="home-services-actions">${link('Our Services', '/services')}<button type="button" class="text-link" data-profile>Our Company Profile</button></div>
+      <div class="home-services-actions">${link('<span>Our Services</span>', '/services')}<button type="button" class="text-link" data-profile><span>Our Company Profile</span></button></div>
     </div>
     </div>
     <div class="two-columns">
