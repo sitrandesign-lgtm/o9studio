@@ -433,7 +433,13 @@ dialog:not([open]){display:none}
   .home .carousel-hero>.service-slide-step>span{opacity:0}
   .home .carousel-hero>.service-slide-step:focus-visible>span{opacity:1}
 
-  .home .home-intro,.studio .studio-about{min-height:100svh;padding-block:var(--hero-gap);margin-bottom:0}
+  .home .home-intro,.studio .studio-about{
+    --intro-padding:calc(var(--hero-gap) / 2);
+    min-height:calc((100svh + var(--intro-content-height,44svh)) / 2);
+    min-height:calc-size(max-content, (size + 100svh) / 2 - var(--intro-padding));
+    padding-block:var(--intro-padding);
+    margin-bottom:0;
+  }
   .home .home-intro{display:flex;flex-direction:column;justify-content:center;gap:var(--component-gap)}
   .home .home-intro p{max-width:none;font-size:32px;line-height:38px;letter-spacing:-.32px}
   .home .home-intro>.text-link{align-self:flex-start;margin:0;font-size:var(--mobile-body-size);line-height:20px;white-space:normal}

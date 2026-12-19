@@ -1,93 +1,261 @@
 [
   {
+    "file": "1fa56.jpg",
+    "before": 572955,
+    "after": 405100,
+    "width": 2200,
+    "height": 1466
+  },
+  {
     "file": "451c0.jpg",
-    "before": 8344853,
-    "after": 1312893,
-    "width": 2400,
-    "height": 1600
+    "before": 1312893,
+    "after": 666705,
+    "width": 1920,
+    "height": 1280
   },
   {
     "file": "4974e.jpg",
-    "before": 5313561,
-    "after": 819986,
-    "width": 2400,
-    "height": 1600
+    "before": 819986,
+    "after": 500268,
+    "width": 2200,
+    "height": 1466
   },
   {
     "file": "6888c.jpg",
-    "before": 6498255,
-    "after": 959496,
-    "width": 2400,
-    "height": 1500
+    "before": 959496,
+    "after": 491818,
+    "width": 1920,
+    "height": 1200
   },
   {
     "file": "6e9c4.jpg",
-    "before": 5697562,
-    "after": 723213,
-    "width": 2400,
-    "height": 1601
+    "before": 723213,
+    "after": 448517,
+    "width": 1920,
+    "height": 1281
   },
   {
     "file": "83305.jpg",
-    "before": 66147,
+    "before": 58207,
     "after": 58207,
     "width": 869,
     "height": 507
   },
   {
     "file": "93c23.jpg",
-    "before": 4082834,
+    "before": 510824,
     "after": 510824,
     "width": 2048,
     "height": 1346
   },
   {
     "file": "9df62.jpg",
-    "before": 4876429,
-    "after": 609565,
-    "width": 2400,
-    "height": 1601
+    "before": 609565,
+    "after": 377477,
+    "width": 1920,
+    "height": 1281
   },
   {
     "file": "b5cf1.jpg",
-    "before": 6130660,
-    "after": 722114,
-    "width": 2400,
-    "height": 1603
+    "before": 722114,
+    "after": 384934,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-01.jpg",
+    "before": 792027,
+    "after": 487445,
+    "width": 1280,
+    "height": 1920
+  },
+  {
+    "file": "bare-han-02.jpg",
+    "before": 865380,
+    "after": 537034,
+    "width": 1282,
+    "height": 1920
+  },
+  {
+    "file": "bare-han-03.jpg",
+    "before": 346161,
+    "after": 289093,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-04.jpg",
+    "before": 431550,
+    "after": 357028,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-05.jpg",
+    "before": 425453,
+    "after": 353444,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-06.jpg",
+    "before": 444303,
+    "after": 366916,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-07.jpg",
+    "before": 541719,
+    "after": 441612,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-08.jpg",
+    "before": 438303,
+    "after": 364058,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-09.jpg",
+    "before": 380990,
+    "after": 318159,
+    "width": 1282,
+    "height": 1920
+  },
+  {
+    "file": "bare-han-10.jpg",
+    "before": 478934,
+    "after": 397280,
+    "width": 1920,
+    "height": 1282
+  },
+  {
+    "file": "bare-han-facade.jpg",
+    "before": 986174,
+    "after": 519821,
+    "width": 1280,
+    "height": 1920
+  },
+  {
+    "file": "bare-han-interior.jpg",
+    "before": 533399,
+    "after": 299686,
+    "width": 1920,
+    "height": 1282
   },
   {
     "file": "bed8c.jpg",
-    "before": 4848441,
-    "after": 540521,
-    "width": 2400,
-    "height": 1600
+    "before": 540521,
+    "after": 339266,
+    "width": 1920,
+    "height": 1280
   },
   {
     "file": "c53ff.jpg",
-    "before": 4535574,
-    "after": 628114,
-    "width": 2400,
-    "height": 1609
+    "before": 628114,
+    "after": 481040,
+    "width": 2200,
+    "height": 1475
   },
   {
     "file": "d5609.jpg",
-    "before": 5759071,
-    "after": 677624,
-    "width": 2400,
-    "height": 1603
+    "before": 677624,
+    "after": 470995,
+    "width": 2200,
+    "height": 1469
   },
   {
     "file": "e3dae.jpg",
-    "before": 4920089,
-    "after": 526293,
-    "width": 2400,
-    "height": 1600
+    "before": 526293,
+    "after": 346706,
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "e6067.jpg",
+    "before": 87250,
+    "after": 87250,
+    "width": 736,
+    "height": 920
   },
   {
     "file": "fbf0f.jpg",
-    "before": 238093,
-    "after": 40062,
-    "width": 1200,
+    "before": 96534,
+    "after": 96534,
+    "width": 1059,
     "height": 421
+  },
+  {
+    "file": "p-residence-01.jpg",
+    "before": 440726,
+    "after": 370921,
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "p-residence-02.jpg",
+    "before": 505831,
+    "after": 417811,
+    "width": 1920,
+    "height": 1287
+  },
+  {
+    "file": "p-residence-03.jpg",
+    "before": 450753,
+    "after": 376551,
+    "width": 1280,
+    "height": 1920
+  },
+  {
+    "file": "p-residence-04.jpg",
+    "before": 454431,
+    "after": 377307,
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "p-residence-05.jpg",
+    "before": 325015,
+    "after": 273725,
+    "width": 1280,
+    "height": 1920
+  },
+  {
+    "file": "p-residence-06.jpg",
+    "before": 349303,
+    "after": 293963,
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "p-residence-07.jpg",
+    "before": 295971,
+    "after": 295971,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "p-residence-08.jpg",
+    "before": 412224,
+    "after": 345999,
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "p-residence-09.jpg",
+    "before": 414938,
+    "after": 346764,
+    "width": 1280,
+    "height": 1920
+  },
+  {
+    "file": "p-residence-10.jpg",
+    "before": 504864,
+    "after": 419802,
+    "width": 1920,
+    "height": 1280
   }
 ]
