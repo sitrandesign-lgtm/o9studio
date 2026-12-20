@@ -152,7 +152,7 @@ Scope layout trong cùng breakpoint dưới 1024px, bằng `body.studio`. Tái s
 - Our Approach cách About us 120px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ trên/dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định đóng tất cả các mục, mỗi lần mở một mục.
 - Founder cách accordion 120px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 16px; hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
 - Awards cách Founder 120px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả màu `--muted` trên mobile. Logo footer cách cuối Awards 120px.
-- Footer dùng bố cục mobile chung, chữ 16/20px, copyright 12/18px; nhãn Find us on và các link social dùng line-height 20px, gap 0 như navigation.
+- Footer dùng bố cục mobile chung, chữ 16/20px, copyright 12/18px; nhãn Find us on cách danh sách social 20px, các link social dùng line-height 20px như navigation.
 
 
 ## Work mobile
@@ -256,4 +256,4 @@ Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 Khi người dùng đổi quy chuẩn, cập nhật mục tương ứng thay vì thêm một quyết định mâu thuẫn vào cuối file. Phân biệt rõ giá trị tham chiếu thiết kế, giá trị CSS hiện có và tính năng chưa triển khai. Đặc biệt kiểm tra crop media, ngắt dòng caption, các trạng thái filter và tab Contact sau khi sửa style dùng chung.
 
-Footer mobile: nhóm Find us on và các link mạng xã hội có gap 0, line-height 20px giống nhóm Studio / Work / Services / Contact; khoảng cách giữa các nhóm là 48px.
+Footer mobile: nhãn Find us on có margin-bottom 20px trước các link mạng xã hội. Các link có line-height 20px giống nhóm Studio / Work / Services / Contact; khoảng cách giữa các nhóm là 48px.

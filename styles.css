@@ -492,6 +492,7 @@ dialog:not([open]){display:none}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-grid address{order:1;max-width:187px;line-height:20px}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-nav{order:2;padding-left:0}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-social{order:3;flex-direction:column;gap:0}
+  .site-footer .footer-social>span,.detail-page .footer>.social-label{margin-bottom:var(--body-gap,20px)}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-social>div{gap:0}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-base{position:static;margin-top:var(--subsection-gap);align-items:flex-start;gap:var(--small-gap)}
   :is(.home,.studio,.work,.project,.services,.contact) .footer-base p{font-size:12px;line-height:18px}
