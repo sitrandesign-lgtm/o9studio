@@ -611,6 +611,8 @@ dialog:not([open]){display:none}
   .services .service-row+.service-row{margin-top:var(--section-gap)}
   .services .service-row>.display{order:1}
   .services .service-row>.carousel{order:2;aspect-ratio:358/248;margin:0;touch-action:pan-y}
+  .services .carousel-service>.service-slide-step>span{opacity:0}
+  .services .carousel-service>.service-slide-step:focus-visible>span{opacity:1}
   .services .service-copy{order:3;gap:var(--component-gap);max-width:none}
   .services .service-copy p+p{margin-top:var(--body-gap)}
   .services .service-copy>.text-link{align-self:flex-start;text-align:left;font-size:16px;line-height:22px}

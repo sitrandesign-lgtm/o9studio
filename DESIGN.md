@@ -149,7 +149,7 @@ Scope layout trong cùng breakpoint dưới 1024px, bằng `body.studio`. Tái s
 
 - Hero `100svh`, tối thiểu 600px, ảnh `1fa56.jpg` fill khung; scrim charcoal 48%. Caption 50/52px, rộng tối đa 358px, cách đáy 22px. Dùng Header / Hero.
 - About us xếp một cột, padding trên/dưới 120px theo `--section-gap`, gap 24px. Heading và hai đoạn giới thiệu đều 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms; section tự tăng chiều cao theo nội dung. Desktop hiện đầy đủ nội dung.
-- Our Approach cách About us 120px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ trên/dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định mở Focus, mỗi lần mở một mục.
+- Our Approach cách About us 120px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ trên/dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định đóng tất cả các mục, mỗi lần mở một mục.
 - Founder cách accordion 120px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 16px; hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
 - Awards cách Founder 120px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả màu `--muted` trên mobile. Logo footer cách cuối Awards 120px.
 - Footer dùng bố cục mobile chung, chữ 16/20px, copyright 12/18px; nhãn Find us on và các link social dùng line-height 20px, gap 0 như navigation.
@@ -172,8 +172,8 @@ Theo frame [462:1183](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 - Dùng Header / Default. Intro bắt đầu y=153px, padding ngang 16px, chữ 32/38px. Mobile dùng đoạn intro về Stay/Live theo Figma; desktop giữ nội dung hiện có. Có bản dịch VI tương ứng.
 - Stay/Live xếp dọc: heading 32/38px, ảnh, mô tả 16/20px, CTA 16/22px căn trái. Khoảng cách giữa heading, ảnh và mô tả 32px; giữa đoạn văn 20px, CTA cách phần mô tả 24px. Intro tới Stay 48px, Stay tới Live và Live tới Design process 120px.
-- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Không hiện pagination theo yêu cầu trước đó.
-- Design process và Execution Process cách nhau 120px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc. Mặc định mở mục đầu, mỗi nhóm chỉ mở một mục.
+- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Ẩn pagination và mũi tên mặc định; mũi tên hiện khi điều khiển bằng bàn phím.
+- Design process và Execution Process cách nhau 120px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc. Mặc định đóng tất cả các mục, mỗi nhóm chỉ mở một mục.
 - Các CTA dẫn tới `/work?category=stay`, `/work?category=live`; giữ menu, đổi ngôn ngữ, Contact và Back to top dùng chung.
 
 ## Project detail

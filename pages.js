@@ -79,7 +79,7 @@ function awardList({ home = false, stacked = false } = {}) {
 function accordion(title, intro, rows, id) {
   return `<section class="editorial-section container two-columns" aria-labelledby="${id}">
     <div><h2 id="${id}" class="display">${title}</h2><p class="section-intro">${intro}</p></div>
-    <div class="accordion">${rows.map(([label, copy], i) => `<details ${i === 0 ? 'open' : ''}>
+    <div class="accordion">${rows.map(([label, copy]) => `<details>
       <summary><span>${label}</span><span class="accordion-icon">${icon('f2ddb.svg', 24, 24)}${icon('41d4c.svg', 24, 24)}</span></summary>
       <div class="accordion-body"><p>${copy}</p></div>
     </details>`).join('')}</div>
