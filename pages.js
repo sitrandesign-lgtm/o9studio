@@ -6,9 +6,11 @@ import {
 export const siteNav = [['Studio', '/studio'], ['Work', '/work'], ['Services', '/services'], ['Contact', '/contact']];
 const img = (file, alt = '', attrs = '') => `<img src="/assets/${file}" alt="${alt}" ${attrs}>`;
 const icon = (file, width, height) => img(file, '', `width="${width}" height="${height}"`);
+const previousArrow = icon('arrow-prev.svg', 31.1126, 31.1127);
+const nextArrow = icon('arrow-next.svg', 31.1127, 31.1127);
 const link = (text, href, extra = '') => `<a class="text-link" href="${href}" ${extra}>${text}</a>`;
 const paragraphs = list => list.map(p => `<p>${p}</p>`).join('');
-const address = '<a href="tel:+84906668409">(+84) 90 666 84 09</a><br><a href="mailto:info@o9studio.com">info@o9studio.com</a><br><a href="https://maps.app.goo.gl/Cp1nCj2Te1iijdA86" target="_blank" rel="noopener noreferrer">19 Hoang Sa, Dakao Ward,<br>District 1, HCMC, Vietnam</a>';
+const address = '<a href="tel:+84906668409">(+84) 90 666 84 09</a><br><a href="mailto:info@o9studio.com">info@o9studio.com</a><br><a href="https://maps.app.goo.gl/Cp1nCj2Te1iijdA86" target="_blank" rel="noopener noreferrer">19 Hoang Sa, <br class="address-ward-break">Saigon Ward,<br>HCMC, Vietnam</a>';
 const langs = `<div class="languages" aria-label="Language">
   <button class="text-link" type="button" data-language="vi" aria-pressed="false">VI</button>
   <button class="text-link" type="button" data-language="en" aria-pressed="true">EN</button>
@@ -88,11 +90,11 @@ function accordion(title, intro, rows, id) {
 function carousel(images, label, variant = 'dots') {
   return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : ''}>
     ${images.map((file, i) => file.endsWith('.mp4') ? `<video class="carousel-photo${i === 0 ? ' is-active' : ''}" src="/assets/${file}" controls playsinline preload="metadata" aria-label="${label}, video" ${i === 0 ? '' : 'aria-hidden="true" tabindex="-1"'}></video>` : img(file, `${label}, image ${i + 1}`, `class="carousel-photo${i === 0 ? ' is-active' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'} ${variant === 'hero' && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}`)).join('')}
-    ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${icon('78102.svg', 32.6472, 31.1127)}</button>
-      <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>` : ''}
+    ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
+      <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
       <button class="carousel-enlarge icon-button" type="button" aria-label="Enlarge image" data-enlarge>${icon('dcad5.svg', 30.9902, 30.9902)}</button>` : ''}
-    ${['service', 'hero'].includes(variant) && images.length > 1 ? `<button class="service-slide-step service-slide-prev" type="button" aria-label="Previous image" data-step="-1"><span aria-hidden="true">←</span></button>
-      <button class="service-slide-step service-slide-next" type="button" aria-label="Next image" data-step="1"><span aria-hidden="true">→</span></button>` : ''}
+    ${['service', 'hero'].includes(variant) && images.length > 1 ? `<button class="service-slide-step service-slide-prev" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
+      <button class="service-slide-step service-slide-next" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
     ${variant === 'hero' ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
     ${variant === 'dots' && images.length > 1 ? `<div class="carousel-pagination" aria-label="Choose image">
       ${images.map((_, i) => `<button type="button" class="carousel-dot" aria-label="Show image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"><span></span></button>`).join('')}
@@ -211,7 +213,7 @@ function field(label, name, type, required = false) {
 }
 function selectField(name, label, options) {
   return `<details class="form-select" data-enquiry-select>
-    <summary><span class="select-label">${label}</span><span class="select-value"></span>${icon('15e73.svg', 16, 16)}</summary>
+    <summary><span class="select-label">${label}</span><span class="select-value"></span>${previousArrow}</summary>
     <fieldset class="select-options"><legend class="sr-only">${label}</legend>
       ${options.map(option => `<label><input type="radio" name="${name}" value="${option}"><span>${option}</span></label>`).join('')}
     </fieldset>
@@ -310,8 +312,8 @@ export function renderPage(path) {
         <div class="lightbox-stage">
           <img class="lightbox-image" alt="">
           <video class="lightbox-video" controls playsinline preload="metadata" hidden></video>
-          <button type="button" class="carousel-prev icon-button" aria-label="Previous image" data-lightbox-step="-1">${icon('78102.svg', 32.6472, 31.1127)}</button>
-          <button type="button" class="carousel-next icon-button" aria-label="Next image" data-lightbox-step="1">${icon('4bc3a.svg', 32.6472, 31.1127)}</button>
+          <button type="button" class="carousel-prev icon-button" aria-label="Previous image" data-lightbox-step="-1">${previousArrow}</button>
+          <button type="button" class="carousel-next icon-button" aria-label="Next image" data-lightbox-step="1">${nextArrow}</button>
           <button type="button" class="carousel-enlarge icon-button lightbox-close" aria-label="Close image" data-close>${icon('dcad5.svg', 30.9902, 30.9902)}</button>
         </div>
         <div class="lightbox-progress"><span data-lightbox-count></span></div>
