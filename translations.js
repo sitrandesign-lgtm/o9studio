@@ -84,7 +84,7 @@ const vi = new Map([
   ['Could not save on this device. Please try again.', 'Không thể lưu trên thiết bị này. Vui lòng thử lại.'],
   ['Location', 'Địa điểm'], ['Project', 'Dự án'], ['Year', 'Năm'], ['Category', 'Loại hình'], ['Scope', 'Phạm vi'], ['Size', 'Diện tích'],
   ['Design team', 'Nhóm thiết kế'], ['Collaborators', 'Đối tác'], ['Photography', 'Nhiếp ảnh'], ['Media', 'Báo chí'],
-  ['More projects', 'Dự án khác'], ['View all projects', 'Xem tất cả dự án'],
+  ['More projects', 'Dự án khác'], ['View all projects', 'Xem tất cả dự án'], ['Next project', 'Dự án tiếp theo'],
   [bareHan.tagline, 'Không gian lưu trú cho những tâm hồn tự do.'],
   [bareHan.description[0], 'Bare Han tiếp nối định hướng của Bare Boutique Stays về sự yên tĩnh và riêng tư. Khách có thể tự nhận và trả phòng. Mỗi căn studio được bố trí trên một tầng riêng.'],
   [bareHan.description[1], 'Gỗ, đá và kim loại tạo nên mặt đứng công trình. Mặt tiền mở đưa ánh sáng tự nhiên vào bên trong. Ba dải đứng nhấn mạnh chiều cao của tòa nhà.'],

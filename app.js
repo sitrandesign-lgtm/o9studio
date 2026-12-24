@@ -276,6 +276,13 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     viewport.scrollTo({ left: viewport.scrollLeft + cycle / cards.length, behavior: 'smooth' });
   }, { threshold: .4 });
   autoSlide.observe(viewport);
+  viewport.parentElement.querySelector('[data-related-next]').addEventListener('click', () => {
+    autoSlide.disconnect();
+    if (!cycle) measure();
+    const step = cycle / cards.length;
+    const next = (Math.round(viewport.scrollLeft / step) + 1) % cards.length;
+    viewport.scrollTo({ left: next * step, behavior: next === 0 || reducedMotion.matches ? 'instant' : 'smooth' });
+  });
   viewport.addEventListener('scroll', () => {
     if (!cycle || mobileRelated.matches) return;
     if (viewport.scrollLeft < cycle * .5) viewport.scrollLeft += cycle;

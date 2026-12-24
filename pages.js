@@ -281,7 +281,10 @@ function workDetail(id) {
       <dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${name === 'Media' && details?.media ? details.media.map(([title, url]) => link(title, url, 'target="_blank" rel="noopener noreferrer"')).join(', ') : value}</dd></div>`).join('')}</dl></div>
     </section>` : ''}
     <section class="more-projects"><div class="more-heading"><h2 class="display">More projects</h2>${link('View all projects', '/work')}</div>
-      <div class="related-projects" tabindex="0" role="region" aria-label="More projects carousel"><div class="related-track">${related.map(project => projectCard(project)).join('')}</div></div>
+      <div class="related-carousel">
+        <div class="related-projects" tabindex="0" role="region" aria-label="More projects carousel"><div class="related-track">${related.map(project => projectCard(project)).join('')}</div></div>
+        <button type="button" class="related-next carousel-next icon-button" aria-label="Next project" data-related-next>${nextArrow}</button>
+      </div>
     </section>
   </article>${connect()}`;
 }
@@ -293,6 +296,7 @@ export function renderPage(path) {
   const normalized = path.replace(/\/$/, '') || '/';
   const map = {
     '/': ['Home', home],
+    '/option-2': ['Home', home],
     '/studio': ['Studio', studio],
     '/work': ['Work', work],
     '/services': ['Services', servicePage],
@@ -302,12 +306,12 @@ export function renderPage(path) {
   const project = projects.find(p => p.id === id);
   const [name, render] = map[normalized] ?? (project ? [project.name, () => workDetail(id)] : ['Page not found', missing]);
   const current = project ? '/work' : normalized;
-  const headerVariant = current === '/' || current === '/studio' ? 'hero' : 'default';
+  const headerVariant = name === 'Home' || current === '/studio' ? 'hero' : 'default';
   return {
     title: name === 'Home' ? 'o9 Studio — Interior Architecture Studio' : `${name} — o9 Studio`,
     page: name === 'Home' ? 'home' : project ? 'project' : name.toLowerCase().replaceAll(' ', '-'),
     html: `${header(headerVariant)}${header('sticky')}
-      <main id="main">${render()}</main>${footer(current)}${drawer(current)}
+      <main id="main"${normalized === '/option-2' ? ' class="home-option-2"' : ''}>${render()}</main>${footer(current)}${drawer(current)}
       <dialog id="image-dialog" class="image-dialog" aria-label="Project photograph">
         <div class="lightbox-stage">
           <img class="lightbox-image" alt="">
