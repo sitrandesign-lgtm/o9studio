@@ -7,7 +7,7 @@ const vi = new Map([
   ['Interior Architecture Studio', 'Studio Kiến trúc Nội thất'], ['Get in touch', 'Liên hệ'], ['About us', 'Về chúng tôi'],
   ['Read more about us', 'Tìm hiểu về studio'], ['Selected Works', 'Dự án tiêu biểu'], ['See All Projects', 'Xem tất cả dự án'],
   ['Featured', 'Báo chí'], ['Awards', 'Giải thưởng'], ['Find us on', 'Theo dõi chúng tôi'], ['All rights reserved.', 'Bảo lưu mọi quyền.'],
-  ['Back to top', 'Về đầu trang'], ['Our Approach', 'Phương pháp thiết kế'], ['What we do', 'Lĩnh vực hoạt động'],
+  ['Home Option 2', 'Trang chủ 2'], ['Back to top', 'Về đầu trang'], ['Our Approach', 'Phương pháp thiết kế'], ['What we do', 'Lĩnh vực hoạt động'],
   ['Our Services', 'Dịch vụ của chúng tôi'], ['Our Company Profile', 'Hồ sơ năng lực'], ['Company profile', 'Hồ sơ năng lực'],
   ['Read More', 'Tìm hiểu thêm'], ['Connect with us', 'Kết nối với chúng tôi'], ['Contact Us', 'Liên hệ với chúng tôi'],
   ['All', 'Tất cả'], ['Stay', 'Lưu trú'], ['Live', 'Nhà ở'],

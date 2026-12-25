@@ -393,12 +393,6 @@ function applyFilter(category, updateUrl = false) {
     bottom = Math.max(bottom, Number(style.getPropertyValue('--y')) + Number(style.getPropertyValue('--h')));
   });
   workGrid.style.setProperty('--work-grid-ratio', `1400 / ${bottom + 37}`);
-  const mobileCards = [...workGrid.querySelectorAll('[data-category]:not([hidden])')]
-    .sort((a, b) => Number(a.dataset.mobileOrder) - Number(b.dataset.mobileOrder));
-  mobileCards.forEach((card, index) => {
-    card.dataset.mobileSlot = String(index + 1);
-    card.style.setProperty('--mobile-slot', index + 1);
-  });
   if (updateUrl) {
     const url = new URL(location.href);
     if (selected === 'all') url.searchParams.delete('category');

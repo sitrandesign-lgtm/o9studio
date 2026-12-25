@@ -43,7 +43,10 @@ function footer(current) {
       <div class="footer-social"><span>Find us on</span><div><span class="text-link">Instagram</span><span class="text-link">Facebook</span><span class="text-link">Youtube</span><span class="text-link">LinkedIn</span></div></div>
       ${navigation(current, 'footer-nav')}
     </div>
-    <div class="footer-base"><p>© 2027 o9 Design Studio <span>All rights reserved.</span></p>${link('Back to top', '#top')}</div>
+    <div class="footer-base">
+      <p>© 2027 o9 Design Studio <span>All rights reserved.</span></p>
+      <div class="footer-actions">${link('Home Option 2', '/option-2')}${link('Back to top', '#top')}</div>
+    </div>
   </footer>`;
 }
 function drawer(current) {
