@@ -26,7 +26,7 @@ address{font-style:normal}
 address a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-position:100% 96%;background-repeat:no-repeat;background-size:0 1px;transition:background-size 320ms var(--ease)}
 address a:is(:hover,:focus-visible){background-position:0 96%;background-size:100% 1px}
 .address-ward-break{display:none}
-@media(width < 380px){.address-ward-break{display:inline}}
+@media(max-width:1023px){.address-ward-break{display:inline}}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 [hidden]{display:none!important}
@@ -185,11 +185,10 @@ dialog:not([open]){display:none}
 .tile-target{position:absolute;inset:0;z-index:2;display:grid;place-items:center;transition:background-color 200ms var(--ease)}
 .tile-target img{opacity:0;transition:opacity 200ms var(--ease)}
 .project-photo:hover .tile-target,.tile-target:focus-visible{background-color:rgb(0 0 0 / .14)}
-.project-photo:hover .tile-target img,.tile-target:focus-visible img{opacity:1}
+.tile-target:focus-visible img{opacity:1}
 .tile-target:focus-visible{outline-offset:-5px;outline-color:white}
 @media(hover:hover) and (pointer:fine){
   .tile-target{cursor:url('/assets/dcad5.svg') 15 15,crosshair}
-  .project-photo:hover .tile-target:not(:focus-visible) img{opacity:0}
 }
 .project-caption{display:grid;grid-template-columns:min(182px,42%) minmax(0,1fr);align-items:start;margin-top:8px;min-height:25px;color:var(--ink);font-size:20px;line-height:25px;font-weight:400;letter-spacing:-.2px}
 .project-caption .text-link{max-width:calc(100% - 10px);background-size:0 1px}
@@ -225,9 +224,6 @@ dialog:not([open]){display:none}
 .home-services-heading .display{letter-spacing:-.015em}
 .home-services-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 36px;margin-top:32px}
 .home-services-actions>.text-link{display:flex;align-items:center;min-height:44px;background:none;text-align:left}
-#main:not(.home-option-2) .home-services-actions{min-height:var(--cta-row-height)}
-#main:not(.home-option-2) .home-services-actions>.text-link{flex:1;min-width:0}
-#main:not(.home-option-2) .home-services-actions>.text-link:last-child{justify-content:flex-end;text-align:right}
 .home-services-intro p,.home-services-actions{max-width:572px}
 .service-preview-photo{position:relative;overflow:hidden;aspect-ratio:3/2}
 .service-preview-photo>img{width:100%;height:100%;object-fit:cover;transition:transform 450ms var(--ease)}
@@ -454,19 +450,18 @@ dialog:not([open]){display:none}
   .home .selected-work>h2{position:static;font-size:32px;line-height:38px;letter-spacing:-.32px}
   .home .home-project-grid{margin-top:var(--content-gap)}
   .project-grid{display:flex;flex-direction:column;gap:var(--subsection-gap);aspect-ratio:auto}
-  .project-grid>.project-tile{position:static;width:100%}
-  .project-grid>[data-mobile-order="5"]{order:1}
-  .project-grid>[data-mobile-order="6"]{order:2}
+  /* Staggered gallery. Even slots sit right; tile-* is renumbered when Work is filtered. */
+  .project-grid>.project-tile{position:static;width:calc(100% * 5 / 6)}
+  .project-grid>:is(.tile-2,.tile-4,.tile-6){align-self:flex-end}
+  .project-grid>[data-portrait]{width:calc(100% * 2 / 3)}
   .project-grid .project-photo{aspect-ratio:358/224}
-  .project-grid [data-mobile-order="5"] .project-photo{aspect-ratio:260/350}
-  .project-grid .project-tile .project-caption{grid-template-columns:max-content minmax(0,1fr);column-gap:var(--caption-gap);margin-top:var(--caption-gap);min-height:20px;font-size:var(--mobile-body-size);line-height:20px;letter-spacing:0;white-space:normal}
+  /* No plus sign on mobile thumbnails, neither the icon nor the cursor. */
+  .project-card .tile-target{cursor:pointer}
+  .project-card .tile-target>img{display:none}
+  .project-grid>[data-portrait] .project-photo{aspect-ratio:3/4}
+  .project-grid .project-tile .project-caption{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;column-gap:var(--caption-gap);margin-top:var(--caption-gap);min-height:20px;font-size:var(--mobile-body-size);line-height:20px;letter-spacing:0;white-space:normal}
   .project-grid .project-caption>.text-link{max-width:100%}
   .project-grid .project-caption>span{text-align:right}
-  .home-option-2 .home-project-grid>.project-tile{width:calc(100% * 5 / 6);order:0}
-  .home-option-2 .home-project-grid>.project-tile:nth-child(even){align-self:flex-end}
-  .home-option-2 .home-project-grid>:is(.tile-3,.tile-6){width:calc(100% * 2 / 3)}
-  .home-option-2 .home-project-grid>:is(.tile-3,.tile-6)>.project-photo{aspect-ratio:3/4}
-  .home-option-2 .home-project-grid .project-caption{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
   .home .see-projects{margin:var(--subsection-gap) 0 0;font-size:var(--mobile-body-size);line-height:20px;text-align:left}
 
   .home .recognition{margin-top:var(--section-gap)}
@@ -512,6 +507,8 @@ dialog:not([open]){display:none}
   .studio .studio-hero .hero-caption{bottom:22px}
   .studio .studio-hero .hero-caption p{width:100%;max-width:358px;font-size:50px;line-height:52px;letter-spacing:-.5px;text-wrap:balance}
   .studio .studio-about{grid-template-columns:minmax(0,1fr);gap:var(--component-gap);align-content:center}
+  /* Hidden visually on mobile; kept as the page heading for screen readers. */
+  .studio .studio-about>h1{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
   .studio .display,.studio .studio-about-copy{font-size:32px;line-height:38px;letter-spacing:-.32px}
   .studio .studio-about-expand{display:grid;width:44px;margin:var(--small-gap) 0 0 auto}
   .studio .studio-about-more{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 300ms var(--ease),opacity 300ms var(--ease),visibility 300ms}
@@ -526,7 +523,7 @@ dialog:not([open]){display:none}
   .studio .accordion summary{min-height:44px;gap:12px;font-size:24px;line-height:30px;letter-spacing:-.24px}
   .studio .accordion summary>span:first-child{min-width:0}
   .studio .accordion-body{padding:var(--caption-gap) 0 0;font-size:var(--mobile-body-size);line-height:20px;letter-spacing:-.14px}
-  .studio .founder{grid-template-columns:minmax(0,1fr);gap:var(--small-gap);margin-top:var(--section-gap);padding-top:0}
+  .studio .founder{grid-template-columns:minmax(0,1fr);gap:var(--subsection-gap);margin-top:var(--section-gap);padding-top:0}
   .studio .founder>img{width:100%;aspect-ratio:358/482}
   .studio .founder blockquote{font-size:32px;line-height:38px;letter-spacing:-.32px}
   .studio .founder figcaption{margin-top:var(--small-gap);gap:var(--small-gap);align-items:flex-start;font-size:var(--mobile-body-size);line-height:20px}
@@ -610,6 +607,9 @@ dialog:not([open]){display:none}
   .services .service-row>.carousel{order:2;aspect-ratio:358/248;margin:0;touch-action:pan-y}
   .services .carousel-service>.service-slide-step>img{opacity:0}
   .services .carousel-service>.service-slide-step:focus-visible>img{opacity:1}
+  /* Always show the next arrow, aligned with the project detail carousel. */
+  .services .carousel-service>.service-slide-next{padding-right:26px}
+  .services .carousel-service>.service-slide-next>img{opacity:1}
   .services .service-copy{order:3;gap:var(--component-gap);max-width:none}
   .services .service-copy p+p{margin-top:var(--body-gap)}
   .services .service-copy>.text-link{align-self:flex-start;text-align:left;font-size:16px;line-height:22px}

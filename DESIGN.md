@@ -113,7 +113,7 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 - Kích thước Home gallery tham chiếu: aspect ratio `1400/2297`. Heading Selected Works đặt ở đầu bên trái, nằm trong khoảng trắng phía trên ảnh đầu.
 - Work filter All / Stay / Live luôn dùng cùng hệ slot. Sau khi lọc, các card đang hiện được gán lại `tile-1`, `tile-2`… theo thứ tự liên tục, không giữ lỗ trống của danh sách All. Chiều cao grid được tính lại theo slot cuối đang dùng.
 - Caption đặt tên và location cạnh nhau. Slot 1 và 4 giữ caption một dòng với cột location `max-content`, tránh ngắt “Ho Chi Minh City, Vietnam”.
-- Con trỏ khi hover thumbnail là dấu cộng đi theo chuột. Trên thiết bị dùng chuột, không hiện thêm dấu cộng cố định ở giữa ảnh. Giữ trạng thái focus bàn phím và phương án điều khiển cho thiết bị không hover.
+- Con trỏ khi hover thumbnail là dấu cộng đi theo chuột. Trên thiết bị dùng chuột, không hiện thêm dấu cộng cố định ở giữa ảnh. Dưới 1024px và trên thiết bị cảm ứng không hiện dấu cộng khi chạm. Giữ trạng thái focus bàn phím.
 - Ảnh/video fill khung bằng `object-fit:cover`; hover có lớp tối nhẹ và zoom 1.03 khi không yêu cầu reduced motion.
 - Bare Han dùng `bare-han-thumbnail.mp4` làm thumbnail autoplay, muted, loop, có poster `b5cf1.jpg`.
 - Chi-Bu Resort mặc định là ảnh `451c0.jpg`, hover/focus chuyển sang cùng video `bare-han-thumbnail.mp4` theo yêu cầu đã chốt. Không tự suy đoán đổi asset vì tên file.
@@ -135,10 +135,10 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 
 - Hero cao `100svh`, tối thiểu 600px, caption 50/52px cách đáy 37px. Dùng Header / Hero.
 - Intro 32/38px, padding trên/dưới 120px theo `--section-gap`, chiều cao section tự tăng theo nội dung. Link 16/20px căn trái, cách đoạn văn 24px. Selected Works cách Intro 120px và heading 32/38px, cách ảnh đầu 32px.
-- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Tại 390px, mọi card trên Home rộng full vùng nội dung 358px. Thumbnail ngang dùng tỷ lệ 358:224 trên Home và Option 2. Thumbnail dọc trên Home dùng 260:350; hai thumbnail The Nắng Suites trên Option 2 dùng 3:4. Hai card cuối Home đổi thứ tự hiển thị trên mobile theo frame; dữ liệu và thứ tự desktop giữ nguyên. See All Projects căn trái, cách card cuối 48px.
+- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Gallery so le: card ngang rộng 5/6 vùng nội dung, tỷ lệ 358:224; hai card The Nắng Suites rộng 2/3, tỷ lệ 3:4. Card lẻ căn trái, card chẵn căn phải. Caption chia hai cột bằng nhau. Thứ tự mobile giống desktop. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
 - Awards, Featured và What we do cách section trước 120px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
-- Featured giữ hai cột, gap 16px, chữ 16/20px. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu, cách đoạn 24px. Home chia hai nút thành hai cột cùng hàng cao tối thiểu 84px, giống Contact Us. Option 2 dùng link gạch chân với vùng bấm cao tối thiểu 44px và tự xuống hàng khi thiếu chỗ. Label dùng hiệu ứng gạch chân chung. Hai service xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái, cách cuối đoạn mô tả 56px như nhãn Contact Us. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
+- Featured giữ hai cột, gap 16px, chữ 16/20px. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu, cách đoạn 24px. Hai nút là link gạch chân với vùng bấm cao tối thiểu 44px và tự xuống hàng khi thiếu chỗ. Label dùng hiệu ứng gạch chân chung. Hai service xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái, cách cuối đoạn mô tả 56px như nhãn Contact Us. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
 - Connect cách section trước 120px, heading 28/32px, copy 16/20px; khoảng cách giữa heading, copy và Contact Us 24px. Contact Us 16/20px có nhãn gạch chân.
 - Footer padding-top 120px/bottom 24px, biểu tượng 64 × 48.94px; contact, navigation, social xếp thành cột ở vùng phải, offset theo tỷ lệ 149/358. Các nhóm cách nhau 48px; copyright/Back to top cách nhóm social 100px.
 - Body, caption, button và link mobile dùng chung `--mobile-body-size:16px`; line-height thống nhất 20px; giữ khoảng cách giữa các phần đã chốt. Intro 32px, heading, hero và copyright 12px là các cấp chữ riêng. Mũi tên Contact giữ 24px.
@@ -149,9 +149,9 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 Scope layout trong cùng breakpoint dưới 1024px, bằng `body.studio`. Tái sử dụng ảnh/logo, accordion và founder toggle đang có. Body/button là 16/20px theo yêu cầu mới nhất; các heading và đoạn lead giữ cấp chữ riêng của Figma.
 
 - Hero `100svh`, tối thiểu 600px, ảnh `1fa56.jpg` fill khung; scrim charcoal 48%. Caption 50/52px, rộng tối đa 358px, cách đáy 22px. Dùng Header / Hero.
-- About us xếp một cột, padding trên/dưới 120px theo `--section-gap`, gap 24px. Heading và hai đoạn giới thiệu đều 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms; section tự tăng chiều cao theo nội dung. Desktop hiện đầy đủ nội dung.
+- About us xếp một cột, padding trên/dưới 120px theo `--section-gap`. Heading “About us” ẩn trên mobile, chỉ giữ cho trình đọc màn hình. Hai đoạn giới thiệu 32/38px, letter-spacing −.32px, khoảng cách giữa hai đoạn 20px. Mặc định hiện đoạn đầu; nút +/− căn phải bên dưới phần văn bản đang hiện, cách 16px (icon 24px, vùng bấm 44px), mở/thu đoạn còn lại với chuyển động 300ms; section tự tăng chiều cao theo nội dung. Desktop hiện đầy đủ nội dung.
 - Our Approach cách About us 120px, heading 32/38px, intro 16/20px cách heading 24px và cách accordion 32px. Accordion có đường kẻ dưới từng hàng, summary 24/30px với vùng bấm tối thiểu 44px; padding hàng 8px trên/12px dưới. Nội dung 16/20px màu secondary, cách summary 8px. Mặc định đóng tất cả các mục, mỗi lần mở một mục.
-- Founder cách accordion 120px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 16px; hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
+- Founder cách accordion 120px, ảnh `e6067.jpg` full cột theo tỷ lệ 358/482. Quote 32/38px cách ảnh 48px (`--subsection-gap`); hàng tên và nút +/− cách quote 16px. Identity 16/20px, nút 44px và icon 24px. Đoạn mở rộng cách quote 20px, dùng cùng typography 32/38px và letter-spacing −.32px. Nút mở/thu nội dung dùng logic `aria-expanded`, `aria-hidden`, `inert` hiện có.
 - Awards cách Founder 120px, heading 32/38px, gap 24px. Hai cột 140:171, gap tham chiếu 47px; hàng min-height 64px và gap 16px. Text 16/20px; năm/kết quả màu `--muted` trên mobile. Logo footer cách cuối Awards 120px.
 - Footer dùng bố cục mobile chung, chữ 16/20px, copyright 12/18px; nhãn Find us on cách danh sách social 20px, các link social dùng line-height 20px như navigation.
 
@@ -162,9 +162,9 @@ Theo frame 490:1354 (All), 490:1443 (Stay), 490:1520 (Live), trong breakpoint d�
 
 - Dùng Header / Default. Intro bắt đầu y=153px, dùng 32/38px, padding ngang 16px.
 - Filter cách intro 48px, cao 64px, ba nhãn có khoảng cách ngang bằng nhau bằng flex space-between. All ở mép trái, Live ở mép phải, chữ 54/64px Light; active màu primary, inactive muted. Khi cuộn tới mép trên, filter sticky thu gọn còn 52px với chữ 24/30px, giữ vùng bấm tối thiểu 44px và nền trắng. Nếu Header / Sticky đang hiện, filter bám ngay dưới header; khi cuộn về intro, filter trở về kích thước ban đầu. Khi đổi category từ filter sticky, cuộn về đầu kết quả tương ứng. Không có underline/border dưới filter.
-- Gallery dùng chung CSS với Home, cách filter 32px, gap 48px. Card rộng hết vùng nội dung. Thumbnail ngang dùng 358:224, thumbnail dọc The Nắng Suites dùng 260:350. Caption cách ảnh 8px, tên bên trái và địa điểm bên phải, tự xuống dòng khi cần.
-- Thứ tự All trên mobile: P Residence, Bare Han, Nắng ngang, Bare Indochine, Nắng dọc, Chi-Bu. Stay: Bare Han, Nắng ngang, Nắng dọc, Chi-Bu. Live: P Residence, Bare Indochine.
-- CSS dùng `data-mobile-order` để giữ thứ tự và tỷ lệ thumbnail khi lọc. Desktop dùng thứ tự DOM, class `tile-*` và tỷ lệ gallery theo `--work-grid-ratio`.
+- Gallery dùng chung CSS với Home, cách filter 32px, gap 48px. Bố cục so le, độ rộng card và tỷ lệ thumbnail giống Home mobile. Caption cách ảnh 8px, tên bên trái và địa điểm bên phải, tự xuống dòng khi cần.
+- Thứ tự All trên mobile: P Residence, Bare Han, Nắng ngang, Bare Indochine, Chi-Bu, Nắng dọc. Stay: Bare Han, Nắng ngang, Chi-Bu, Nắng dọc. Live: P Residence, Bare Indochine.
+- CSS dùng `data-portrait` để giữ tỷ lệ thumbnail dọc và class `tile-*` (gán lại khi lọc) để giữ nhịp trái/phải. Desktop dùng thứ tự DOM, class `tile-*` và tỷ lệ gallery theo `--work-grid-ratio`.
 - Giữ URL `?category=stay`/`?category=live`, `aria-pressed`, link dự án và video thumbnail hiện có. Logo footer cách cuối gallery 120px. Footer dùng cùng component mobile như Studio.
 
 ## Services mobile
@@ -173,7 +173,7 @@ Theo frame [462:1183](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 - Dùng Header / Default. Intro bắt đầu y=153px, padding ngang 16px, chữ 32/38px. Mobile dùng đoạn intro về Stay/Live theo Figma; desktop giữ nội dung hiện có. Có bản dịch VI tương ứng.
 - Stay/Live xếp dọc: heading 32/38px, ảnh, mô tả 16/20px, CTA 16/22px căn trái. Khoảng cách giữa heading, ảnh và mô tả 32px; giữa đoạn văn 20px, CTA cách phần mô tả 24px. Intro tới Stay 48px, Stay tới Live và Live tới Design process 120px.
-- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Ẩn pagination và mũi tên mặc định; mũi tên hiện khi điều khiển bằng bàn phím.
+- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Ảnh tự chuyển sau mỗi 3 giây (cả desktop), đếm lại khi người dùng tự chuyển ảnh; dừng khi ngoài vùng nhìn, khi mở menu hoặc chọn reduced motion. Ẩn pagination. Chevron phải luôn hiện, cùng vị trí với gallery Project detail mobile; chevron trái chỉ hiện khi điều khiển bằng bàn phím.
 - Design process và Execution Process cách nhau 120px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc dưới từng hàng. Mặc định đóng tất cả các mục, mỗi nhóm chỉ mở một mục.
 - Các CTA dẫn tới `/work?category=stay`, `/work?category=live`; giữ menu, đổi ngôn ngữ, Contact và Back to top dùng chung.
 
@@ -248,7 +248,7 @@ Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 ## Connect và chuyển động
 
 - Connect with us là section dùng chung cho Home, Services, mọi project detail và trang `project.html`. Contact Us dẫn tới `/contact`. Desktop cách section trước 300px, cao tối thiểu 300px và tự tăng theo nội dung; heading trái, đoạn mời liên hệ và Contact Us ở cột phải.
-- Copy tối đa 600px, margin-top 9px, cách Contact Us 46px. Heading dùng 40/46px, copy và CTA 20/25px. Contact Us cao tối thiểu 92px theo `--cta-row-height`, có nhãn gạch chân. Hàng CTA rộng hết cột phải, thẳng hàng với cột ảnh Live trên Home. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu Services rộng tối đa 572px, cách đoạn 32px và dùng cùng chiều cao 92px với Contact Us trên Home. Option 2 dùng vùng bấm cao tối thiểu 44px cho hai nút này.
+- Copy tối đa 600px, margin-top 9px, cách Contact Us 46px. Heading dùng 40/46px, copy và CTA 20/25px. Contact Us cao tối thiểu 92px theo `--cta-row-height`, có nhãn gạch chân. Hàng CTA rộng hết cột phải, thẳng hàng với cột ảnh Live trên Home. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu Services rộng tối đa 572px, cách đoạn 32px, vùng bấm cao tối thiểu 44px.
 - Mobile/tablet dưới 1024px dùng chung layout một cột, cách section trước 120px, spacing nội dung 24px; heading 28/32px, copy và Contact Us 16/20px, CTA full cột cao tối thiểu 84px với nhãn gạch chân. Mỗi trang sử dụng cùng CSS component và nội dung EN/VI.
 - Ưu tiên các duration/easing hiện có; thumbnail zoom 450ms, underline sweep 520ms, fade carousel 900ms. Không thêm animation không phục vụ điều hướng hay feedback.
 - Giữ `prefers-reduced-motion`, focus-visible và các nhãn điều khiển; custom cursor không thay thế khả năng thao tác bằng bàn phím.
@@ -256,5 +256,7 @@ Theo frame [482:1195](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 ## Cập nhật tài liệu
 
 Khi người dùng đổi quy chuẩn, cập nhật mục tương ứng thay vì thêm một quyết định mâu thuẫn vào cuối file. Phân biệt rõ giá trị tham chiếu thiết kế, giá trị CSS hiện có và tính năng chưa triển khai. Đặc biệt kiểm tra crop media, ngắt dòng caption, các trạng thái filter và tab Contact sau khi sửa style dùng chung.
+
+Địa chỉ trên mobile (footer và Contact) luôn xuống dòng trước “Saigon Ward,”.
 
 Footer mobile: nhãn Find us on có margin-bottom 20px trước các link mạng xã hội. Các link có line-height 20px giống nhóm Studio / Work / Services / Contact; khoảng cách giữa các nhóm là 48px.

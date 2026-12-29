@@ -45,7 +45,7 @@ function footer(current) {
     </div>
     <div class="footer-base">
       <p>© 2027 o9 Design Studio <span>All rights reserved.</span></p>
-      <div class="footer-actions">${link('Home Option 2', '/option-2')}${link('Back to top', '#top')}</div>
+      <div class="footer-actions">${link('Back to top', '#top')}</div>
     </div>
   </footer>`;
 }
@@ -91,26 +91,26 @@ function accordion(title, intro, rows, id) {
   </section>`;
 }
 function carousel(images, label, variant = 'dots') {
-  return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : ''}>
+  return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : variant === 'service' ? 'data-autoplay="3000"' : ''}>
     ${images.map((file, i) => file.endsWith('.mp4') ? `<video class="carousel-photo${i === 0 ? ' is-active' : ''}" src="/assets/${file}" controls playsinline preload="metadata" aria-label="${label}, video" ${i === 0 ? '' : 'aria-hidden="true" tabindex="-1"'}></video>` : img(file, `${label}, image ${i + 1}`, `class="carousel-photo${i === 0 ? ' is-active' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'} ${variant === 'hero' && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}`)).join('')}
     ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
       <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
       <button class="carousel-enlarge icon-button" type="button" aria-label="Enlarge image" data-enlarge>${icon('dcad5.svg', 30.9902, 30.9902)}</button>` : ''}
     ${['service', 'hero'].includes(variant) && images.length > 1 ? `<button class="service-slide-step service-slide-prev" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
       <button class="service-slide-step service-slide-next" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
-    ${variant === 'hero' ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
+    ${variant === 'hero' || (variant === 'service' && images.length > 1) ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
     ${variant === 'dots' && images.length > 1 ? `<div class="carousel-pagination" aria-label="Choose image">
       ${images.map((_, i) => `<button type="button" class="carousel-dot" aria-label="Show image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"><span></span></button>`).join('')}
     </div>` : ''}
   </div>`;
 }
-function projectCard(project, { tile = '', mobileOrder } = {}) {
+function projectCard(project, { tile = '', portrait = false } = {}) {
   const { id, name, type, image, location } = project;
   const href = `/work/${id}`;
   const photo = project.previewVideo
     ? `<video src="/assets/${project.previewVideo}" poster="/assets/${image}" autoplay muted loop playsinline preload="metadata" data-project-preview aria-label="${name}"></video>`
     : img(image, name, 'loading="lazy"') + (project.hoverVideo ? `<video class="project-hover-video" src="/assets/${project.hoverVideo}" muted loop playsinline preload="metadata" data-project-preview data-preview-mode="hover" aria-hidden="true"></video>` : '');
-  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}"${mobileOrder ? ` data-mobile-order="${mobileOrder}"` : ''}>
+  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}"${portrait ? ' data-portrait' : ''}>
     <div class="project-photo">
       ${photo}
       <a class="tile-target" href="${href}" aria-label="View ${name}">${icon('dcad5.svg', 30.9902, 30.9902)}</a>
@@ -124,7 +124,7 @@ function projectCard(project, { tile = '', mobileOrder } = {}) {
 function projectCards() {
   return projects.map((project, index) => projectCard(project, {
     tile: `tile-${index + 1}`,
-    mobileOrder: [1, 2, 3, 4, 6, 5][index] ?? index + 1,
+    portrait: project.id === 'the-nang-suites',
   })).join('');
 }
 
@@ -299,7 +299,6 @@ export function renderPage(path) {
   const normalized = path.replace(/\/$/, '') || '/';
   const map = {
     '/': ['Home', home],
-    '/option-2': ['Home', home],
     '/studio': ['Studio', studio],
     '/work': ['Work', work],
     '/services': ['Services', servicePage],
@@ -314,7 +313,7 @@ export function renderPage(path) {
     title: name === 'Home' ? 'o9 Studio — Interior Architecture Studio' : `${name} — o9 Studio`,
     page: name === 'Home' ? 'home' : project ? 'project' : name.toLowerCase().replaceAll(' ', '-'),
     html: `${header(headerVariant)}${header('sticky')}
-      <main id="main"${normalized === '/option-2' ? ' class="home-option-2"' : ''}>${render()}</main>${footer(current)}${drawer(current)}
+      <main id="main">${render()}</main>${footer(current)}${drawer(current)}
       <dialog id="image-dialog" class="image-dialog" aria-label="Project photograph">
         <div class="lightbox-stage">
           <img class="lightbox-image" alt="">
