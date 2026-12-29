@@ -1,6 +1,6 @@
 import {
   studioIntro, homeIntro, connectCopy, projects, awards, publications,
-  approach, processes, services, enquiryChoices, bareHan, projectDetails,
+  approach, processes, services, enquiryChoices, projectDetails,
 } from './content.js';
 
 export const siteNav = [['Studio', '/studio'], ['Work', '/work'], ['Services', '/services'], ['Contact', '/contact']];
@@ -121,10 +121,10 @@ function projectCard(project, { tile = '', portrait = false } = {}) {
     </div>
   </article>`;
 }
-function projectCards() {
-  return projects.map((project, index) => projectCard(project, {
+function projectCards(list = projects) {
+  return list.map((project, index) => projectCard(project, {
     tile: `tile-${index + 1}`,
-    portrait: project.id === 'the-nang-suites',
+    portrait: project.portrait,
   })).join('');
 }
 
@@ -135,7 +135,7 @@ function home() {
   </section>
   <div class="home-intro container"><p>${homeIntro}</p>${link('Read more about us', '/studio')}</div>
   <section class="selected-work container">
-    <h2 class="display">Selected Works</h2><div class="project-grid home-project-grid">${projectCards()}</div>
+    <h2 class="display">Selected Works</h2><div class="project-grid home-project-grid">${projectCards(projects.slice(0, 6))}</div>
     <div class="see-projects">${link('See All Projects', '/work')}</div>
   </section>
   <section class="recognition container">
@@ -196,7 +196,7 @@ function work() {
 function servicePage() {
   const servicePhotos = [
     ['d5609.jpg', 'b5cf1.jpg', '6888c.jpg', '451c0.jpg', 'e3dae.jpg'],
-    ['9df62.jpg', 'bed8c.jpg', '6e9c4.jpg'],
+    ['9df62.jpg', 'bed8c.jpg', 'l-residence-01.jpg'],
   ];
   return `<div class="services-page">
     <h1 class="sr-only">Services</h1>
@@ -260,13 +260,13 @@ function workDetail(id) {
   const project = projects.find(p => p.id === id);
   if (!project) return missing();
   const details = projectDetails[id];
-  const credits = details?.credits ?? bareHan.credits;
+  const credits = details?.credits ?? [];
   const photos = details?.photos ?? projects.filter(p => p.id === id).map(p => p.image);
   const facts = [...(details?.facts ?? [['Category', project.type]])];
   if (project.location && !facts.some(([label]) => label === 'Location')) {
     facts.push(['Location', project.location]);
   }
-  const related = [projects[3], projects[5], projects[4], ...projects].filter((p, index, list) => list.findIndex(item => item.id === p.id) === index).slice(0, 5);
+  const related = [...new Set([projects[3], projects[5], projects[4], ...projects])].filter(p => p.id !== id).slice(0, 5);
   return `<article class="project-detail container" data-detail>
     <div class="detail-overview">
       <div class="detail-information">
@@ -281,7 +281,7 @@ function workDetail(id) {
       ${carousel(photos, project.name, 'detail')}
     </div>
     ${details ? `<section class="detail-story"><h2 class="display">${details.tagline}</h2><div>${paragraphs(details.description)}
-      <dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${name === 'Media' && details?.media ? details.media.map(([title, url]) => link(title, url, 'target="_blank" rel="noopener noreferrer"')).join(', ') : value}</dd></div>`).join('')}</dl></div>
+      ${credits.length ? `<dl class="detail-credits">${credits.map(([name, value]) => `<div><dt>${name}</dt><dd>${name === 'Media' && details?.media ? details.media.map(([title, url]) => link(title, url, 'target="_blank" rel="noopener noreferrer"')).join(', ') : value}</dd></div>`).join('')}</dl>` : ''}</div>
     </section>` : ''}
     <section class="more-projects"><div class="more-heading"><h2 class="display">More projects</h2>${link('View all projects', '/work')}</div>
       <div class="related-carousel">

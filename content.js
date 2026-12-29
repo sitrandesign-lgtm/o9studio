@@ -9,10 +9,13 @@ export const connectCopy = 'Every project begins with a conversation. Whether yo
 export const projects = [
   { id: 'p-residence', name: 'P Residence', type: 'Live', image: 'bed8c.jpg', location: 'Ho Chi Minh City, Vietnam' },
   { id: 'bare-han', name: 'Bare Han', type: 'Stay', image: 'b5cf1.jpg', previewVideo: 'bare-han-thumbnail.mp4', location: 'Da Nang, Vietnam' },
-  { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: '6888c.jpg', location: 'Da Nang, Vietnam' },
-  { id: 'bare-indochine', name: 'Bare Indochine', type: 'Live', image: '6e9c4.jpg', location: 'Ho Chi Minh City, Vietnam' },
+  { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: '6888c.jpg', portrait: true, location: 'Da Nang, Vietnam' },
+  { id: 'bare-indochine', name: 'Bare Indochine', type: 'Stay', image: '6e9c4.jpg', location: 'Ho Chi Minh City, Vietnam' },
   { id: 'chi-bu-resort', name: 'Chi-Bu Resort', type: 'Stay', image: '451c0.jpg', hoverVideo: 'bare-han-thumbnail.mp4', location: 'Dong Nai, Vietnam' },
-  { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: 'e3dae.jpg', location: 'Da Nang, Vietnam' },
+  { id: 'bare-chic', name: 'Bare Chic', type: 'Stay', image: 'e3dae.jpg', portrait: true, location: 'Ho Chi Minh City, Vietnam' },
+  // Home features the first six projects; Work shows all of them.
+  { id: 'l-residence', name: 'L Residence', type: 'Live', image: 'l-residence-01.jpg', location: 'Ho Chi Minh City, Vietnam' },
+  { id: 'g-residence', name: 'G Residence', type: 'Live', image: 'g-residence-01.jpg', location: 'Ho Chi Minh City, Vietnam' },
 ];
 
 export const awards = [
@@ -139,15 +142,15 @@ export const pResidence = {
   ],
 };
 
-// Draft project descriptions and sample facts for the local portfolio preview.
+// Year, category and size follow o9studio.com. Scope is not listed there; descriptions are drafts unless noted.
 export const projectDetails = {
   'bare-han': bareHan,
   'p-residence': pResidence,
   'the-nang-suites': {
     facts: [
-      ['Year', '2021'],
+      ['Year', '2019'],
       ['Category', 'Stay — Hospitality'],
-      ['Size', '650 m²'],
+      ['Size', '500 m²'],
       ['Scope', 'Architecture & interior design'],
       ['Location', 'Da Nang, Vietnam'],
     ],
@@ -159,9 +162,9 @@ export const projectDetails = {
   },
   'bare-indochine': {
     facts: [
-      ['Year', '2019'],
-      ['Category', 'Live — Residential'],
-      ['Size', '90 m²'],
+      ['Year', '2017'],
+      ['Category', 'Stay — Hospitality'],
+      ['Size', '36 m²'],
       ['Scope', 'Interior design'],
       ['Location', 'Ho Chi Minh City, Vietnam'],
     ],
@@ -175,7 +178,7 @@ export const projectDetails = {
     facts: [
       ['Year', '2019'],
       ['Category', 'Stay — Hospitality'],
-      ['Size', '2,500 m²'],
+      ['Size', '2,000 m²'],
       ['Scope', 'Architecture & interior design'],
       ['Location', 'Dong Nai, Vietnam'],
     ],
@@ -183,6 +186,55 @@ export const projectDetails = {
     description: [
       'Chi-Bu Resort explores a slower pace of hospitality, with spaces that encourage guests to pause and spend time in their surroundings. The design considers the relationship between places for gathering and areas for rest, allowing both to form part of a continuous experience.',
       'Natural textures, light and considered furniture arrangements establish a relaxed atmosphere. Open views and transitions between spaces inform the composition, while details support the practical needs of a stay. The intention is to create a setting that feels comfortable to use and connected to its context.',
+    ],
+  },
+  // Facts and copy below are adapted from o9studio.com, which lists no credits for these projects.
+  'bare-chic': {
+    facts: [
+      ['Year', '2020'],
+      ['Category', 'Stay — Hospitality'],
+      ['Size', '200 m²'],
+      ['Scope', 'Architecture & interior design'],
+      ['Location', 'Ho Chi Minh City, Vietnam'],
+    ],
+    photos: ['e3dae.jpg', 'bare-chic-01.jpg', 'bare-chic-02.jpg', 'bare-chic-03.jpg', 'bare-chic-04.jpg', 'bare-chic-05.jpg', 'bare-chic-06.jpg', 'bare-chic-07.jpg', 'bare-chic-08.jpg', 'bare-chic-09.jpg'],
+    tagline: 'Sky in the windows.',
+    description: [
+      'Bare Chic is a former house on a 40-square-metre plot in District 1, Ho Chi Minh City, converted into serviced accommodation. The five-storey building has offices on the first floor and studio apartments on the four floors above.',
+      'The plot is narrow and the front faces its neighbours closely, while the rear looks out to open sky. The staircase was moved to the front of the building, so the rooms could sit at the back with more privacy and a view. Glass brick, planting and an iron screen filter light and air through the white façade.',
+      'Two types of studio use light and dark palettes to create different moods. Iron and ash wood furniture runs through both, and glass-brick walls bring daylight into the bathrooms.',
+    ],
+  },
+  'l-residence': {
+    facts: [
+      ['Year', '2017'],
+      ['Category', 'Live — Residential'],
+      ['Size', '65 m²'],
+      ['Scope', 'Interior design'],
+      ['Location', 'Ho Chi Minh City, Vietnam'],
+    ],
+    photos: ['l-residence-01.jpg', 'l-residence-02.jpg', 'l-residence-03.jpg', 'l-residence-04.jpg', 'l-residence-05.jpg', 'l-residence-06.jpg', 'l-residence-07.jpg', 'l-residence-08.jpg', 'l-residence-09.jpg', 'l-residence-10.jpg'],
+    tagline: 'A first home, full of energy.',
+    description: [
+      'L Residence is the first home of a young married couple. The design reflects their cheerful spirit and modern way of living through a simple, functional layout with a living space, two rooms and a bathroom.',
+      'The kitchen, dining and living areas share one open space. The bedroom is kept for rest, with soft beige walls and artwork that recalls rolling hills. The second room serves as a workspace and reading corner, and becomes a guest bedroom when needed.',
+      'Neutral tones are paired with walls in bolder colours to add depth. Wooden shelves throughout the apartment hold the pictures and objects the couple collect on their travels.',
+    ],
+  },
+  'g-residence': {
+    facts: [
+      ['Year', '2017'],
+      ['Category', 'Live — Residential'],
+      ['Size', '79 m²'],
+      ['Scope', 'Interior design'],
+      ['Location', 'Ho Chi Minh City, Vietnam'],
+    ],
+    photos: ['g-residence-01.jpg', 'g-residence-02.jpg', 'g-residence-03.jpg', 'g-residence-04.jpg', 'g-residence-05.jpg', 'g-residence-06.jpg', 'g-residence-07.jpg', 'g-residence-08.jpg', 'g-residence-09.jpg', '9df62.jpg'],
+    tagline: 'The value of simplicity.',
+    description: [
+      'G Residence is a two-bedroom apartment designed for a young adult or a small family. A refined palette of materials and colours, with rough cement walls that read like paint, gives the open interior a calm character.',
+      'The former storage room and kitchen were combined into a kitchen and dining area that connects with the living room, creating one open and comfortable space.',
+      'In the main bedroom, a wood-panelled headboard adds warmth. The second bedroom works as a study, a reading room and a guest room.',
     ],
   },
 };

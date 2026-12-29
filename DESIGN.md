@@ -79,7 +79,7 @@ Quyết định đã chốt: các heading trước đây 70px Light chuyển san
 ## Header, footer và link
 
 - Header dùng một template với ba biến thể Header / Hero, Header / Default và Header / Sticky. Hero áp dụng cho Home và Studio; Default áp dụng cho Work, Services, project detail và Contact; Sticky dùng chung toàn site, xuất hiện theo cơ chế cuộn trong `app.js`.
-- Trên desktop, Default và Sticky dùng wordmark `58332.svg`, 118 × 35.33px. Hero dùng wordmark trắng `b45c8.svg`, khoảng 400.75 × 120px. Menu, VI/EN và Get in touch thuộc template chung.
+- Trên desktop, Default và Sticky dùng wordmark `58332.svg`, 118 × 35.33px. Hero dùng wordmark trắng `b45c8.svg`, khoảng 400.75 × 120px. Menu, VI/EN và Get in touch thuộc template chung. Gạch chân VI/EN nằm dưới ngôn ngữ có thể chuyển sang, ngôn ngữ đang dùng không gạch chân.
 - Footer dùng biểu tượng `footer-symbol.svg`, 93 × 71.12px, đặt riêng ở phía trên khối contact/navigation. Footer hiện có min-height 779px, logo ở left 17px/top 141.8px; khối thông tin bắt đầu sau padding-top 342px.
 - Footer navigation có padding-left 20px. Copyright ở trái và Back to top ở phải phía đáy.
 - Link dùng đường gạch 1px, cùng vị trí nền `0 96%`, có animation sweep khi hover/focus. Contact Us dùng cùng cơ chế để khoảng cách underline nhất quán với footer.
@@ -109,10 +109,14 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 | 4 | 947 | 1113 | 453 | 302 |
 | 5 | 710 | 1745 | 690 | 515 |
 | 6 | 0 | 1650 | 453 | 610 |
+| 7 | 0 | 2495 | 808 | 505 |
+| 8 | 947 | 2698 | 453 | 302 |
+
+Home dùng 6 slot đầu (`projects.slice(0, 6)`), Work hiện cả 8 dự án. Slot 7–8 lặp lại nhịp của slot 3–4.
 
 - Kích thước Home gallery tham chiếu: aspect ratio `1400/2297`. Heading Selected Works đặt ở đầu bên trái, nằm trong khoảng trắng phía trên ảnh đầu.
 - Work filter All / Stay / Live luôn dùng cùng hệ slot. Sau khi lọc, các card đang hiện được gán lại `tile-1`, `tile-2`… theo thứ tự liên tục, không giữ lỗ trống của danh sách All. Chiều cao grid được tính lại theo slot cuối đang dùng.
-- Caption đặt tên và location cạnh nhau. Slot 1 và 4 giữ caption một dòng với cột location `max-content`, tránh ngắt “Ho Chi Minh City, Vietnam”.
+- Caption đặt tên và location cạnh nhau. Slot 1, 4, 6 và 8 giữ caption một dòng với cột location `max-content`, tránh ngắt “Ho Chi Minh City, Vietnam”; từ 1024px đến 1200px địa điểm được xuống dòng để không tràn.
 - Con trỏ khi hover thumbnail là dấu cộng đi theo chuột. Trên thiết bị dùng chuột, không hiện thêm dấu cộng cố định ở giữa ảnh. Dưới 1024px và trên thiết bị cảm ứng không hiện dấu cộng khi chạm. Giữ trạng thái focus bàn phím.
 - Ảnh/video fill khung bằng `object-fit:cover`; hover có lớp tối nhẹ và zoom 1.03 khi không yêu cầu reduced motion.
 - Bare Han dùng `bare-han-thumbnail.mp4` làm thumbnail autoplay, muted, loop, có poster `b5cf1.jpg`.
@@ -124,7 +128,7 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 - Home hero có 5 slide; video `bare-han-video.mp4` ở vị trí thứ 2. Caption: “Interior Architecture Studio”, 60px.
 - Studio hero dùng ảnh `1fa56.jpg`, caption “We make meanings for spaces”, 60px.
 - Hero Home và slider Services không hiện pagination indicator. Nửa trái/phải của ảnh dùng con trỏ mũi tên tương ứng và click để chuyển slide.
-- Mũi tên điều hướng ảnh, con trỏ, dropdown và nút gửi form dùng mẫu chevron từ Figma node 518:2006 (`arrow-prev.svg`, `arrow-next.svg` và bản xoay cho CSS cursor `cursor-next.svg`). Các nút ảnh dùng SVG gốc theo hướng tương ứng; dropdown xoay xuống/lên, nút gửi dùng chevron phải.
+- Mũi tên điều hướng ảnh, con trỏ, dropdown và nút gửi form dùng mẫu chevron từ Figma node 518:2006 (`arrow-prev.svg`, `arrow-next.svg` và bản xoay cho CSS cursor `cursor-next.svg`). Các nút ảnh dùng SVG gốc theo hướng tương ứng; dropdown xoay xuống/lên, nút gửi dùng chevron phải. Dưới 1024px, chevron, dấu cộng và X của gallery cao/rộng 28px (nhỏ hơn 10% so với 31px trên desktop), vùng bấm giữ tối thiểu 44px.
 - Hero autoplay; điều khiển pause vẫn truy cập được bằng bàn phím. Tôn trọng reduced motion và logic tạm dừng khi trang không hoạt động.
 - Services Stay hiện có 5 ảnh; Live hiện có 3 ảnh trong `servicePhotos` ở `pages.js`. Không mô tả cả hai là 5 ảnh nếu chưa bổ sung asset.
 - Service copy và nhóm ảnh What we do trên Home có padding-top 0.
@@ -135,7 +139,7 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 
 - Hero cao `100svh`, tối thiểu 600px, caption 50/52px cách đáy 37px. Dùng Header / Hero.
 - Intro 32/38px, padding trên/dưới 120px theo `--section-gap`, chiều cao section tự tăng theo nội dung. Link 16/20px căn trái, cách đoạn văn 24px. Selected Works cách Intro 120px và heading 32/38px, cách ảnh đầu 32px.
-- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Gallery so le: card ngang rộng 5/6 vùng nội dung, tỷ lệ 358:224; hai card The Nắng Suites rộng 2/3, tỷ lệ 3:4. Card lẻ căn trái, card chẵn căn phải. Caption chia hai cột bằng nhau. Thứ tự mobile giống desktop. See All Projects căn trái, cách card cuối 48px.
+- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Gallery so le: card ngang rộng 5/6 vùng nội dung, tỷ lệ 358:224; card có `portrait: true` trong `content.js` (The Nắng Suites, Bare Chic) rộng 2/3, tỷ lệ 3:4. Card lẻ căn trái, card chẵn căn phải. Caption chia hai cột bằng nhau. Thứ tự mobile giống desktop. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
 - Awards, Featured và What we do cách section trước 120px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
 - Featured giữ hai cột, gap 16px, chữ 16/20px. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu, cách đoạn 24px. Hai nút là link gạch chân với vùng bấm cao tối thiểu 44px và tự xuống hàng khi thiếu chỗ. Label dùng hiệu ứng gạch chân chung. Hai service xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái, cách cuối đoạn mô tả 56px như nhãn Contact Us. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.
@@ -163,7 +167,7 @@ Theo frame 490:1354 (All), 490:1443 (Stay), 490:1520 (Live), trong breakpoint d�
 - Dùng Header / Default. Intro bắt đầu y=153px, dùng 32/38px, padding ngang 16px.
 - Filter cách intro 48px, cao 64px, ba nhãn có khoảng cách ngang bằng nhau bằng flex space-between. All ở mép trái, Live ở mép phải, chữ 54/64px Light; active màu primary, inactive muted. Khi cuộn tới mép trên, filter sticky thu gọn còn 52px với chữ 24/30px, giữ vùng bấm tối thiểu 44px và nền trắng. Nếu Header / Sticky đang hiện, filter bám ngay dưới header; khi cuộn về intro, filter trở về kích thước ban đầu. Khi đổi category từ filter sticky, cuộn về đầu kết quả tương ứng. Không có underline/border dưới filter.
 - Gallery dùng chung CSS với Home, cách filter 32px, gap 48px. Bố cục so le, độ rộng card và tỷ lệ thumbnail giống Home mobile. Caption cách ảnh 8px, tên bên trái và địa điểm bên phải, tự xuống dòng khi cần.
-- Thứ tự All trên mobile: P Residence, Bare Han, Nắng ngang, Bare Indochine, Chi-Bu, Nắng dọc. Stay: Bare Han, Nắng ngang, Chi-Bu, Nắng dọc. Live: P Residence, Bare Indochine.
+- Thứ tự All: P Residence, Bare Han, The Nắng Suites, Bare Indochine, Chi-Bu, Bare Chic, L Residence, G Residence. Stay: Bare Han, The Nắng Suites, Bare Indochine, Chi-Bu, Bare Chic. Live: P Residence, L Residence, G Residence.
 - CSS dùng `data-portrait` để giữ tỷ lệ thumbnail dọc và class `tile-*` (gán lại khi lọc) để giữ nhịp trái/phải. Desktop dùng thứ tự DOM, class `tile-*` và tỷ lệ gallery theo `--work-grid-ratio`.
 - Giữ URL `?category=stay`/`?category=live`, `aria-pressed`, link dự án và video thumbnail hiện có. Logo footer cách cuối gallery 120px. Footer dùng cùng component mobile như Studio.
 
@@ -201,7 +205,7 @@ Dùng template chung `workDetail()` cho mọi dự án. P Residence là mốc b�
 ### Story, credits và More projects
 
 - Story cách overview 300px, chia cột `59.5% / phần còn lại`. Tagline tối đa 670px, 40/46px; nội dung cột phải tối đa 454px, 20/25px.
-- Các đoạn mô tả cách nhau 25px. Credits cách phần mô tả 110px, các hàng cách nhau 10px; nhãn chiếm 40%, gap 4px; tất cả nhãn, giá trị và link cùng màu `--ink`.
+- Credits chỉ hiện khi dự án có dữ liệu riêng trong `content.js`, không dùng tạm credits của dự án khác. Các đoạn mô tả cách nhau 25px. Credits cách phần mô tả 110px, các hàng cách nhau 10px; nhãn chiếm 40%, gap 4px; tất cả nhãn, giá trị và link cùng màu `--ink`.
 - More projects cách đáy story/credits 300px. Heading và View all projects căn baseline; cách hàng ảnh 46px.
 - More projects hiện 3 card trong viewport, gap 24px, thumbnail 3:2; danh sách liên quan có 5 card, kéo ngang theo tương tác hiện có. Khi 40% carousel đi vào vùng nhìn, tự trượt mượt một card đúng một lần trên desktop và mobile; bỏ qua nếu người dùng đã tương tác với carousel hoặc chọn reduced motion. Không áp tỷ lệ thumbnail 3:2 này lên mọi slot của gallery Home/Work.
 
@@ -210,12 +214,12 @@ Dùng template chung `workDetail()` cho mọi dự án. P Residence là mốc b�
 Theo frame [461:1171](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Studio?node-id=461-1171), áp dụng cho mọi route `/work/:id` dưới 1024px. Dùng chung header, drawer và footer mobile. Giữ dữ liệu, thứ tự ảnh/video và các link báo của từng dự án.
 
 - Dùng Header / Default. Nội dung bắt đầu y=153px, padding ngang 16px. Tên dự án 32/38px, cách gallery 32px.
-- Box gallery full cột, tỷ lệ cố định 4/5, cùng tỷ lệ ảnh dọc để không dư khoảng trắng hai bên. Ảnh dọc dùng khổ 4:5; ảnh ngang giữ tỷ lệ gốc, video 3:2. Media căn giữa box, giữ khoảng trắng phía trên/dưới và chiều cao box khi đổi slide. Counter nằm dưới ảnh cách 16px, chữ 16/24px; cách progress liên tục 8px. Khi vuốt ngang, ảnh dịch nhẹ theo ngón tay, đổi ảnh bằng easing 280ms; nếu chưa đủ ngưỡng đổi ảnh, ảnh trở về vị trí giữa. Nút chevron phải 44px luôn hiện trên ảnh để chuyển tiếp. Chạm giữa mở lightbox. Controls video vẫn thao tác được.
+- Box gallery full cột, tỷ lệ cố định 4/5, cùng tỷ lệ ảnh dọc để không dư khoảng trắng hai bên. Ảnh dọc dùng khổ 4:5; ảnh ngang giữ tỷ lệ gốc, video 3:2. Media căn giữa box, giữ khoảng trắng phía trên/dưới và chiều cao box khi đổi slide. Counter nằm dưới ảnh cách 16px, chữ 16/24px; cách progress liên tục 8px. Khi vuốt ngang, ảnh dịch nhẹ theo ngón tay, đổi ảnh bằng easing 280ms; nếu chưa đủ ngưỡng đổi ảnh, ảnh trở về vị trí giữa. Nút chevron phải 44px luôn hiện trên ảnh để chuyển tiếp. Chạm giữa mở lightbox. Slide đầu tiên (ảnh hoặc video) hiện sẵn dấu cộng trắng ở giữa, thẳng hàng ngang với chevron phải, để gợi ý chạm vào. Dấu cộng phóng nhẹ hai nhịp rồi tự mờ sau 4 giây (reduced motion: đứng yên rồi mờ); vùng giữa ảnh vẫn chạm được. Quay lại slide đầu thì hiện lại; các slide sau không hiện. Controls video vẫn thao tác được.
 - Facts cách progress 32px, hai cột bằng nhau, gap 16px. Year/Size bên trái, Category/Scope/Location bên phải. Nhãn và giá trị cùng body 16/20px, gap 4px; cho phép xuống dòng.
 - Story cách facts 120px, heading 32/38px, gap 24px. Nội dung 16/20px, cách đoạn 20px. Credits cách mô tả 48px; hàng gap 8px, hai cột tỷ lệ 112:230 với gap 16px, chữ 16/20px.
 - More projects cách credits 120px; heading 32/38px và View all projects 16/22px cùng hàng, tự xuống hàng ở viewport hẹp. Carousel cách heading 32px, mỗi lần một card full cột, gap ngang 16px, ảnh 3:2 và caption 16/20px cách ảnh 8px. Mobile dùng cuộn cảm ứng tự nhiên với CSS scroll snap. Nút chevron phải 44px luôn hiện trên carousel, chuyển một card mỗi lần bấm và trở về card đầu từ card cuối. Kéo bằng chuột, phím trái/phải và link dự án vẫn hoạt động. Desktop giữ carousel vòng lặp.
 - Connect dùng component chung với Home, cách section trước 120px, heading 28/32px, copy và CTA 16/20px, gap 24px; CTA có nhãn gạch chân. Logo footer cách CTA 120px, body footer 16/20px.
-- Lightbox mobile padding 24px 16px 80px, ảnh contain, counter 16/24px ở left 16px/bottom 24px; không có progress line. Nút chevron phải 44px luôn hiện trên ảnh hoặc video khi gallery có nhiều slide. Vuốt trái/phải để chuyển ảnh hoặc video, có easing nhẹ 280ms; chạm vùng trống ngoài media để đóng. Các nút điều khiển còn lại hiện khi focus bằng bàn phím. Lightbox hỗ trợ phím mũi tên, Escape và controls của video.
+- Lightbox mobile padding 24px 16px 80px, ảnh contain, counter 16/24px ở left 16px/bottom 24px; không có progress line. Ảnh nằm giữa khung 2:3 cố định; ngay dưới khung, cách 16px, luôn hiện ba nút 44px màu primary: chevron trái, X đóng ở giữa, chevron phải. Không đặt nút trên ảnh. Vị trí nút không đổi giữa ảnh dọc và ngang; gallery một ảnh chỉ có nút X. Vuốt trái/phải để chuyển ảnh hoặc video, có easing nhẹ 280ms; chạm vùng trống ngoài media để đóng. Lightbox hỗ trợ phím mũi tên, Escape và controls của video.
 
 ## Studio và Awards
 

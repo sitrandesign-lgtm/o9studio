@@ -53,7 +53,8 @@ summary::-webkit-details-marker{display:none}
 .wordmark{position:absolute;top:27px;left:25px;display:block}
 .header-actions{position:absolute;right:15px;top:12px;display:flex;align-items:center;gap:58px;height:50px}
 .languages{display:flex;gap:8px}
-.languages [aria-pressed="false"]:not(:hover,:focus-visible){background-size:0 1px}
+/* The underline marks the language you can switch to, like every other link. */
+.languages .text-link[aria-pressed="true"]{background-size:0 1px;animation:none}
 .header-hero{color:var(--paper)}
 .header-hero .wordmark{top:27px;left:39px}
 .header-sticky{position:fixed;background:#fff;transform:translateY(-100%);visibility:hidden;transition:transform 260ms var(--ease),visibility 260ms}
@@ -171,7 +172,7 @@ dialog:not([open]){display:none}
 .selected-work>h2{position:absolute;top:0;left:var(--side);z-index:1;letter-spacing:-.015em}
 .project-grid{position:relative;container-type:inline-size}
 .home-project-grid,.work-project-grid{aspect-ratio:1400/2297}
-.work-project-grid{aspect-ratio:var(--work-grid-ratio,1400/2297)}
+.work-project-grid{aspect-ratio:var(--work-grid-ratio,1400/3037)}
 .project-tile{position:absolute;left:calc(var(--x) * 100cqw / 1400);top:calc(var(--y) * 100cqw / 1400);width:calc(var(--w) * 100cqw / 1400)}
 .project-photo{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--w,451)/var(--h,400);background:#e9e6e0}
 .project-photo>:is(img,video){width:100%;height:100%;object-fit:cover;transition:transform 450ms var(--ease)}
@@ -200,11 +201,27 @@ dialog:not([open]){display:none}
 .project-grid .tile-4{--x:947;--y:1113;--w:453;--h:302}
 .project-grid .tile-5{--x:710;--y:1745;--w:690;--h:515}
 .project-grid .tile-6{--x:0;--y:1650;--w:453;--h:610}
+.project-grid .tile-7{--x:0;--y:2495;--w:808;--h:505}
+.project-grid .tile-8{--x:947;--y:2698;--w:453;--h:302}
 .project-grid .project-caption{grid-template-columns:minmax(0,calc(237 * 100cqw / 1400)) minmax(0,1fr);margin-top:calc(12 * 100cqw / 1400)}
-.project-grid :is(.tile-1,.tile-4) .project-caption{grid-template-columns:minmax(max-content,1fr) max-content;column-gap:12px;white-space:nowrap}
+.project-grid :is(.tile-1,.tile-4,.tile-6,.tile-8) .project-caption{grid-template-columns:minmax(max-content,1fr) max-content;column-gap:12px;white-space:nowrap}
+/* Below 1200px the narrow slots cannot hold name and location on one line. */
+@media(min-width:1024px) and (max-width:1200px){.project-grid :is(.tile-1,.tile-4,.tile-6,.tile-8) .project-caption{grid-template-columns:max-content minmax(0,1fr);white-space:normal}}
 .project-grid .tile-2 .project-photo>img{object-position:center}
 .project-tile.dissolve-in{animation:reveal .8s var(--ease) both}
 @keyframes reveal{from{opacity:0}to{opacity:1}}
+/* Pulses twice, holds until 4s, then fades. The photo stays tappable. */
+@keyframes plus-hint{
+  0%{opacity:0;scale:.8}
+  8%{opacity:1;scale:1}
+  22%{scale:1.2}
+  36%{scale:1}
+  50%{scale:1.2}
+  64%{scale:1}
+  87%{opacity:1;scale:1}
+  100%{opacity:0;scale:1}
+}
+@keyframes plus-hint-still{0%,87%{opacity:1}100%{opacity:0}}
 .see-projects{margin:112px 0 0 calc(710 / 1400 * 100%)}
 .recognition{margin-top:var(--section-gap)}
 .recognition .display,.recognition-awards-row .display{letter-spacing:-.015em}
@@ -452,7 +469,7 @@ dialog:not([open]){display:none}
   .project-grid{display:flex;flex-direction:column;gap:var(--subsection-gap);aspect-ratio:auto}
   /* Staggered gallery. Even slots sit right; tile-* is renumbered when Work is filtered. */
   .project-grid>.project-tile{position:static;width:calc(100% * 5 / 6)}
-  .project-grid>:is(.tile-2,.tile-4,.tile-6){align-self:flex-end}
+  .project-grid>:is(.tile-2,.tile-4,.tile-6,.tile-8){align-self:flex-end}
   .project-grid>[data-portrait]{width:calc(100% * 2 / 3)}
   .project-grid .project-photo{aspect-ratio:358/224}
   /* No plus sign on mobile thumbnails, neither the icon nor the cursor. */
@@ -555,9 +572,17 @@ dialog:not([open]){display:none}
   .project .detail-overview>.carousel-detail{order:2;width:100%;aspect-ratio:4/5;touch-action:pan-y}
   .project .carousel-detail>.icon-button{opacity:0}
   .project .carousel-detail>.icon-button:focus-visible{opacity:1}
-  .project :is(.carousel-detail,.lightbox-stage)>.carousel-next.icon-button,.project .related-next{display:grid;z-index:3;width:44px;height:44px;opacity:1;pointer-events:auto;cursor:pointer}
-  .project :is(.carousel-detail>.carousel-next,.lightbox-stage>.carousel-next,.related-next)>img{opacity:1;transform:translateX(-24%) rotate(180deg)}
-  .project :is(.carousel-detail>.carousel-next,.lightbox-stage>.carousel-next,.related-next):focus-visible{outline-color:var(--paper);outline-offset:2px}
+  /* Gallery arrows, plus and close are 10% smaller on mobile; tap areas stay 44px. */
+  :is(.carousel-prev,.carousel-next,.carousel-enlarge,.service-slide-step)>img{width:28px;height:28px}
+  /* The plus on the first slide hints that photos open full screen. */
+  .project .carousel-detail:has(>.carousel-photo:first-child.is-active)>.carousel-enlarge{opacity:1}
+  .project .carousel-detail:has(>.carousel-photo:first-child.is-active)>.carousel-enlarge>img{opacity:0;animation:plus-hint 4.6s both}
+  .project .carousel-detail>.carousel-enlarge:focus-visible>img{opacity:1!important;animation:none!important}
+  .project .carousel-detail>.carousel-next.icon-button,.project .related-next{display:grid;z-index:3;width:44px;height:44px;opacity:1;pointer-events:auto;cursor:pointer}
+  .project :is(.carousel-detail>.carousel-next,.related-next)>img{opacity:1;transform:translateX(-24%) rotate(180deg)}
+  .project :is(.carousel-detail>.carousel-next,.related-next):focus-visible{outline-color:var(--paper);outline-offset:2px}
+  /* Centre the plus with the arrow on videos too, leaving the video controls free. */
+  .project .carousel-detail:has(video.is-active)>.carousel-enlarge{top:50%;height:calc(var(--media-height,100%) - 88px)}
   .project .carousel-detail>.carousel-next.icon-button{top:50%;right:calc(var(--photo-inset-x,0px) + 12px)}
   .project .detail-count{order:3;margin-top:var(--small-gap);gap:var(--caption-gap);font-size:16px;line-height:24px;letter-spacing:-.16px}
   .project .detail-facts{order:4;margin-top:var(--content-gap);grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--small-gap)}
@@ -585,12 +610,14 @@ dialog:not([open]){display:none}
   .project .related-track .project-caption>span{text-align:right}
   .project .footer-social>span{min-height:20px}
   .project .image-dialog{padding:24px 16px 80px;overflow:hidden;touch-action:pan-y}
-  .project :is(.lightbox-image,.lightbox-video){max-height:calc(100dvh - 104px)}
+  /* A fixed 2:3 stage keeps the controls below it in place for every slide. */
+  .project .lightbox-stage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:min(calc((100vw - 32px) * 1.5),calc(100dvh - 164px));margin-bottom:60px}
+  .project :is(.lightbox-image,.lightbox-video){max-height:100%}
   .project .lightbox-image{user-select:none;-webkit-user-drag:none}
-  .project .lightbox-stage>.icon-button{opacity:0;pointer-events:none;cursor:default}
-  .project .lightbox-stage>.icon-button:focus-visible{opacity:1;pointer-events:auto}
-  .project .lightbox-stage>.icon-button:focus-visible>img{opacity:1}
-  .project .lightbox-stage>.carousel-next.icon-button{top:50%;right:12px}
+  .project .image-dialog .lightbox-stage>.icon-button{top:calc(100% + 16px);width:44px;height:44px;opacity:1;cursor:pointer;transform:none}
+  .project .image-dialog .lightbox-stage>.lightbox-close{transform:translateX(-50%)}
+  .project .image-dialog .lightbox-stage>.icon-button>img{opacity:1;filter:brightness(0) invert(.13)}
+  .project .image-dialog .lightbox-stage>.icon-button:focus-visible{outline-color:var(--ink)}
   .project .lightbox-progress{left:16px;font-size:16px;line-height:24px}
 
   /* Services mobile: Figma 462:1183. */
@@ -608,7 +635,7 @@ dialog:not([open]){display:none}
   .services .carousel-service>.service-slide-step>img{opacity:0}
   .services .carousel-service>.service-slide-step:focus-visible>img{opacity:1}
   /* Always show the next arrow, aligned with the project detail carousel. */
-  .services .carousel-service>.service-slide-next{padding-right:26px}
+  .services .carousel-service>.service-slide-next{padding-right:26.72px}
   .services .carousel-service>.service-slide-next>img{opacity:1}
   .services .service-copy{order:3;gap:var(--component-gap);max-width:none}
   .services .service-copy p+p{margin-top:var(--body-gap)}
@@ -668,4 +695,7 @@ dialog:not([open]){display:none}
   html{scroll-behavior:auto}
   .carousel-detail .carousel-photo{transition-property:none}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(max-width:1023px) and (prefers-reduced-motion:reduce){
+  .project .carousel-detail:has(>.carousel-photo:first-child.is-active)>.carousel-enlarge>img{animation-name:plus-hint-still!important;animation-duration:4.6s!important}
 }
