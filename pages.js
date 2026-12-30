@@ -8,6 +8,7 @@ const img = (file, alt = '', attrs = '') => `<img src="/assets/${file}" alt="${a
 const icon = (file, width, height) => img(file, '', `width="${width}" height="${height}"`);
 const previousArrow = icon('arrow-prev.svg', 31.1126, 31.1127);
 const nextArrow = icon('arrow-next.svg', 31.1127, 31.1127);
+const smallArrow = icon('arrow-small.svg', 16, 16);
 const link = (text, href, extra = '') => `<a class="text-link" href="${href}" ${extra}>${text}</a>`;
 const paragraphs = list => list.map(p => `<p>${p}</p>`).join('');
 const address = '<a href="tel:+84906668409">(+84) 90 666 84 09</a><br><a href="mailto:info@o9studio.com">info@o9studio.com</a><br><a href="https://maps.app.goo.gl/Cp1nCj2Te1iijdA86" target="_blank" rel="noopener noreferrer">19 Hoang Sa, <br class="address-ward-break">Saigon Ward,<br>HCMC, Vietnam</a>';
@@ -91,14 +92,14 @@ function accordion(title, intro, rows, id) {
   </section>`;
 }
 function carousel(images, label, variant = 'dots') {
-  return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : variant === 'service' ? 'data-autoplay="3000"' : ''}>
+  return `<div class="carousel carousel-${variant}" aria-label="${label}" data-carousel ${variant === 'hero' ? 'data-autoplay' : ''}>
     ${images.map((file, i) => file.endsWith('.mp4') ? `<video class="carousel-photo${i === 0 ? ' is-active' : ''}" src="/assets/${file}" controls playsinline preload="metadata" aria-label="${label}, video" ${i === 0 ? '' : 'aria-hidden="true" tabindex="-1"'}></video>` : img(file, `${label}, image ${i + 1}`, `class="carousel-photo${i === 0 ? ' is-active' : ''}" ${i === 0 ? '' : 'aria-hidden="true"'} ${variant === 'hero' && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}`)).join('')}
     ${variant === 'detail' ? `${images.length > 1 ? `<button class="carousel-prev icon-button" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
       <button class="carousel-next icon-button" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
       <button class="carousel-enlarge icon-button" type="button" aria-label="Enlarge image" data-enlarge>${icon('dcad5.svg', 30.9902, 30.9902)}</button>` : ''}
     ${['service', 'hero'].includes(variant) && images.length > 1 ? `<button class="service-slide-step service-slide-prev" type="button" aria-label="Previous image" data-step="-1">${previousArrow}</button>
       <button class="service-slide-step service-slide-next" type="button" aria-label="Next image" data-step="1">${nextArrow}</button>` : ''}
-    ${variant === 'hero' || (variant === 'service' && images.length > 1) ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
+    ${variant === 'hero' ? '<button type="button" class="carousel-pause hero-pause sr-only" aria-label="Pause slideshow" aria-pressed="false" data-pause>Ⅱ</button>' : ''}
     ${variant === 'dots' && images.length > 1 ? `<div class="carousel-pagination" aria-label="Choose image">
       ${images.map((_, i) => `<button type="button" class="carousel-dot" aria-label="Show image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"><span></span></button>`).join('')}
     </div>` : ''}
@@ -274,6 +275,7 @@ function workDetail(id) {
           ${facts.map(([label, value]) => `<div class="detail-${label.toLowerCase()}"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
         </dl>
         <div class="detail-count"><span data-photo-count>${String(1).padStart(2, '0')} of ${String(photos.length).padStart(2, '0')}</span>
+          ${photos.length > 1 ? `<div class="detail-steps"><button type="button" class="icon-button" aria-label="Previous image" data-step="-1">${smallArrow}</button><button type="button" class="icon-button" aria-label="Next image" data-step="1">${smallArrow}</button></div>` : ''}
           <div class="detail-track" style="--initial-progress:${100 / photos.length}%"><span></span></div>
         </div>
       </div>
@@ -285,7 +287,6 @@ function workDetail(id) {
     <section class="more-projects"><div class="more-heading"><h2 class="display">More projects</h2>${link('View all projects', '/work')}</div>
       <div class="related-carousel">
         <div class="related-projects" tabindex="0" role="region" aria-label="More projects carousel"><div class="related-track">${related.map(project => projectCard(project)).join('')}</div></div>
-        <button type="button" class="related-next carousel-next icon-button" aria-label="Next project" data-related-next>${nextArrow}</button>
       </div>
     </section>
   </article>${connect()}`;

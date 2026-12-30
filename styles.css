@@ -394,6 +394,7 @@ dialog:not([open]){display:none}
 .detail-facts .detail-scope{grid-area:2/2}
 .detail-facts .detail-location{grid-area:3/2}
 .detail-count{margin-top:56px;width:100%;font-size:20px;line-height:25px;display:grid;gap:19px}
+.detail-steps{display:none}
 .detail-track{height:1px;position:relative;overflow:hidden;background:var(--line)}
 .detail-track span{display:block;height:100%;width:var(--progress,var(--initial-progress));background:var(--ink);transition:width .2s var(--ease)}
 .detail-story{margin-top:var(--section-gap);display:grid;grid-template-columns:59.5% 1fr;gap:0}
@@ -412,7 +413,6 @@ dialog:not([open]){display:none}
 .related-track{display:flex;gap:24px}
 .related-track>.project-card{flex:0 0 calc((100% - 48px)/3);min-width:0}
 .related-track .project-photo{aspect-ratio:3/2}
-.related-next{display:none}
 .related-projects.is-dragging{cursor:grabbing;user-select:none}
 .related-projects.is-dragging *{cursor:grabbing}
 .related-projects img{-webkit-user-drag:none}
@@ -576,21 +576,23 @@ dialog:not([open]){display:none}
   .project .detail-information{display:contents}
   .project .detail-information>div:first-child{order:1;margin-bottom:var(--content-gap)}
   .project .detail-overview>.carousel-detail{order:2;width:100%;aspect-ratio:4/5;touch-action:pan-y}
-  .project .carousel-detail>.icon-button{opacity:0}
-  .project .carousel-detail>.icon-button:focus-visible{opacity:1}
   /* Gallery arrows, plus and close are 10% smaller on mobile; tap areas stay 44px. */
   :is(.carousel-prev,.carousel-next,.carousel-enlarge,.service-slide-step)>img{width:28px;height:28px}
   /* The plus on the first slide hints that photos open full screen. */
   .project .carousel-detail:has(>.carousel-photo:first-child.is-active)>.carousel-enlarge{opacity:1}
   .project .carousel-detail:has(>.carousel-photo:first-child.is-active)>.carousel-enlarge>img{opacity:0;animation:plus-hint 4.6s both}
   .project .carousel-detail>.carousel-enlarge:focus-visible>img{opacity:1!important;animation:none!important}
-  .project .carousel-detail>.carousel-next.icon-button,.project .related-next{display:grid;z-index:3;width:44px;height:44px;opacity:1;pointer-events:auto;cursor:pointer}
-  .project :is(.carousel-detail>.carousel-next,.related-next)>img{opacity:1;transform:translateX(-24%) rotate(180deg)}
-  .project :is(.carousel-detail>.carousel-next,.related-next):focus-visible{outline-color:var(--paper);outline-offset:2px}
-  /* Centre the plus with the arrow on videos too, leaving the video controls free. */
+  /* Arrows sit beside the counter, so the whole photo opens full screen. */
+  .project .carousel-detail>:is(.carousel-prev,.carousel-next){display:none}
+  .project .carousel-detail>.carousel-enlarge{width:var(--media-width,100%);height:var(--media-height,100%);opacity:0;cursor:pointer}
+  .project .carousel-detail>.carousel-enlarge:focus-visible{opacity:1;outline-offset:-4px;outline-color:var(--paper)}
+  /* Keep the plus centred on videos while leaving their controls free. */
   .project .carousel-detail:has(video.is-active)>.carousel-enlarge{top:50%;height:calc(var(--media-height,100%) - 88px)}
-  .project .carousel-detail>.carousel-next.icon-button{top:50%;right:calc(var(--photo-inset-x,0px) + 12px)}
-  .project .detail-count{order:3;margin-top:var(--small-gap);gap:var(--caption-gap);font-size:16px;line-height:24px;letter-spacing:-.16px}
+  .project .detail-count{order:3;margin-top:var(--small-gap);gap:12px;grid-template-columns:minmax(0,1fr) auto;font-size:16px;line-height:24px;letter-spacing:-.16px}
+  .project .detail-steps{display:flex;margin:-10px -14px -10px 0}
+  .project .detail-steps>button{width:44px;height:44px;cursor:pointer}
+  .project .detail-steps>button:last-child img{transform:rotate(180deg)}
+  .project .detail-track{grid-column:1/-1}
   .project .detail-facts{order:4;margin-top:var(--content-gap);grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--small-gap)}
   .project .detail-facts>div{display:flex;flex-direction:column;gap:4px;min-width:0}
   .project .detail-facts dt{font-size:var(--mobile-body-size);line-height:20px;letter-spacing:0;color:var(--secondary)}
@@ -605,24 +607,28 @@ dialog:not([open]){display:none}
   .project .more-heading{gap:var(--small-gap);flex-wrap:wrap;margin-bottom:var(--content-gap)}
   .project .more-heading>.text-link{font-size:16px;line-height:22px}
   .project .related-carousel{position:relative;container-type:inline-size}
-  .project .related-next{top:calc(100cqw / 3);right:12px}
-  .project .related-projects{touch-action:pan-x pan-y;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  /* Cards take 90% of the column; the next one runs off the screen edge. */
+  .project .related-projects{margin-right:-16px;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
   .project .related-projects.is-dragging{scroll-snap-type:none}
-  .project .related-track{gap:var(--small-gap)}
-  .project .related-track>.project-card{flex-basis:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .project .related-track{width:max-content;padding-right:16px;gap:var(--small-gap)}
+  .project .related-track>.project-card{flex:none;width:90cqw;scroll-snap-align:start;scroll-snap-stop:always}
   .project .related-track>.project-card[aria-hidden=true]{display:none}
-  .project .related-track .project-caption{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--small-gap);margin-top:var(--caption-gap);min-height:20px;font-size:var(--mobile-body-size);line-height:20px;letter-spacing:0}
+  /* One line at every width: the text shrinks slightly on phones narrower than 380px. */
+  .project .related-track .project-caption{grid-template-columns:minmax(0,1fr) max-content;white-space:nowrap;gap:var(--small-gap);margin-top:var(--caption-gap);min-height:20px;font-size:min(var(--mobile-body-size),4.6cqw);line-height:20px;letter-spacing:0}
   .project .related-track .project-caption>.text-link{max-width:100%}
   .project .related-track .project-caption>span{text-align:right}
   .project .footer-social>span{min-height:20px}
   .project .image-dialog{padding:24px 16px 80px;overflow:hidden;touch-action:pan-y}
-  /* A fixed 2:3 stage keeps the controls below it in place for every slide. */
-  .project .lightbox-stage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:min(calc((100vw - 32px) * 1.5),calc(100dvh - 164px));margin-bottom:60px}
+  /* The controls leave the stage and share the counter row at the bottom of the dialog. */
+  .project .lightbox-stage{position:static;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:min(calc((100vw - 32px) * 1.5),calc(100dvh - 104px))}
   .project :is(.lightbox-image,.lightbox-video){max-height:100%}
   .project .lightbox-image{user-select:none;-webkit-user-drag:none}
-  .project .image-dialog .lightbox-stage>.icon-button{top:calc(100% + 16px);width:44px;height:44px;opacity:1;cursor:pointer;transform:none}
-  .project .image-dialog .lightbox-stage>.lightbox-close{transform:translateX(-50%)}
-  .project .image-dialog .lightbox-stage>.icon-button>img{opacity:1;filter:brightness(0) invert(.13)}
+  .project .image-dialog .lightbox-stage>.icon-button{top:auto;bottom:17px;width:44px;height:44px;opacity:1;cursor:pointer;transform:none}
+  .project .image-dialog .lightbox-stage>.carousel-prev{left:calc(50% - 44px)}
+  .project .image-dialog .lightbox-stage>.carousel-next{left:50%;right:auto}
+  .project .image-dialog .lightbox-stage>.lightbox-close{left:auto;right:2px}
+  .project .image-dialog .lightbox-stage>.icon-button>img{width:16px;height:16px;opacity:1;filter:none;content:url('/assets/arrow-small.svg')}
+  .project .image-dialog .lightbox-stage>.lightbox-close>img{transform:none;content:url('/assets/close-small.svg')}
   .project .image-dialog .lightbox-stage>.icon-button:focus-visible{outline-color:var(--ink)}
   .project .lightbox-progress{left:16px;font-size:16px;line-height:24px}
 

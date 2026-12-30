@@ -276,13 +276,6 @@ for (const viewport of document.querySelectorAll('.related-projects')) {
     viewport.scrollTo({ left: viewport.scrollLeft + cycle / cards.length, behavior: 'smooth' });
   }, { threshold: .4 });
   autoSlide.observe(viewport);
-  viewport.parentElement.querySelector('[data-related-next]').addEventListener('click', () => {
-    autoSlide.disconnect();
-    if (!cycle) measure();
-    const step = cycle / cards.length;
-    const next = (Math.round(viewport.scrollLeft / step) + 1) % cards.length;
-    viewport.scrollTo({ left: next * step, behavior: next === 0 || reducedMotion.matches ? 'instant' : 'smooth' });
-  });
   viewport.addEventListener('scroll', () => {
     if (!cycle || mobileRelated.matches) return;
     if (viewport.scrollLeft < cycle * .5) viewport.scrollLeft += cycle;
@@ -430,7 +423,6 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const pause = carousel.querySelector('[data-pause]');
   const count = carousel.closest('[data-detail]')?.querySelector('[data-photo-count]');
   const isDetail = carousel.classList.contains('carousel-detail');
-  const slideDuration = Number(carousel.dataset.autoplay) || 5000;
   let current = 0;
   let paused = reducedMotion.matches;
   let inView = true;
@@ -569,7 +561,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (allowed && !progress) {
       progress = (dots[current]?.firstElementChild || carousel).animate(
         dots[current] ? [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }] : [],
-        { duration: video ? video.duration * 1000 : slideDuration, fill: 'forwards' },
+        { duration: video ? video.duration * 1000 : 5000, fill: 'forwards' },
       );
       if (!video) progress.onfinish = () => selectSlide(current + 1);
     }
@@ -585,7 +577,8 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   }
 
   dots.forEach((dot, i) => dot.addEventListener('click', () => selectSlide(i)));
-  carousel.querySelectorAll('[data-step]').forEach(button => {
+  const detailSteps = isDetail ? carousel.closest('[data-detail]').querySelectorAll('.detail-steps [data-step]') : [];
+  [...carousel.querySelectorAll('[data-step]'), ...detailSteps].forEach(button => {
     button.addEventListener('click', () => selectSlide(current + Number(button.dataset.step)));
   });
   carousel.addEventListener('keydown', event => {
