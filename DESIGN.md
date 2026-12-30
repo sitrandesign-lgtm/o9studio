@@ -129,7 +129,7 @@ Home dùng 6 slot đầu (`projects.slice(0, 6)`), Work hiện cả 8 dự án. 
 
 - Home hero có 5 slide; video `bare-han-video.mp4` ở vị trí thứ 2. Caption: “Interior Architecture Studio”, 60px.
 - Studio hero dùng ảnh `1fa56.jpg`, caption “We make meanings for spaces”, 60px.
-- Hero Home và slider Services không hiện pagination indicator. Nửa trái/phải của ảnh dùng con trỏ mũi tên tương ứng và click để chuyển slide.
+- Hero Home và slider Services không hiện pagination indicator. Hero Home dùng nửa trái/phải của ảnh với con trỏ mũi tên tương ứng để chuyển slide; slider Services không có mũi tên.
 - Mũi tên điều hướng ảnh, con trỏ, dropdown và nút gửi form dùng mẫu chevron từ Figma node 518:2006 (`arrow-prev.svg`, `arrow-next.svg` và bản xoay cho CSS cursor `cursor-next.svg`). Các nút ảnh dùng SVG gốc theo hướng tương ứng; dropdown xoay xuống/lên, nút gửi dùng chevron phải. Dưới 1024px, chevron và dấu cộng trên ảnh cao/rộng 28px (nhỏ hơn 10% so với 31px trên desktop), vùng bấm giữ tối thiểu 44px.
 - Hero autoplay; điều khiển pause vẫn truy cập được bằng bàn phím. Tôn trọng reduced motion và logic tạm dừng khi trang không hoạt động.
 - Services Stay hiện có 5 ảnh; Live hiện có 3 ảnh trong `servicePhotos` ở `pages.js`. Không mô tả cả hai là 5 ảnh nếu chưa bổ sung asset.
@@ -170,7 +170,7 @@ Theo frame 490:1354 (All), 490:1443 (Stay), 490:1520 (Live), trong breakpoint d�
 - Filter cách intro 48px, cao 64px, ba nhãn có khoảng cách ngang bằng nhau bằng flex space-between. All ở mép trái, Live ở mép phải, chữ 54/64px Light; active màu primary, inactive muted. Khi cuộn tới mép trên, filter sticky thu gọn còn 52px với chữ 24/30px, giữ vùng bấm tối thiểu 44px và nền trắng. Nếu Header / Sticky đang hiện, filter bám ngay dưới header; khi cuộn về intro, filter trở về kích thước ban đầu. Khi đổi category từ filter sticky, cuộn về đầu kết quả tương ứng. Không có underline/border dưới filter.
 - Gallery dùng chung CSS với Home, cách filter 32px, gap 48px. Bố cục so le, độ rộng card và tỷ lệ thumbnail giống Home mobile. Caption cách ảnh 8px, tên bên trái và địa điểm bên phải, tự xuống dòng khi cần.
 - Thứ tự All: P Residence, Bare Han, The Nắng Suites, Bare Indochine, Chi-Bu, Bare Chic, L Residence, G Residence. Stay: Bare Han, The Nắng Suites, Bare Indochine, Chi-Bu, Bare Chic. Live: P Residence, L Residence, G Residence.
-- CSS dùng `data-portrait` để giữ tỷ lệ thumbnail dọc và class `tile-*` (gán lại khi lọc) để giữ nhịp trái/phải. Desktop dùng thứ tự DOM, class `tile-*` và tỷ lệ gallery theo `--work-grid-ratio`.
+- CSS dùng class `tile-*` (gán lại khi lọc) để giữ nhịp trái/phải và tỷ lệ thumbnail. Desktop dùng thứ tự DOM, class `tile-*` và tỷ lệ gallery theo `--work-grid-ratio`.
 - Giữ URL `?category=stay`/`?category=live`, `aria-pressed`, link dự án và video thumbnail hiện có. Logo footer cách cuối gallery 120px. Footer dùng cùng component mobile như Studio.
 
 ## Services mobile
@@ -179,7 +179,7 @@ Theo frame [462:1183](https://www.figma.com/design/PDkiHZtJdrnSX4hLAbZVBm/O9-Stu
 
 - Dùng Header / Default. Intro bắt đầu y=153px, padding ngang 16px, chữ 32/38px. Mobile dùng đoạn intro về Stay/Live theo Figma; desktop giữ nội dung hiện có. Có bản dịch VI tương ứng.
 - Stay/Live xếp dọc: heading 32/38px, ảnh, mô tả 16/20px, CTA 16/22px căn trái. Khoảng cách giữa heading, ảnh và mô tả 32px; giữa đoạn văn 20px, CTA cách phần mô tả 24px. Intro tới Stay 48px, Stay tới Live và Live tới Design process 120px.
-- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang hoặc chạm nửa trái/phải để chuyển ảnh. Ảnh không tự chuyển, cả mobile và desktop. Ẩn pagination. Chevron phải luôn hiện trên ảnh; chevron trái chỉ hiện khi điều khiển bằng bàn phím.
+- Ảnh full cột theo tỷ lệ 358/248, dùng lại `d5609.jpg` cho Stay và `9df62.jpg` cho Live. Giữ toàn bộ slide hiện có, vuốt ngang để chuyển ảnh. Ảnh tự chuyển sau mỗi 4 giây (cả desktop), đếm lại khi người dùng tự chuyển ảnh; dừng khi ngoài vùng nhìn, khi mở menu hoặc chọn reduced motion. Ẩn pagination, không có mũi tên; nút tạm dừng chỉ hiện khi điều khiển bằng bàn phím.
 - Design process và Execution Process cách nhau 120px, xếp một cột; heading 32/38px, cách intro 24px; intro cách accordion 32px. Intro Design 16/20px; intro Execution 16/20px theo frame. Accordion summary 24/30px, nội dung 16/20px secondary, icon 24px/vùng bấm 44px. Padding hàng 8px trên/12px dưới, gap nội dung 8px, đường kẻ #ccc dưới từng hàng. Mặc định đóng tất cả các mục, mỗi nhóm chỉ mở một mục.
 - Các CTA dẫn tới `/work?category=stay`, `/work?category=live`; giữ menu, đổi ngôn ngữ, Contact và Back to top dùng chung.
 

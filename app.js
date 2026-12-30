@@ -423,6 +423,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const pause = carousel.querySelector('[data-pause]');
   const count = carousel.closest('[data-detail]')?.querySelector('[data-photo-count]');
   const isDetail = carousel.classList.contains('carousel-detail');
+  const slideDuration = Number(carousel.dataset.autoplay) || 5000;
   let current = 0;
   let paused = reducedMotion.matches;
   let inView = true;
@@ -561,7 +562,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     if (allowed && !progress) {
       progress = (dots[current]?.firstElementChild || carousel).animate(
         dots[current] ? [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }] : [],
-        { duration: video ? video.duration * 1000 : 5000, fill: 'forwards' },
+        { duration: video ? video.duration * 1000 : slideDuration, fill: 'forwards' },
       );
       if (!video) progress.onfinish = () => selectSlide(current + 1);
     }
