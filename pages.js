@@ -104,13 +104,13 @@ function carousel(images, label, variant = 'dots') {
     </div>` : ''}
   </div>`;
 }
-function projectCard(project, { tile = '', portrait = false } = {}) {
+function projectCard(project, { tile = '' } = {}) {
   const { id, name, type, image, location } = project;
   const href = `/work/${id}`;
   const photo = project.previewVideo
     ? `<video src="/assets/${project.previewVideo}" poster="/assets/${image}" autoplay muted loop playsinline preload="metadata" data-project-preview aria-label="${name}"></video>`
     : img(image, name, 'loading="lazy"') + (project.hoverVideo ? `<video class="project-hover-video" src="/assets/${project.hoverVideo}" muted loop playsinline preload="metadata" data-project-preview data-preview-mode="hover" aria-hidden="true"></video>` : '');
-  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}"${portrait ? ' data-portrait' : ''}>
+  return `<article class="project-card${tile ? ` project-tile ${tile}` : ''}" data-category="${type.toLowerCase()}">
     <div class="project-photo">
       ${photo}
       <a class="tile-target" href="${href}" aria-label="View ${name}">${icon('dcad5.svg', 30.9902, 30.9902)}</a>
@@ -124,7 +124,6 @@ function projectCard(project, { tile = '', portrait = false } = {}) {
 function projectCards(list = projects) {
   return list.map((project, index) => projectCard(project, {
     tile: `tile-${index + 1}`,
-    portrait: project.portrait,
   })).join('');
 }
 

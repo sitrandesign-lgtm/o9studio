@@ -105,23 +105,25 @@ Home và Work dùng chung `.project-grid`/`.project-tile`, bố cục từ vùng
 | --- | --- | --- | --- | --- |
 | 1 | 0 | 278 | 453 | 302 |
 | 2 | 710 | 134 | 690 | 540 |
-| 3 | 0 | 910 | 808 | 505 |
+| 3 | 0 | 910 | 690 | 540 |
 | 4 | 947 | 1113 | 453 | 302 |
-| 5 | 710 | 1745 | 690 | 515 |
-| 6 | 0 | 1650 | 453 | 610 |
-| 7 | 0 | 2495 | 808 | 505 |
-| 8 | 947 | 2698 | 453 | 302 |
+| 5 | 710 | 1756 | 690 | 540 |
+| 6 | 0 | 1686 | 453 | 610 |
+| 7 | 0 | 2531 | 690 | 540 |
+| 8 | 947 | 2769 | 453 | 302 |
 
-Home dùng 6 slot đầu (`projects.slice(0, 6)`), Work hiện cả 8 dự án. Slot 7–8 lặp lại nhịp của slot 3–4.
+Desktop chỉ dùng ba tỷ lệ: ngang nhỏ 453 × 302, ngang lớn 690 × 540 và dọc 453 × 610.
 
-- Kích thước Home gallery tham chiếu: aspect ratio `1400/2297`. Heading Selected Works đặt ở đầu bên trái, nằm trong khoảng trắng phía trên ảnh đầu.
+Home dùng 6 slot đầu (`projects.slice(0, 6)`), Work hiện cả 8 dự án. Slot 1, 3, 6, 7 nằm bên trái, slot 2, 4, 5, 8 bên phải; slot 5–6 và 7–8 thẳng đáy.
+
+- Kích thước Home gallery tham chiếu: aspect ratio `1400/2333`. Heading Selected Works đặt ở đầu bên trái, nằm trong khoảng trắng phía trên ảnh đầu.
 - Work filter All / Stay / Live luôn dùng cùng hệ slot. Sau khi lọc, các card đang hiện được gán lại `tile-1`, `tile-2`… theo thứ tự liên tục, không giữ lỗ trống của danh sách All. Chiều cao grid được tính lại theo slot cuối đang dùng.
 - Caption đặt tên và location cạnh nhau. Slot 1, 4, 6 và 8 giữ caption một dòng với cột location `max-content`, tránh ngắt “Ho Chi Minh City, Vietnam”; từ 1024px đến 1200px địa điểm được xuống dòng để không tràn.
 - Con trỏ khi hover thumbnail là dấu cộng đi theo chuột. Trên thiết bị dùng chuột, không hiện thêm dấu cộng cố định ở giữa ảnh. Dưới 1024px và trên thiết bị cảm ứng không hiện dấu cộng khi chạm. Giữ trạng thái focus bàn phím.
 - Ảnh/video fill khung bằng `object-fit:cover`; hover có lớp tối nhẹ và zoom 1.03 khi không yêu cầu reduced motion.
 - Bare Han dùng `bare-han-thumbnail.mp4` làm thumbnail autoplay, muted, loop, có poster `b5cf1.jpg`.
 - Chi-Bu Resort mặc định là ảnh `451c0.jpg`, hover/focus chuyển sang cùng video `bare-han-thumbnail.mp4` theo yêu cầu đã chốt. Không tự suy đoán đổi asset vì tên file.
-- See All Projects căn theo đầu cột ảnh Chi-Bu Resort. Read more about us có margin-right 50px theo styling hiện tại.
+- See All Projects căn theo đầu cột ảnh lớn bên phải (slot 2, x 710). Read more about us có margin-right 50px theo styling hiện tại.
 
 ## Hero và Services slider
 
@@ -139,7 +141,7 @@ Scope layout trong `@media(max-width:1023px)` và `body.home`, tương ứng ran
 
 - Hero cao `100svh`, tối thiểu 600px, caption 50/52px cách đáy 37px. Dùng Header / Hero.
 - Intro 32/38px, padding trên/dưới 120px theo `--section-gap`, chiều cao section tự tăng theo nội dung. Link 16/20px căn trái, cách đoạn văn 24px. Selected Works cách Intro 120px và heading 32/38px, cách ảnh đầu 32px.
-- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Gallery so le: card ngang rộng 5/6 vùng nội dung, tỷ lệ 358:224; card có `portrait: true` trong `content.js` (The Nắng Suites, Bare Chic) rộng 2/3, tỷ lệ 3:4. Card lẻ căn trái, card chẵn căn phải. Caption chia hai cột bằng nhau. Thứ tự mobile giống desktop. See All Projects căn trái, cách card cuối 48px.
+- Gallery xếp dọc, gap 48px; caption 16/20px, cách ảnh 8px và tự tăng chiều cao khi nội dung cần xuống dòng. Gallery so le: card lẻ căn trái, card chẵn căn phải; card ngang rộng 5/6 vùng nội dung, card dọc rộng 2/3. Tỷ lệ ảnh lặp theo vị trí, giống desktop: ngang nhỏ 453:302, ngang lớn 690:540, dọc 453:610. Caption chia hai cột bằng nhau. Thứ tự mobile giống desktop. See All Projects căn trái, cách card cuối 48px.
 - Giữ tên, địa điểm và route dự án từ `content.js`; không sao chép các tên/địa điểm placeholder trong bản thiết kế. Bare Han vẫn phát thumbnail video; Chi-Bu vẫn có hover video theo quyết định trước.
 - Awards, Featured và What we do cách section trước 120px. Heading 32/38px, cách nội dung 24px. Awards dùng hai cột theo tỷ lệ 140:171, gap tham chiếu 47px, hàng tối thiểu 64px và gap 16px; tên 16/20px, năm/kết quả 16/20px màu `--muted`.
 - Featured giữ hai cột, gap 16px, chữ 16/20px. Hai nút Our Services và Our Company Profile căn về hai mép đoạn giới thiệu, cách đoạn 24px. Hai nút là link gạch chân với vùng bấm cao tối thiểu 44px và tự xuống hàng khi thiếu chỗ. Label dùng hiệu ứng gạch chân chung. Hai service xếp một cột, khoảng cách từ nhóm heading tới ảnh 32px và giữa hai service 48px. Ảnh theo tỷ lệ 358/228, tiêu đề 28/32px cách ảnh 16px; mô tả 16/20px và Read More căn trái, cách cuối đoạn mô tả 56px như nhãn Contact Us. Dùng nội dung tương ứng của từng service trong `content.js`; có link phủ ảnh để thao tác bằng chạm.

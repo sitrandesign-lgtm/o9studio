@@ -9,10 +9,10 @@ export const connectCopy = 'Every project begins with a conversation. Whether yo
 export const projects = [
   { id: 'p-residence', name: 'P Residence', type: 'Live', image: 'bed8c.jpg', location: 'Ho Chi Minh City, Vietnam' },
   { id: 'bare-han', name: 'Bare Han', type: 'Stay', image: 'b5cf1.jpg', previewVideo: 'bare-han-thumbnail.mp4', location: 'Da Nang, Vietnam' },
-  { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: '6888c.jpg', portrait: true, location: 'Da Nang, Vietnam' },
+  { id: 'the-nang-suites', name: 'The Nắng Suites', type: 'Stay', image: '6888c.jpg', location: 'Da Nang, Vietnam' },
   { id: 'bare-indochine', name: 'Bare Indochine', type: 'Stay', image: '6e9c4.jpg', location: 'Ho Chi Minh City, Vietnam' },
   { id: 'chi-bu-resort', name: 'Chi-Bu Resort', type: 'Stay', image: '451c0.jpg', hoverVideo: 'bare-han-thumbnail.mp4', location: 'Dong Nai, Vietnam' },
-  { id: 'bare-chic', name: 'Bare Chic', type: 'Stay', image: 'e3dae.jpg', portrait: true, location: 'Ho Chi Minh City, Vietnam' },
+  { id: 'bare-chic', name: 'Bare Chic', type: 'Stay', image: 'e3dae.jpg', location: 'Ho Chi Minh City, Vietnam' },
   // Home features the first six projects; Work shows all of them.
   { id: 'l-residence', name: 'L Residence', type: 'Live', image: 'l-residence-01.jpg', location: 'Ho Chi Minh City, Vietnam' },
   { id: 'g-residence', name: 'G Residence', type: 'Live', image: 'g-residence-01.jpg', location: 'Ho Chi Minh City, Vietnam' },

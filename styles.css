@@ -171,8 +171,8 @@ dialog:not([open]){display:none}
 .selected-work{position:relative}
 .selected-work>h2{position:absolute;top:0;left:var(--side);z-index:1;letter-spacing:-.015em}
 .project-grid{position:relative;container-type:inline-size}
-.home-project-grid,.work-project-grid{aspect-ratio:1400/2297}
-.work-project-grid{aspect-ratio:var(--work-grid-ratio,1400/3037)}
+.home-project-grid,.work-project-grid{aspect-ratio:1400/2333}
+.work-project-grid{aspect-ratio:var(--work-grid-ratio,1400/3108)}
 .project-tile{position:absolute;left:calc(var(--x) * 100cqw / 1400);top:calc(var(--y) * 100cqw / 1400);width:calc(var(--w) * 100cqw / 1400)}
 .project-photo{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--w,451)/var(--h,400);background:#e9e6e0}
 .project-photo>:is(img,video){width:100%;height:100%;object-fit:cover;transition:transform 450ms var(--ease)}
@@ -195,14 +195,18 @@ dialog:not([open]){display:none}
 .project-caption .text-link{max-width:calc(100% - 10px);background-size:0 1px}
 .project-caption .text-link:is(:hover,:focus-visible){background-size:100% 1px}
 /* Shared Home/Work gallery, scaled from the Figma frame's 1400px content area. */
-.project-grid .tile-1{--x:0;--y:278;--w:453;--h:302}
-.project-grid .tile-2{--x:710;--y:134;--w:690;--h:540}
-.project-grid .tile-3{--x:0;--y:910;--w:808;--h:505}
-.project-grid .tile-4{--x:947;--y:1113;--w:453;--h:302}
-.project-grid .tile-5{--x:710;--y:1745;--w:690;--h:515}
-.project-grid .tile-6{--x:0;--y:1650;--w:453;--h:610}
-.project-grid .tile-7{--x:0;--y:2495;--w:808;--h:505}
-.project-grid .tile-8{--x:947;--y:2698;--w:453;--h:302}
+/* Three desktop ratios: small 453x302, large 690x540, portrait 453x610. */
+.project-grid :is(.tile-1,.tile-4,.tile-8){--w:453;--h:302}
+.project-grid :is(.tile-2,.tile-3,.tile-5,.tile-7){--w:690;--h:540}
+.project-grid .tile-6{--w:453;--h:610}
+.project-grid .tile-1{--x:0;--y:278}
+.project-grid .tile-2{--x:710;--y:134}
+.project-grid .tile-3{--x:0;--y:910}
+.project-grid .tile-4{--x:947;--y:1113}
+.project-grid .tile-5{--x:710;--y:1756}
+.project-grid .tile-6{--x:0;--y:1686}
+.project-grid .tile-7{--x:0;--y:2531}
+.project-grid .tile-8{--x:947;--y:2769}
 .project-grid .project-caption{grid-template-columns:minmax(0,calc(237 * 100cqw / 1400)) minmax(0,1fr);margin-top:calc(12 * 100cqw / 1400)}
 .project-grid :is(.tile-1,.tile-4,.tile-6,.tile-8) .project-caption{grid-template-columns:minmax(max-content,1fr) max-content;column-gap:12px;white-space:nowrap}
 /* Below 1200px the narrow slots cannot hold name and location on one line. */
@@ -467,15 +471,17 @@ dialog:not([open]){display:none}
   .home .selected-work>h2{position:static;font-size:32px;line-height:38px;letter-spacing:-.32px}
   .home .home-project-grid{margin-top:var(--content-gap)}
   .project-grid{display:flex;flex-direction:column;gap:var(--subsection-gap);aspect-ratio:auto}
-  /* Staggered gallery. Even slots sit right; tile-* is renumbered when Work is filtered. */
+  /* Staggered gallery: even slots sit right. Ratios repeat small, large, portrait as on desktop.
+     tile-* is renumbered when Work is filtered. */
   .project-grid>.project-tile{position:static;width:calc(100% * 5 / 6)}
   .project-grid>:is(.tile-2,.tile-4,.tile-6,.tile-8){align-self:flex-end}
-  .project-grid>[data-portrait]{width:calc(100% * 2 / 3)}
-  .project-grid .project-photo{aspect-ratio:358/224}
+  .project-grid>:is(.tile-3,.tile-6){width:calc(100% * 2 / 3)}
+  .project-grid .project-photo{aspect-ratio:453/302}
+  .project-grid>:is(.tile-2,.tile-5,.tile-8) .project-photo{aspect-ratio:690/540}
+  .project-grid>:is(.tile-3,.tile-6) .project-photo{aspect-ratio:453/610}
   /* No plus sign on mobile thumbnails, neither the icon nor the cursor. */
   .project-card .tile-target{cursor:pointer}
   .project-card .tile-target>img{display:none}
-  .project-grid>[data-portrait] .project-photo{aspect-ratio:3/4}
   .project-grid .project-tile .project-caption{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;column-gap:var(--caption-gap);margin-top:var(--caption-gap);min-height:20px;font-size:var(--mobile-body-size);line-height:20px;letter-spacing:0;white-space:normal}
   .project-grid .project-caption>.text-link{max-width:100%}
   .project-grid .project-caption>span{text-align:right}
